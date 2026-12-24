@@ -1,11 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { App } from "antd";
 import { motion } from "framer-motion";
 import { TbDroplet, TbMeat, TbMoon, TbMoonStars, TbBook2, TbFlame, TbPlus, TbArrowUpRight } from "react-icons/tb";
 import { AnimatedNumber } from "../../components/AnimatedNumber";
 import { Liquid } from "../../components/ui/Liquid";
-import { pressable } from "../../lib/a11y";
 import { fmtDuration, prettyDate, todayKey } from "../../lib/date.utils";
 import { hapticLight, hapticSuccess } from "../../lib/haptics";
 import { addWater, type WaterStatus } from "../water/useWater";
@@ -13,12 +12,14 @@ import { toggleHabitToday } from "../habits/useHabits";
 import { habitIconFor } from "../habits/habitIcons";
 import type { HabitDto, SleepDto } from "../../db/types";
 
+// The arrow is the tile's only link; CSS stretches it over the whole tile, so the
+// buttons inside sit beside it instead of nesting in it.
 function TileHead({ icon, label, to, color }: { icon: ReactNode; label: string; to: string; color: string }) {
   return (
     <div className="hb-tile__head" style={{ "--c": color } as CSSProperties}>
       <span className="hb-tile__icon">{icon}</span>
       <span className="hb-tile__label">{label}</span>
-      <Link to={to} className="hb-tile__open" aria-label={`Open ${label}`} onClick={(e) => e.stopPropagation()}>
+      <Link to={to} className="hb-tile__open" aria-label={`Open ${label}`}>
         <TbArrowUpRight size={14} />
       </Link>
     </div>
@@ -31,7 +32,6 @@ const PACE_COPY: Record<WaterStatus, string> = {
 
 export function WaterTile({ ml, goal, status, reduced }: { ml: number; goal: number; status: WaterStatus; reduced: boolean }) {
   const { message } = App.useApp();
-  const navigate = useNavigate();
   const pct = goal > 0 ? Math.min(100, (ml / goal) * 100) : 0;
   const done = pct >= 100;
 
@@ -42,7 +42,7 @@ export function WaterTile({ ml, goal, status, reduced }: { ml: number; goal: num
   }
 
   return (
-    <div className={`hb-tile hb-water${done ? " is-done" : ""}`} {...pressable(() => navigate("/water"))} aria-label="Water">
+    <div className={`hb-tile hb-water${done ? " is-done" : ""}`} role="group" aria-label="Water">
       <Liquid pct={pct} color={done ? "var(--success)" : "var(--info)"} reduced={reduced} />
       <div className="hb-water__marks" aria-hidden>
         {[0.75, 0.5, 0.25].map((f) => (
@@ -59,7 +59,7 @@ export function WaterTile({ ml, goal, status, reduced }: { ml: number; goal: num
         {[250, 500].map((a) => (
           <motion.button key={a} whileTap={{ scale: 0.9 }} className="hb-glassbtn"
             aria-label={`Add ${a}ml water`}
-            onClick={(e) => { e.stopPropagation(); void add(a); }}>
+            onClick={() => void add(a)}>
             <TbPlus size={13} />{a}
           </motion.button>
         ))}
@@ -72,14 +72,13 @@ export function MacrosTile({ protein, carbs, fat, kcal, targets }: {
   protein: number; carbs: number; fat: number; kcal: number;
   targets: { protein: number; carbs: number; fat: number; kcal: number };
 }) {
-  const navigate = useNavigate();
   const bars = [
     { k: "P", v: finite(protein), t: targets.protein, c: "var(--teal)" },
     { k: "C", v: finite(carbs), t: targets.carbs, c: "var(--gold)" },
     { k: "F", v: finite(fat), t: targets.fat, c: "var(--info)" },
   ];
   return (
-    <div className="hb-tile" {...pressable(() => navigate("/nutrition"))} aria-label="Nutrition">
+    <div className="hb-tile" role="group" aria-label="Nutrition">
       <TileHead icon={<TbMeat size={14} />} label="Protein" to="/nutrition" color="var(--teal)" />
       <div className="hb-tile__big">
         <span className="display"><AnimatedNumber value={Math.round(protein)} /></span>
@@ -113,12 +112,11 @@ function minutesUntil(hhmm: string): number {
 }
 
 export function SleepTile({ last, targetMin, bedtime, hour }: { last: SleepDto | undefined; targetMin: number; bedtime: string; hour: number }) {
-  const navigate = useNavigate();
   const fresh = last?.date === todayKey();
   const pct = last && fresh ? Math.min(100, (last.durationMin / targetMin) * 100) : 0;
   const untilBed = hour >= 17 ? minutesUntil(bedtime) : null;
   return (
-    <div className={`hb-tile${last && !fresh ? " is-stale" : ""}`} {...pressable(() => navigate("/sleep"))} aria-label="Sleep">
+    <div className={`hb-tile${last && !fresh ? " is-stale" : ""}`} role="group" aria-label="Sleep">
       <TileHead icon={<TbMoon size={14} />} label="Sleep" to="/sleep" color="var(--gold)" />
       <div className="hb-tile__big">
         <span className="display">{last ? fmtDuration(last.durationMin) : "—"}</span>
@@ -134,9 +132,8 @@ export function SleepTile({ last, targetMin, bedtime, hour }: { last: SleepDto |
 }
 
 export function StudyTile({ next, minutes }: { next: string | null; minutes: number }) {
-  const navigate = useNavigate();
   return (
-    <div className="hb-tile" {...pressable(() => navigate("/study"))} aria-label="Study">
+    <div className="hb-tile" role="group" aria-label="Study">
       <TileHead icon={<TbBook2 size={14} />} label="Learn" to="/study" color="var(--success)" />
       <div className="hb-study__next">{next ?? "Add a learning path"}</div>
       <div className="hb-tile__foot">{minutes > 0 ? `${minutes} min today` : next ? "Up next" : "Nothing queued"}</div>
@@ -145,10 +142,9 @@ export function StudyTile({ next, minutes }: { next: string | null; minutes: num
 }
 
 export function HabitsTile({ habits }: { habits: (HabitDto & { done: boolean })[] }) {
-  const navigate = useNavigate();
   const done = habits.filter((h) => h.done).length;
   return (
-    <div className="hb-tile" {...pressable(() => navigate("/habits"))} aria-label="Habits">
+    <div className="hb-tile" role="group" aria-label="Habits">
       <TileHead icon={<TbFlame size={14} />} label="Habits" to="/habits" color="var(--accent)" />
       {habits.length === 0 ? (
         <>
@@ -165,8 +161,7 @@ export function HabitsTile({ habits }: { habits: (HabitDto & { done: boolean })[
                 <motion.button key={h.id} whileTap={{ scale: 0.82 }}
                   className={`hb-habit${h.done ? " is-done" : ""}`} style={{ "--c": h.color } as CSSProperties}
                   aria-label={`${h.name}${h.done ? " (done)" : ""}`} aria-pressed={h.done}
-                  onClick={async (e) => {
-                    e.stopPropagation();
+                  onClick={async () => {
                     const on = await toggleHabitToday(h.id!);
                     void (on ? hapticSuccess() : hapticLight());
                   }}>

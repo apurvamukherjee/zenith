@@ -17,5 +17,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
+      # Again on Indian time, where a UTC slip puts late sets on the wrong day.
+      - run: npm test
+        env:
+          TZ: Asia/Kolkata
       - run: npm run build

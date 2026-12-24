@@ -8,6 +8,7 @@ import { useSetting, setSetting } from "../../hooks/useSettings";
 import { encryptString, decryptString } from "../../lib/encryptedExport";
 import { hapticSuccess } from "../../lib/haptics";
 import { saveFile } from "../../lib/saveFile";
+import { weighOldSets } from "../gym/session";
 import { todayKey } from "../../lib/date.utils";
 
 const DAY = 86_400_000;
@@ -95,6 +96,7 @@ export function BackupPane() {
       onOk: async () => {
         try {
           await importAll(json);
+          await weighOldSets();
           // The backup's own settings row came in with it; stamp when it was actually made.
           await setSetting("lastBackupAt", made.getTime());
           setRecords(summary.records);

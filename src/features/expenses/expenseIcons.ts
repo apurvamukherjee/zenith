@@ -7,7 +7,7 @@ import {
 
 // Mirrors TasksPage.tsx's ICON_MAP pattern — category icon stored as a
 // string name on ExpenseCategoryDto, resolved here at render time. Shared
-// between ExpensesPage and QuickLogFab's inline quick-spend modal so both
+// between ExpensesPage and QuickLog's spending modal so both
 // stay in sync with a single map.
 const EXPENSE_ICON_MAP: Record<string, ComponentType<IconBaseProps>> = {
   TbToolsKitchen2, TbCoffee, TbBus, TbRepeat, TbBarbell, TbSparkles, TbDotsCircleHorizontal,

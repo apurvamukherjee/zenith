@@ -142,7 +142,7 @@ export function WaterPage() {
               <div className="wp-chart">
                 <ResponsiveContainer>
                   <BarChart data={weekly} margin={{ top: 10, right: 6, left: 6, bottom: 0 }}>
-                    <XAxis dataKey="date" tick={{ fontSize: 10, fill: "#8f8590" }} axisLine={false} tickLine={false} />
+                    <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#8f8590" }} axisLine={false} tickLine={false} />
                     <ReferenceLine y={goal} stroke={t.accent} strokeDasharray="4 4" strokeOpacity={0.5} />
                     <Bar dataKey="ml" radius={[7, 7, 3, 3]} isAnimationActive={!reduced}>
                       {weekly.map((d, i) => <Cell key={i} fill={d.ml >= goal ? t.teal : "rgba(110,162,255,0.45)"} />)}

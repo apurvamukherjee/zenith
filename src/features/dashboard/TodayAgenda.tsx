@@ -47,11 +47,7 @@ export function TodayAgenda({ items }: { items: AgendaItem[] | undefined }) {
 
       {items.length === 0 ? (
         <Link to="/calendar" className="hb-agenda__empty">
-          <TbCalendarPlus size={22} />
-          <div>
-            <div style={{ fontWeight: 700 }}>Nothing scheduled</div>
-            <div className="hb-muted">Block out training, meals and study — tap to plan</div>
-          </div>
+          <TbCalendarPlus size={18} /> Nothing scheduled. Plan the day
         </Link>
       ) : (
         <ol className="hb-timeline">

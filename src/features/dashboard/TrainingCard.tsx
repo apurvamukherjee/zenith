@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { TbPlayerPlayFilled, TbStarFilled, TbClock, TbStack2, TbCalendarEvent, TbZzz } from "react-icons/tb";
+import { TbPlayerPlayFilled, TbStarFilled, TbClock, TbStack2, TbCalendarEvent, TbZzz, TbBarbell } from "react-icons/tb";
 import { ColdIcon } from "../../components/ColdIcon";
 import { TrainingHeroBg, SetsBar } from "./TrainingHeroArt";
 import type { TrainingToday } from "./useHomeData";
@@ -30,9 +30,8 @@ export function TrainingCard({ t, rocky }: { t: TrainingToday | undefined; rocky
     );
   }
 
-  const done = t.totalSets > 0 && t.doneSets >= t.totalSets;
+  const done = t.finished;
   const started = t.doneSets > 0;
-  const minLeft = t.totalSets > 0 ? Math.round(t.estMin * (1 - t.doneSets / t.totalSets)) : t.estMin;
 
   return (
     <Link to="/workout" className={`hb-train${done ? " is-done" : ""}`}>
@@ -51,7 +50,8 @@ export function TrainingCard({ t, rocky }: { t: TrainingToday | undefined; rocky
         )}
         <div className="hb-train__stats">
           <span><TbStack2 size={14} /> {t.exercises} exercises · {t.totalSets} sets</span>
-          {!done && t.estMin > 0 && <span><TbClock size={14} /> ~{minLeft} min</span>}
+          {!done && t.minutesLeft > 0 && <span><TbClock size={14} /> ~{t.minutesLeft} min{started ? " left" : ""}</span>}
+          {done && t.volume > 0 && <span><TbBarbell size={14} /> {t.volume.toLocaleString()} kg moved</span>}
         </div>
         {t.totalSets > 0 && (done ? (
           <div className="hb-train__done"><ColdIcon glyph="peak" size={16} /> All done — peak conquered</div>
@@ -59,7 +59,7 @@ export function TrainingCard({ t, rocky }: { t: TrainingToday | undefined; rocky
           <div className="hb-train__progress">
             <div style={{ flex: 1 }}>
               <SetsBar done={t.doneSets} total={t.totalSets} />
-              <div className="hb-train__count">{t.doneSets}/{t.totalSets} sets</div>
+              <div className="hb-train__count">{t.nextSet ? <><b>{t.nextSet.name}</b> {t.nextSet.load}</> : `${t.doneSets}/${t.totalSets} sets`}</div>
             </div>
             <motion.span className="hb-train__cta" whileTap={{ scale: 0.92 }}>
               <TbPlayerPlayFilled size={14} /> {started ? "Resume" : "Start"}

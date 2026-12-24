@@ -18,7 +18,7 @@
 .zs-profile__text { flex: 1; min-width: 0; }
 .zs-profile__name { font-size: 20px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .zs-profile__meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
-.zs-profile__xp { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zs-profile__xp { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .zs-profile__xp span { flex: 1; height: 4px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .zs-profile__xp i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--gold)); }
 
@@ -168,7 +168,7 @@
   background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
 }
 .zs-backup__stats b { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.zs-backup__stats span { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+.zs-backup__stats span { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
 .zs-backup__cta { min-height: 48px; margin-top: 14px; font-size: 15px; }
 .zs-backup + .zs-storage { margin-top: 12px; }
 .zs-restore__row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }

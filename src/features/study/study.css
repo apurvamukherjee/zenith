@@ -4,7 +4,7 @@
 .st-bars__col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; width: 14px; height: 100%; }
 .st-bars__col i { display: block; width: 100%; border-radius: 5px; background: linear-gradient(180deg, var(--success), color-mix(in srgb, var(--success) 45%, transparent)); box-shadow: 0 0 10px -2px color-mix(in srgb, var(--success) 60%, transparent); }
 .st-bars__col i.is-zero { background: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: none; }
-.st-bars__col span { font-size: 9px; font-weight: 800; color: var(--ink-soft); }
+.st-bars__col span { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
 .st-bars__col.is-today span { color: var(--success); }
 .st-bars__col > i { flex: 0 0 auto; max-height: calc(100% - 16px); }
 

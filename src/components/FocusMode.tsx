@@ -16,15 +16,16 @@ export function FocusMode({ task, onClose }: Props) {
   const nav = useNavigate();
   const [elapsed, setElapsed] = useState(0);
 
+  const taskId = task?.id;
   useEffect(() => {
-    if (!task) return;
+    if (taskId == null) return;
     setElapsed(0);
     // Wall-clock based: background tabs / a locked phone throttle intervals,
     // so counting ticks made the countdown fall behind real time.
     const started = Date.now();
     const id = window.setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
     return () => window.clearInterval(id);
-  }, [task?.id]);
+  }, [taskId]);
 
   // Must run before the early return below — hooks can't follow a
   // conditional return, and this component never actually unmounts (the
@@ -84,7 +85,7 @@ export function FocusMode({ task, onClose }: Props) {
           <svg viewBox="0 0 200 200" width="200" height="200">
             <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
             <circle cx="100" cy="100" r="90" fill="none"
-              stroke="#ff2740" strokeWidth="6" strokeLinecap="round"
+              stroke="#ff2a3c" strokeWidth="6" strokeLinecap="round"
               strokeDasharray={2 * Math.PI * 90}
               strokeDashoffset={2 * Math.PI * 90 * (1 - pct / 100)}
               transform="rotate(-90 100 100)"

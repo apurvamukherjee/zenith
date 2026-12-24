@@ -28,7 +28,7 @@ A local-first personal tracker for **training, nutrition, sleep, water, study, s
 ![PWA](https://img.shields.io/badge/Offline-first-000000)
 ![License](https://img.shields.io/badge/license-MIT-informational)
 
-**21 screens · 148-exercise library · 3 built-in training splits · 100 achievements · 21 levels · zero backend required**
+**22 screens · 148-exercise library · 3 built-in training splits · 100 achievements · 21 levels · zero backend required**
 
 </div>
 
@@ -92,7 +92,12 @@ A local-first personal tracker for **training, nutrition, sleep, water, study, s
 ## ✨ Highlights
 
 - 🏋️ **Switchable training plans.** 3 built-in splits (Classic PPL, PPL + Rest, Bro Split) plus unlimited custom plans. Each is a full 7-day program you build once and switch to in one tap. Switching saves the plan you're leaving.
-- ⚡ **Fast gym logging.** A set table (SET · KG · REPS · PREV · ✓) pre-filled from your last session. One tap logs a set and starts the rest dock (±15 s, pause, skip, "next up"). You can tap a set to edit it or swipe it away with Undo. It also has drop sets, mid-workout supersets, today-only reorder and skip, and an end-of-workout summary you can share.
+- ⚡ **Fast gym logging.** The set you're on fills the screen, already filled in. One tap logs it and starts the rest timer (±15 s, pause, skip, a sound at the end). Tap any set to fix it. It also has drop sets, supersets, extra sets, swaps and today-only reorder and skip.
+- 🎯 **A target for every set, with the reason.** Zenith reads your last workouts: a step up when you hit the top of the range, the same again when you didn't, a reset when you've been stuck. A two-tap ready check and last night's sleep ease it on bad days.
+- 🥞 **Plates and warm-ups.** What goes on each side of the bar, drawn, for the plates your gym has, plus a warm-up ramp.
+- 🗓️ **Training blocks.** Four to eight weeks with an easy week at the end.
+- 🗂️ **Past workouts.** Every session with its sets, editable, plus a share picture made on your phone.
+- 📶 **Works with no signal.** The app opens and logs offline, and a new version waits for you to tap Update.
 - 🫀 **Body map.** An anatomical front/back map that lights up as you finish sets, shows weekly volume per muscle in the Planner, and shows muscle heat over 4 weeks, 8 weeks or all time in Progress.
 - 🔒 **Focus Mode.** One set at a time, fullscreen, when you want zero distractions.
 - 📊 **Discipline score.** One number on Home for whether today is on track: water, training, sleep and protein, averaged.
@@ -104,8 +109,8 @@ A local-first personal tracker for **training, nutrition, sleep, water, study, s
 - 🎁 **Reward Vault.** Unlock accent themes, avatar frames and titles as you level up.
 - 🏅 **Social leaderboard.** Follow friends by share code and compete on weekly discipline, streak and volume.
 - 💸 **Spending.** A war-chest budget by category, with quick logging from anywhere.
-- ⚡ **Quick-log button.** On every screen, it logs water, a meal, an expense or a voice entry in one tap. It tucks into an edge tab while you scroll, so it never covers your content.
-- 🖤 **Gothic dark mode** by default (black + aggressive red), with a one-tap light toggle.
+- ⚡ **Quick-log button.** Beside the tabs on every screen: water in one tap, then a meal, sleep, a habit, an expense, a note, a voice entry or search.
+- 🖤 **Redline dark mode** by default (carbon black, hot red, volt for done, gold for records), with a one-tap light toggle.
 - ☁️ **Optional cloud sync.** Backup with email-code login and auto-push on change, loaded only when you set it up.
 - 🔔 **Smart reminders.** Adaptive copy ("you're 700 ml behind") and native push on mobile.
 - 💾 **You own the data.** One-tap JSON backup and restore, plus an AES-encrypted export.
@@ -125,8 +130,9 @@ Every day ships with hand-picked exercises, sets, rep ranges and rest timers fro
 | | Module | What it tracks |
 |---|---|---|
 | 🏠 | **Home** | Discipline score, unified streak, today's training, water, sleep, Winter Arc drill, up-next |
-| ⚡ | **Train** | Session logger: set table, rest dock, supersets, today-only order and skips, summary |
-| 📋 | **Planner** | Build days, pick exercises, weekly schedule, weekly muscle volume, switch plans |
+| ⚡ | **Train** | Session logger: targets, plates, warm-ups, rest timer, supersets, swaps, today-only changes, summary |
+| 🗂️ | **Past workouts** | Every session and its sets: edit, delete with undo, share |
+| 📋 | **Planner** | Build days, pick exercises, weekly schedule, training blocks, weekly muscle volume, switch plans |
 | 📈 | **Progress** | Per-exercise e1RM trend, volume, PR log, muscle heat |
 | 🍽️ | **Nutrition** | Meals and macros from an Indian-first food catalog, combos, copy yesterday |
 | 📚 | **Study** | Learning paths, topic backlog, auto "up next", time logging |

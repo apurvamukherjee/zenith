@@ -1,34 +1,14 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { App, Segmented, Switch } from "antd";
-import { AnimatePresence, motion } from "framer-motion";
 import { TbBellRinging, TbBellOff, TbDroplet, TbBarbell, TbMoonStars, TbPill, TbCalendarEvent, TbMinus, TbPlus, TbSnowflake } from "react-icons/tb";
 import { TimeSelect } from "../../components/TimeSelect";
-import { ListGroup, ListRow } from "../../components/ui/List";
-import { useSetting, setSetting, type SettingKey } from "../../hooks/useSettings";
+import { ListGroup } from "../../components/ui/List";
+import { useSetting, setSetting } from "../../hooks/useSettings";
+import { ToggleRow } from "./ToggleRow";
 import { requestNotificationPermission, isNativeNotifications } from "../../lib/notifications";
 
 function webPermission(): NotificationPermission | "unsupported" {
   return typeof Notification === "undefined" ? "unsupported" : Notification.permission;
-}
-
-function ToggleRow({ k, row, icon, color, label, hint, children }: {
-  k: SettingKey; row: string; icon: ReactNode; color: string; label: string; hint: string; children?: ReactNode;
-}) {
-  const on = Number(useSetting(k)) === 1;
-  return (
-    <div data-row={row}>
-      <ListRow icon={icon} color={color} label={label} hint={hint}
-        right={<Switch checked={on} onChange={(v) => setSetting(k, v ? 1 : 0)} aria-label={label} />} />
-      <AnimatePresence initial={false}>
-        {on && children && (
-          <motion.div className="zs-reveal" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }} transition={{ type: "spring", stiffness: 380, damping: 34 }}>
-            <div className="z-row__body zs-reveal__inner">{children}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
 }
 
 export function RemindersPane() {
@@ -81,10 +61,10 @@ export function RemindersPane() {
           </div>
         </ToggleRow>
         <ToggleRow k="remSession" row="session" icon={<TbBarbell size={16} />} color="var(--accent)" label="Session reminder" hint={`Nudge to train at ${sessionAt}`}>
-          <TimeSelect value={sessionAt} onChange={(v) => setSetting("remSessionAt", v)} />
+          <TimeSelect label="Training reminder" value={sessionAt} onChange={(v) => setSetting("remSessionAt", v)} />
         </ToggleRow>
         <ToggleRow k="remBedtime" row="bedtime" icon={<TbMoonStars size={16} />} color="var(--gold)" label="Bedtime wind-down" hint={`Protect your sleep at ${bedAt}`}>
-          <TimeSelect value={bedAt} onChange={(v) => setSetting("remBedtimeAt", v)} />
+          <TimeSelect label="Bedtime reminder" value={bedAt} onChange={(v) => setSetting("remBedtimeAt", v)} />
         </ToggleRow>
       </ListGroup>
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { App } from "antd";
 import { TbTrophy } from "react-icons/tb";
@@ -88,6 +89,7 @@ export async function markAllSeen() {
 // already-unlocked ones. Toast is guarded so a re-render can't double-fire.
 export function useAchievementEngine() {
   const { message } = App.useApp();
+  const navigate = useNavigate();
   const waterGoal = useSetting("waterGoalMl");
   const proteinTarget = useSetting("proteinTargetG");
   const toasted = useRef<Set<string>>(new Set());
@@ -132,9 +134,9 @@ export function useAchievementEngine() {
         content: (
           <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><TbTrophy /> {newIds.length} badges unlocked</span>
-            <a href="/hall" onClick={(e) => { e.preventDefault(); window.location.hash = ""; window.location.pathname = "/hall"; }}
+            <a href="/hall" onClick={(e) => { e.preventDefault(); navigate("/hall"); }}
                style={{ color: "var(--accent)", fontWeight: 700, textDecoration: "underline" }}>
-              See them →
+              See them
             </a>
           </span>
         ),
@@ -147,5 +149,5 @@ export function useAchievementEngine() {
     const boot = window.setTimeout(run, 1200);
     const off = onMutation(() => { window.clearTimeout(t); t = window.setTimeout(run, 1500); }, GAMEPLAY_TABLES);
     return () => { alive = false; off(); window.clearTimeout(t); window.clearTimeout(boot); };
-  }, [waterGoal, proteinTarget, message]);
+  }, [waterGoal, proteinTarget, message, navigate]);
 }

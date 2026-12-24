@@ -9,7 +9,6 @@ import {
 import type { IconType } from "react-icons";
 import { HomeQuoteCard } from "../../components/HomeQuoteCard";
 import { AvatarFrame } from "../../components/AvatarFrame";
-import { Skeleton } from "../../components/Skeleton";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useSetting, setSetting } from "../../hooks/useSettings";
 import { useTodayWater, computeStatus } from "../water/useWater";
@@ -128,7 +127,7 @@ export function DashboardPage() {
     {
       key: "train", label: "Training", pct: score.sessionDone || isRest ? 100 : 0, to: "/workout",
       value: isRest ? "Rest day" : !training || training.totalSets === 0 ? (score.sessionDone ? "Logged" : "—")
-        : training.doneSets >= training.totalSets ? "Complete" : `${training.doneSets} / ${training.totalSets} sets`,
+        : training.finished ? "Complete" : `${training.doneSets} / ${training.totalSets} sets`,
     },
     { key: "sleep", label: "Sleep", pct: score.sleepLogged ? 100 : 0, to: "/sleep", value: sleptToday && lastSleep ? fmtDuration(lastSleep.durationMin) : "Not logged" },
   ];
@@ -188,7 +187,7 @@ export function DashboardPage() {
           </motion.div>
           <h1 className="display">{name}</h1>
           <div className="hb-tagline">
-            <b>{now.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}</b> · {g.tagline}
+            <b>{now.toLocaleDateString(undefined, { day: "numeric", month: "short" })}</b> · {g.tagline}
           </div>
         </div>
         <nav className="hb-header__actions" aria-label="Shortcuts">
@@ -204,16 +203,15 @@ export function DashboardPage() {
             week={week} urgent={urgent} critical={critical} reduced={reduced} />
         </motion.div>
         <motion.div {...rise(2)}>
-          <ArcDrillCard trainedToday={training?.muscles} />
-        </motion.div>
-        <motion.div {...rise(2)}>
-          {scoreQuery && training
-            ? <NextMoveDeck moves={moves} freezeAvailable={freezeAvailable} reduced={reduced} />
-            : <Skeleton height={150} radius={22} />}
-        </motion.div>
-        <motion.div {...rise(3)}>
           <TrainingCard t={training} rocky={setsToday >= 40} />
         </motion.div>
+        <ArcDrillCard trainedToday={training?.muscles} />
+        {/* Nothing pressing, nothing shown. */}
+        {scoreQuery && training && moves[0].kind !== "steady" && (
+          <motion.div {...rise(3)}>
+            <NextMoveDeck moves={moves} freezeAvailable={freezeAvailable} reduced={reduced} />
+          </motion.div>
+        )}
       </div>
 
       <div className="home-col">

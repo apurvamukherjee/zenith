@@ -94,9 +94,9 @@ function TaskHub() {
   return (
     <PageTransition>
       <SectionTitle eyebrow="Get it done" title="Tasks" right={
-        <Select size="small" value={selectedList} onChange={setSelectedList}
+        <Select aria-label="List" value={selectedList} onChange={setSelectedList}
           options={lists.map((l) => ({ value: l.id, label: l.name }))}
-          style={{ width: 110 }} />
+          style={{ width: 128 }} />
       } />
 
       {/* Quick-add bar — always visible, zero-field entry */}

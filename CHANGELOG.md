@@ -7,12 +7,58 @@ attached to each [GitHub Release](https://github.com/apurvamukherjee/Zenith-Own-
 
 ## [Unreleased]
 
+### Added
+- **A target for every set.** Zenith reads your last workouts and says what to put on the bar, and why: one step up when you hit the top of the range, the same again when you didn't, a reset when you've been stuck for three workouts.
+- **Plates and warm-ups.** The plates for each side of the bar, drawn, plus a warm-up ramp to your working weight. Set your bar, plates and dumbbell steps in Settings → Training.
+- **Swap, add, remove.** Swap a taken machine for a match, add an exercise or an extra set, for today only or in the plan.
+- **Ready check.** Two taps before you start (soreness, energy) plus last night's sleep ease or hold today's targets.
+- **Training blocks.** Four to eight weeks with an easy week at the end, set from the planner.
+- **Past workouts** (`/history`): every session with its sets, editable, deletable with undo, and shareable.
+- **Share card.** A finished workout as a picture, made on your phone.
+- **Effort and notes.** Rate a set while you rest, keep a note per exercise and per workout.
+- **Works with no signal.** The app now opens offline, and a new version waits for you to tap Update.
+- Rest ends with a sound (three ticks and a bell), the screen stays on while you train, and the countdown survives a reload.
+- **Quick log lives in the dock.** The bolt sits beside the tabs on every screen: water in one tap, then meals, sleep, spending, a note and more, plus search, which phones had no way to open.
+- App version at the bottom of Settings.
+- ESLint in CI, tests for dates, and tests that a database and a backup from the last release open intact.
+
+### Fixed
+- Bodyweight lifts couldn't be logged at 0 kg. They now count your own weight plus whatever you add.
+- Drop sets were left out of volume.
+- A workout that ran past midnight split in two.
+- Home counted skipped sets as still to do.
+- The first set was pre-filled with the reps from your last, tired set.
+- Logging your bodyweight twice in a day failed.
+- Deleting a day in the planner took one tap and couldn't be undone.
+- Switching plans blanked the names of old workouts.
+- Pinch zoom was blocked.
+- The app's own Reduce motion switch didn't reach every animation.
+- Nutrition and the weekly review ignored the protein target from Settings and used 1.8 g per kg instead. They now follow the target you set.
+- Bodyweight sets logged before this version counted only the added weight. They now use the bodyweight you had logged at the time.
+- Opening Tasks asked for your location even with no place-based task.
+- Small and low-contrast text: nothing in the app is under 11px now, and the light theme's red, gold and green are dark enough to read.
+- Buttons on the Home tiles, time pickers and list menus work properly with a screen reader.
+- Search only listed the first 40 exercises. It has all of them, and opens straight to that exercise's progress.
+
 ### Changed
+- **Train rebuilt.** The set you're on fills the screen with one big Log button, the rest is a list, and a rev counter fills as you go. Focus is the same thing with everything else gone.
+- **Planner rebuilt.** Days fold away, exercises drag to reorder.
+- **Progress rebuilt** around one question per section: am I stronger, what are my records, what have I trained.
+- **Home** puts today's training right under the summit, and hides the "Up next" deck when nothing is pressing.
+- **Calendar** days fill up with their score, so a month reads at a glance.
+- Train uses both halves of a laptop screen.
+- The back button and the tracker chips share one row, and page titles scroll away with the page.
+- Pages open without waiting for the last one to fade out, and the other tabs load in the background.
+- "This week" in Stats is now called "Last 7 days", which is what it always showed.
+- New start-up sequence (under a second after the first time, and a tap skips it), record banner and level-up screen in the Redline look.
 - New **Redline** look across the whole app: carbon-black neutral surfaces, a hotter redline red, volt-lime for completed goals, and condensed heavy Archivo display type for titles and numbers.
 - Sharper shapes (14px cards, 10px controls, squared chips), a slanted red slab mark on every section title and hero, diagonal speed-stripe heroes, and a tachometer-style bar on the active tab.
 - Compact Redline: tighter gutters, spacing, rows, tiles, dock and inputs so more fits on one screen, with bigger condensed numbers.
 - Instrument-panel details: corner brackets on cards, racing chevrons on heroes, a red rule under page titles, chamfered primary buttons and a faint grid backdrop.
 - Fonts: Archivo (one variable file covering every weight and width) replaces Plus Jakarta Sans and Cinzel in the app. The old files stay in `public/fonts/` for the cinematic title cards.
+
+### Removed
+- `CHANGES.md`, a stale note about one old patch. This file is the changelog.
 
 ## [1.5.0] - 2026-11-04
 

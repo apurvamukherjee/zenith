@@ -17,8 +17,8 @@ export function FuelHero({ meals, proteinTarget, fatTarget, carbTarget, kcalTarg
   const kcal = sum((m) => m.calories);
   const rows = [
     { key: "kcal", label: "Calories", v: kcal, t: kcalTarget, unit: "kcal", c: "var(--accent)", icon: <TbBolt size={14} /> },
-    { key: "p", label: "Protein", v: sum((m) => m.protein), t: proteinTarget, unit: "g", c: "var(--teal)", icon: <TbMeat size={14} /> },
-    { key: "c", label: "Carbs", v: sum((m) => m.carbsG ?? 0), t: carbTarget, unit: "g", c: "var(--gold)", icon: <TbBread size={14} /> },
+    { key: "p", label: "Protein", v: sum((m) => m.protein), t: proteinTarget, unit: "g", c: "var(--teal-fill)", icon: <TbMeat size={14} /> },
+    { key: "c", label: "Carbs", v: sum((m) => m.carbsG ?? 0), t: carbTarget, unit: "g", c: "var(--gold-fill)", icon: <TbBread size={14} /> },
     { key: "f", label: "Fat", v: sum((m) => m.fatG ?? 0), t: fatTarget, unit: "g", c: "var(--info)", icon: <TbDroplet size={14} /> },
   ];
   const left = Math.max(0, Math.round(kcalTarget - kcal));
@@ -61,9 +61,9 @@ function TimeOfDayBar({ meals }: { meals: MealDto[] }) {
   const total = buckets.breakfast + buckets.lunch + buckets.dinner + buckets.snack;
   if (total <= 0) return null;
   const items: { key: MealDto["mealType"]; label: string; c: string }[] = [
-    { key: "breakfast", label: "Breakfast", c: "var(--gold)" },
+    { key: "breakfast", label: "Breakfast", c: "var(--gold-fill)" },
     { key: "lunch", label: "Lunch", c: "var(--accent)" },
-    { key: "dinner", label: "Dinner", c: "var(--teal)" },
+    { key: "dinner", label: "Dinner", c: "var(--teal-fill)" },
     { key: "snack", label: "Snack", c: "var(--info)" },
   ];
   return (

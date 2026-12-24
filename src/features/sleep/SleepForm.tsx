@@ -42,13 +42,13 @@ function Fields({ date, entry, onDone }: { date: string; entry: SleepDto | null;
   return (
     <>
       <div style={{ display: "flex", gap: 12, marginBottom: 12 }}>
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 4 }}>Slept at</div>
-          <TimeSelect value={sleepAt} onChange={setSleepAt} />
+          <TimeSelect label="Fell asleep" value={sleepAt} onChange={setSleepAt} />
         </div>
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 4 }}>Woke at</div>
-          <TimeSelect value={wakeAt} onChange={setWakeAt} />
+          <TimeSelect label="Woke up" value={wakeAt} onChange={setWakeAt} />
         </div>
       </div>
       <div style={{ textAlign: "center", marginBottom: 12, fontWeight: 700, color: VIOLET }}>{fmtDuration(preview)}</div>

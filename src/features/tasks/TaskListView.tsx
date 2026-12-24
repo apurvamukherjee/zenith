@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { Button, Segmented, App, Popconfirm } from "antd";
 import { motion, AnimatePresence } from "framer-motion";
@@ -49,24 +49,7 @@ export function TaskListView() {
       .map(([title]) => title);
   }, [listId]) ?? [];
 
-  // Location reminder check — on mount, check if any task in this list has a location nearby
-  const [locationBanner, setLocationBanner] = useState<string | null>(null);
-  useEffect(() => {
-    if (!("geolocation" in navigator)) return;
-    const tasksWithLocation = activeTasks.filter((t) => t.location && t.status === "todo");
-    if (!tasksWithLocation.length) return;
-
-    navigator.geolocation.getCurrentPosition(
-      () => {
-        // Simple check: if user added a location string, we can't geocode it without an API.
-        // Instead, show a gentle reminder that they have location-tagged tasks today.
-        const locationTasks = tasksWithLocation.map((t) => t.title).join(", ");
-        setLocationBanner(`Location tasks: ${locationTasks}`);
-      },
-      () => { /* location denied — silent */ },
-      { enableHighAccuracy: false, maximumAge: 300000 },
-    );
-  }, [listId]);
+  const placed = activeTasks.filter((t) => t.location && t.status === "todo");
 
   async function handleQuickAdd() {
     const text = input.trim();
@@ -93,10 +76,10 @@ export function TaskListView() {
         </div>
       } />
 
-      {/* Location banner */}
-      {locationBanner && (
+      {/* Tasks tied to a place */}
+      {placed.length > 0 && (
         <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-soft)", marginBottom: 10, padding: "6px 10px", background: "var(--surface)", borderRadius: 8, border: "1px solid var(--border)" }}>
-          <TbMapPin size={13} style={{ flexShrink: 0 }} /> {locationBanner}
+          <TbMapPin size={13} style={{ flexShrink: 0 }} /> {placed.map((t) => `${t.title} (${t.location})`).join(", ")}
         </div>
       )}
 

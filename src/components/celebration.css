@@ -1,0 +1,24 @@
+.pr { position: fixed; top: calc(15vh + var(--sat)); left: 0; right: 0; z-index: 10000; pointer-events: none; overflow: hidden; padding: 12px 0; }
+.pr-slab { margin: 0 -12px; font-family: var(--font-display); background: #ffb02e; color: #0a0a0b; box-shadow: 0 24px 60px -20px rgba(255, 176, 46, .55); }
+.pr-slab[data-kind="arc"] { background: #ff2a3c; color: #fff; box-shadow: 0 24px 60px -20px rgba(255, 42, 60, .55); }
+.pr-in { max-width: 480px; margin: 0 auto; padding: 14px 32px 12px; display: grid; justify-items: start; }
+.pr-kind { font-size: 13px; font-weight: 900; font-stretch: 85%; letter-spacing: .16em; text-transform: uppercase; }
+.pr-value { font-size: clamp(44px, 14.5vw, 68px); font-weight: 900; font-stretch: 72%; line-height: .95; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.pr-value--text { font-size: 32px; line-height: 1.05; }
+.pr-title { font-size: 17px; font-weight: 800; font-stretch: 88%; margin-top: 3px; }
+.pr-detail { font-size: 14px; font-weight: 700; font-stretch: 92%; opacity: .75; }
+.pr-quote { background: #0a0a0b; color: #ffb02e; font-size: 14px; font-weight: 700; font-stretch: 92%; padding: 8px 32px; }
+.pr-quote { text-align: center; }
+
+/* Level up */
+.lu {
+  position: fixed; inset: 0; z-index: 9999; border: 0; padding: 24px; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: radial-gradient(circle at 50% 38%, #2a0409 0, #050506 62%); color: #f6f6f7; font-family: var(--font-display); text-align: center; cursor: pointer;
+}
+.lu .z-tach { --surface-3: #232329; margin-bottom: 6px; }
+.lu-num { font-size: 104px; font-weight: 900; font-stretch: 70%; line-height: .85; letter-spacing: -.03em; }
+.lu-kind { font-size: 13px; font-weight: 800; font-stretch: 80%; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: #9a9aa4; }
+.lu-name { font-size: 40px; font-weight: 900; font-stretch: 84%; line-height: 1; transform: skewX(-6deg); text-transform: uppercase; }
+.lu-line { max-width: 300px; margin: 10px 0 0; font-size: 17px; font-weight: 600; font-stretch: 95%; line-height: 1.35; }
+.lu-foot { position: absolute; bottom: calc(36px + var(--sab)); font-size: 13px; font-weight: 600; color: #9a9aa4; }

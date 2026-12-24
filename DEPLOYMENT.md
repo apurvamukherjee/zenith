@@ -92,8 +92,10 @@ doesn't exist yet.
    default (`npm run build`)... but override it anyway so it also pushes your
    Convex functions on every deploy:
    ```
-   npx convex deploy --cmd 'npm run build'
+   if [ "$VERCEL_ENV" = "production" ]; then npx convex deploy --cmd 'npm run build'; else npm run build; fi
    ```
+   The check matters: a Production deploy key is refused on preview builds, so
+   the plain `npx convex deploy --cmd ...` turns every pull request red.
 3. **Environment Variables** → add both, pasted directly from step 2:
    - `VITE_CONVEX_URL` — the Production Cloud URL
    - `CONVEX_DEPLOY_KEY` — the Production deploy key

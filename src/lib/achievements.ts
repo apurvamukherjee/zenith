@@ -1,6 +1,7 @@
 import { db } from "../db/db";
 import { computeScoresForMonth } from "./dayScore";
 import { computeUnifiedStreak } from "./streak.utils";
+import { volumeLoad } from "./workout.utils";
 import type { GlyphName } from "../components/ColdIcon";
 import { arcBadgeFacts, type ArcBadgeFacts } from "./arcCalendar";
 import { wraithHp, parseJson, type TrialScore } from "./arcBosses";
@@ -204,7 +205,7 @@ export async function buildContext(waterGoal: number, proteinTarget: number): Pr
     distinctActiveDays: activeDates.length,
     totalSessions: sessions.length,
     totalSets: sets.length,
-    totalVolume: Math.round(sets.reduce((a, s) => a + s.weightKg * s.reps, 0)),
+    totalVolume: volumeLoad(sets),
     maxWeight: sets.reduce((m, s) => Math.max(m, s.weightKg), 0),
     prCount: sets.filter((s) => s.isPR).length,
     perfectDays,

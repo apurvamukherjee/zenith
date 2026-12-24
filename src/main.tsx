@@ -6,6 +6,7 @@ import "./components/ui/ui.css";
 import App from "./App";
 import { convexConfigured } from "./lib/convexClient";
 import { initStatusBar } from "./lib/nativeShell";
+import { startOffline } from "./lib/offline";
 import { inject } from "@vercel/analytics";
 import { installDevClock } from "./lib/devClock";
 if (import.meta.env.DEV) installDevClock();
@@ -14,7 +15,7 @@ initStatusBar();
 // Without this, IndexedDB is "best effort" and the OS may clear it under storage
 // pressure — the one way data disappears without an uninstall.
 void navigator.storage?.persist?.();
-if ("serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js");
+void startOffline().catch(() => { /* private windows refuse service workers; the app runs without one */ });
 
 const container = document.getElementById("root")!;
 if (convexConfigured) {

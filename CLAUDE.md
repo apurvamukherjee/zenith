@@ -1,10 +1,10 @@
-# CLAUDE.md — Zenith (through Phase 11)
+# CLAUDE.md — Zenith
 
 ## What this is
 
 **Zenith — "Own the peak."** A local-first personal tracker for a 22-year-old
 lifter/student in West Bengal. Tracks gym training, nutrition, sleep, water,
-study, and bike fuel in one app. Gothic dark theme (black + red) is the default.
+study, and bike fuel in one app. Redline dark (carbon black + red) is the default.
 Phase 5 adds XP leveling + social leaderboard via Convex (migrated from
 Supabase in Phase 5.1). Phases 6–9 rebuilt the Calendar into a full
 Google-Calendar-style Month/Week/Day surface with a unified Tasks/Events
@@ -16,7 +16,7 @@ Brand: **Zenith** · tagline **"Own the peak"** · signature **"by Apurva"**
 
 ## Stack
 
-React 19 + TypeScript (strict) + Vite 5 + Ant Design 5 + Dexie (IndexedDB v9) +
+React 19 + TypeScript (strict) + Vite 5 + Ant Design 5 + Dexie (IndexedDB) +
 Framer Motion + Recharts + react-icons (Tabler `react-icons/tb`) + React Router 6
 + dayjs + optional Convex (`convex` + `@convex-dev/auth`, backend in `convex/`).
 **Zero @ant-design/icons** — everything uses Tabler.
@@ -27,6 +27,8 @@ Framer Motion + Recharts + react-icons (Tabler `react-icons/tb`) + React Router 
 npm install
 npm run dev     # Network URL for phone testing
 npm run build   # must be clean before any change is considered done
+npm run lint
+npm test        # unit tests, plus test/database.test.ts: a v16 database and backup must survive any schema change
 ```
 
 ## Architecture
@@ -34,20 +36,21 @@ npm run build   # must be clean before any change is considered done
 ```
 UI (features/*/*.tsx)        ← never touches Dexie directly
   └─ data hooks (use*.ts)    ← ONLY place Dexie is read/written
-       └─ db (src/db/db.ts)  ← typed tables, versioned schema v13, export/import
+       └─ db (src/db/db.ts)  ← typed tables, `SCHEMA_VERSION`, export/import
 ```
 
 Mutation bus (`lib/mutations.ts`) fires on every Dexie write → cloud auto-backup
 debounces a push → XP engine grants XP → achievement engine checks badges.
 
-## Routes (19 total + 404)
+## Routes (20 total + 404)
 
 | Path | Page | Tab? |
 |------|------|------|
 | `/` | DashboardPage (Home) | yes |
-| `/workout` | SessionLogger (Train) | yes |
+| `/workout` | TrainPage (Train) | yes |
 | `/planner` | WorkoutPlanner | no |
-| `/progress` | WorkoutProgressPage | no |
+| `/progress` | WorkoutProgressPage (`?ex=Name` opens one exercise) | no |
+| `/history` | HistoryPage (past workouts: edit, delete, share) | no |
 | `/nutrition` | NutritionPage | yes |
 | `/study` | StudyPage (Learn) | yes |
 | `/profile` | ProfilePage (Stats) | yes |
@@ -66,8 +69,8 @@ debounces a push → XP engine grants XP → achievement engine checks badges.
 
 Plus a `*` catch-all → 404 page (in `AnimatedRoutes.tsx`).
 
-BottomNav = 5 tabs (Home, Train, Nutrition, Learn, Stats). NavStrip = 5 secondary
-chips (Water, Sleep, Fuel, Progress, Calendar).
+BottomNav = 5 tabs (Home, Train, Nutrition, Learn, Stats). Beside them the bolt button opens `QuickLog`.
+`AppBar` is one row: back (off the tabs) plus the tracker chips (Water, Sleep, Fuel, Spend, Habits, Progress, Calendar).
 
 **Stats vs Settings (Phase 2 split):** `/profile` (Stats) is now **read-only
 insights only** — weekly review, year heatmap, photo timeline, efficiency, body
@@ -86,7 +89,7 @@ and committed, not hand-edited.
 ```
 src/
   db/types.ts          DTOs (all tables)
-  db/db.ts             Dexie schema v2, export/import, mutation hooks
+  db/db.ts             Dexie schema, export/import, mutation hooks
   config/
     exerciseLibrary.ts   Exercise seed data (plain .ts, NO JSX)
     seedProgram.ts       Seeds exercises + default plan + plan catalog on first launch
@@ -109,9 +112,8 @@ src/
     useBackClose.ts      Back button dismisses an overlay instead of navigating
   components/
     AppShell.tsx, AppBar.tsx, AnimatedRoutes.tsx, BottomNav.tsx
-    SplashScreen.tsx     Gothic animated splash with particles
-    QuickLogFab.tsx      Floating lightning-bolt action button
-    NavStrip.tsx         Secondary scrollable chip row (scroll pos persisted)
+    SplashScreen.tsx     Start-up sequence: shift lights, ridge trace, wordmark
+    QuickLog.tsx         The sheet behind the dock's bolt button
     BodyMap.tsx          Anatomical front/back body map (heat, glow, entrance + flash animations),
                          MuscleGlyph (cropped single-muscle icon), MusclePicker / ExerciseMusclePicker
     MuscleCard.tsx       Body map + per-muscle rows; shared by Train, Planner (weekly volume), Progress (muscle heat)
@@ -120,9 +122,9 @@ src/
     PageTransition.tsx, SectionTitle.tsx, MetricCard.tsx, AnimatedNumber.tsx
   features/
     dashboard/           Home: discipline ring, streak, hero card, quick-add
-    gym/                 SessionLogger (execution) + WorkoutPlanner (building) + useGym.ts
+    gym/                 TrainPage (doing) + WorkoutPlanner (planning); see Training below
                           + usePlans.ts/PlanSwitcherSheet.tsx (Phase 11 multi-plan switching)
-    workout/             WorkoutProgressPage (e1RM charts, PR log)
+    workout/             WorkoutProgressPage (strength, records, muscles) + HistoryPage
     water/               Pace-aware hydration tracking
     sleep/               Bed/wake, quality, debt
     study/               Learning paths, topic backlog, time logging
@@ -169,12 +171,15 @@ Rule: style prop → CSS var. SVG/Progress attribute → `useTokens()`.
   (`--surface #101013`, `-2 #17171b`, `-3 #1f1f24`), `--border #232329`.
   Redline red `--accent #ff2a3c`, ember orange `--teal #ff6a1f` (second stop
   of heat gradients), `--gold #ffb02e`, and **volt** `--volt`/`--success
-  #c8ff2e` for done / PR / win states. No warm tint on neutrals.
+  #c8ff2e` for done / win states. No warm tint on neutrals.
+- **Light theme:** `--accent`, `--gold`, `--teal`, `--volt` are dark enough to be
+  text (4.5:1). Rings, bars and day fills use `--gold-fill`, `--teal-fill` and
+  `--volt-fill` instead, or they go brown.
+- **Smallest text is 11px**, everywhere.
 - **Type:** Inter for body; **Archivo** (variable weight + width, one file in
   `public/fonts/`) for all display text via `var(--font-display)`. Display
   text runs condensed (`font-stretch` ~72–86%) and heavy (800–900); page
-  titles, hero titles and eyebrows are uppercase. The splash wordmark uses the
-  expanded end (`.gothic` → 125%). Never hard-code a font name — use the var.
+  titles, hero titles and eyebrows are uppercase. Never hard-code a font name — use the var.
 - **Shape:** cards/tiles/lists 12px, buttons 9px, inputs 10px, chips/pills
   6–8px. No new 20px+ radii.
 - **Density (compact):** page gutter 12px (`.z-page`, Home `.hb-page`),
@@ -230,7 +235,7 @@ Rule: style prop → CSS var. SVG/Progress attribute → `useTokens()`.
 - The old `config/pplProgram.ts` is deleted. `seedProgram.ts` seeds from
   `exerciseLibrary.ts` into Dexie tables. The Planner edits those tables directly.
 - `features/workout/useWorkoutProgress.ts` holds the Progress page's read-only
-  queries. All write logic lives in `features/gym/useGym.ts`.
+  queries. Set and session writes live in `features/gym/session.ts`, plan writes in `useGym.ts`.
 
 ## Deployment
 
@@ -296,7 +301,7 @@ All 10 calendar features implemented in `features/calendar/CalendarPage.tsx`:
    avg score/best week/volume/sets/study time for the visible month.
 3. **Per-module filter** — `lib/dayScore.ts` `DayMetrics` + `filteredValue()`
    recolors the grid by water/sleep/session/protein instead of the blend.
-4. **Workout backfill** — `features/gym/useGym.ts` `backfillSession(date, dayId)`
+4. **Workout backfill** — `features/gym/session.ts` `backfillSession(date, dayId)`
    logs every planned set at the program's target weight/mid-range reps for a
    missed day.
 5. **On this day** — `dayScore.ts` `onThisDayComparisons()`, shows last-week/
@@ -363,14 +368,10 @@ Schema bumped to **v4** with 4 new tables:
   gradient). Meant as the base layout for a native widget later.
 
 ### New components (all reusable)
-- `components/RestTimer.tsx` — circular countdown, pause/skip, haptic on zero.
-  Mounted inside SessionLogger's ExerciseBlock; auto-starts on set completion
-  via a `doneCountRef` change detector.
 - `components/PwaInstallPrompt.tsx` — listens for `beforeinstallprompt`,
   shows a subtle install nudge; dismissal remembered in localStorage.
 
 ### Existing pages, extended
-- `/workout` — RestTimer in each exercise card
 - `/` — streak-in-danger banner appears at 21:00+ when today's score is 0
 - `/nutrition` — meal templates chip row + "save this meal as template" button
 - `/sleep` — SleepDebtCard shows accumulated shortfall + recovery projection
@@ -436,7 +437,7 @@ Schema bumped to **v4** with 4 new tables:
 - **`useBackClose(open, onClose)`** (`hooks/useBackClose.ts`): pushes a throwaway
   history entry so the device/browser Back button dismisses an overlay instead of
   navigating. Applied to the Calendar `DayDetailModal` and `AddGoalModal`.
-- **NavStrip** persists its horizontal scroll across route changes (module-level cache).
+- **AppBar**'s chip row persists its horizontal scroll across route changes (module-level cache).
 - **Theme flash** killed via the `localStorage["zenith-theme"]` first-paint cache
   (see conventions note above).
 - **Numeric keyboards:** every `<InputNumber>` carries `inputMode="decimal"`.
@@ -493,7 +494,7 @@ Schema bumped to **v4** with 4 new tables:
 - **Adaptive theme** — removed (2026-10). It ended up publishing a
   `--time-grad` variable that nothing read; `--hero` stays gothic dark always.
 - **Voice log** — `useVoiceLog` wraps Web Speech API; `VoiceLogModal` mounts on
-  the FAB grid (now 6 cols). Parses "200g paneer" / "3 eggs" and fuzzy-matches
+  the `QuickLog` sheet. Parses "200g paneer" / "3 eggs" and fuzzy-matches
   the catalog. Gracefully hides on unsupported browsers (iOS Safari).
 - **Before / after slider** — `BeforeAfterSlider` in Profile reuses `dayPhotos`;
   auto-picks oldest+newest, allows manual date-pair selection, draggable divider.
@@ -845,66 +846,47 @@ gives `/planner` + `/workout` a full visual redesign.
   the plan-file replace-import already shipped in Settings; logged history
   (sessions/sets/PRs/XP) is never deleted, just no longer joined to a specific
   day template after a switch.
-- **Gym tab visual redesign** (`SessionLogger.tsx` + `WorkoutPlanner.tsx`,
-  full redesign, not just the plan-switching UI): both screens got a gradient
-  hero banner (red/black gothic, matching the plan-name + day-name + muscle
-  chips + progress), a pill-based day switcher/weekly-schedule strip replacing
-  the old plain `Segmented`/list, and bolder exercise/day card treatment. All
-  underlying write logic (`useGym.ts`) is unchanged — this was a visual/layout
-  pass, not a data-flow rewrite.
 
-## Phase 12 — Train tab revamp: fast logging, rest dock, live supersets (2026-10)
+## Training (`features/gym/`, `lib/training/`) — schema v17, 2026-12
 
-Rebuild of `/workout` (`SessionLogger.tsx`) for speed. No schema change — every
-write goes through the existing `useGym.ts` functions plus two small additions.
+This section describes the code as it stands. The Phase 11 notes above it are history.
 
-- **Set table** (`features/gym/SetRow.tsx`): SET / KG / REPS / PREV / ✓ grid. The
-  first pending set is highlighted; tapping its ✓ logs the pre-filled values
-  (autofill order unchanged: last set this session → usage history → ghost →
-  plan). Tapping KG/REPS opens **`SetSheet.tsx`** — big typed numbers, ±step
-  chips (5 kg for `LEG_MUSCLES`, else 2.5), rep-range quick picks, "last time"
-  copy, and the single drop-stage editor. Logged sets: tap to edit, swipe left
-  to delete with a 6s Undo toast (`restoreSet()` re-adds the exact row).
-- **Full plan is the default view**; Focus (`GymFocusMode`) is opt-in via the
-  Full plan / Focus toggle and no longer auto-opens on the first set.
-- **`RestDock.tsx`** pins the rest countdown above the bottom nav on `/workout`
-  (±15s via `addRest()` in `lib/restTimerStore.ts`, pause, skip, "Next · …"
-  from `findNextSet()`). The old per-card `components/RestTimer.tsx` is deleted;
-  `GlobalRestChip` still covers every other route.
-- **Finished blocks fold** to one line (`useDoneFold`) and the list scrolls to
-  the next block. Hero shows sets / kg moved / time; session time is derived
-  from the first and last logged set's `createdAt`, so it survives reloads.
-- **Rest/scroll triggers are freshness-gated** (`justLogged`, 5s): blocks mount
-  before `useSessionSets` resolves, so a reload bumps counts 0 → N and would
-  otherwise restart rest and auto-scroll. Rest now also fires after an
-  exercise's last set (you rest before the next one) — only the day's final
-  set skips it.
-- **Mid-workout supersets** (`SupersetPicker.tsx`): chain button on any block →
-  pick a partner → `linkSuperset()` links it and moves it next to the anchor's
-  group in one transaction (`placeAfterGroup()` in `groupExercises.ts`, covered
-  by `groupExercises.test.ts` — `node --test src/features/gym/*.test.ts`). It's
-  permanent (edits the live plan). Unlinking keeps the new order. Inside a
-  superset only the partner returned by `findNextInGroup()` (moved from
-  `GymFocusMode` into `groupExercises.ts`) has a live row, so the highlight hops
-  A → B → rest.
-- **Today-only arrangement**: each block's ⋯ menu (Do this next / Superset
-  with… / Complete all sets / Skip today). Skips and the custom order live on
-  today's `workoutSessions` row as `skipped`/`todayOrder` (item keys = first
-  `dayExercise` id of a block; optional, unindexed, no version bump) and never
-  touch the plan. `arrangeForToday()`/`doNextOrder()` in `groupExercises.ts`
-  apply them (tested); everything downstream — totals, next set, "Complete
-  full day", Focus mode — runs off the arranged `todayExercises`. Skipped
-  blocks list at the bottom with Restore.
-- **Add exercise mid-session** (`AddExerciseSheet.tsx`): adds to the day's plan
-  with the Planner's defaults (3 × 8–12, 0 kg, 90s), today's muscles first.
-- **End-of-workout card** (`SessionSummary.tsx`): time, volume with % vs the
-  previous session of that day (`useLastSessionVolume`), sets, PRs, and a
-  share (Web Share, clipboard fallback). Reaching 100% also ends any running
-  rest — "Complete full day" writes one set at a time, and its in-between
-  renders would otherwise start one.
-- **Look**: hard 1px borders, tabular numerals, uppercase micro-labels, red only
-  as signal (next set, rest, ticks). No gradients/glows on cards — keep it that
-  way; styles live in `features/gym/train.css`.
+**Who decides what:**
+
+| Module | Job |
+|---|---|
+| `lib/training/*` | Pure rules, no imports from the app: `coach.ts` (targets), `loading.ts` (plates, warm-ups), `block.ts` (training blocks), `readiness.ts`, `records.ts`, `exercise.ts` (what counts as bodyweight, barbell, timed). |
+| `todayWorkout.ts` | `buildToday()`: plan + today's changes + sets + history in, the whole workout out (slots, what's next, volume, time left). Pure and tested. |
+| `session.ts` | Every read and write of sessions and sets. Nothing else writes them. |
+| `useWorkoutActions.tsx` | What a tap does: log, rest, celebrate, swap, skip, finish. The full plan and Focus both call it. |
+| `useGym.ts` | The exercise library and the plan (days, planned exercises, week). |
+
+**Rules worth knowing before changing any of it:**
+
+- **Bodyweight lifts.** `weightKg` is what was *added* (negative = band or machine help). `bwKg` on the set is the
+  lifter's weight that day. Volume and records use the sum through `setLoad()`/`setVolume()` in `lib/workout.utils.ts`,
+  which also counts drop stages. Never multiply `weightKg * reps` yourself.
+- **Targets** (`prescribe()`): double progression. Every set at the top of the range last time → one step up; missed the
+  bottom → same again; stuck three workouts → drop 10%. A block's easy week and a low readiness score both ease it off,
+  and the reason is always shown.
+- **Today only.** Skips, order, swaps, extra sets and added exercises live on the session row (`skipped`, `todayOrder`,
+  `swaps`, `setCounts`, `added`), never in the plan. Added exercises get negative ids.
+- **Past midnight.** A workout still going within 4 hours of its last set carries on in yesterday's session
+  (`currentDayId()`/`ensureSession()`).
+- **`isPR`** is re-derived for the exercise whenever a set is added, edited, deleted or restored.
+- **Rest** (`lib/restTimerStore.ts`) keeps its end time in `localStorage["zenith:rest"]`, so it survives a reload. It's a
+  clock, not user data, which is why it isn't in Dexie.
+- **Training blocks**: `blockStart` + `blockWeeks` settings. The last week is the easy one.
+- **Colour on Train**: red = now, volt = done, gold = record. Nothing else gets those three.
+- The dial is `components/ui/Tach.tsx`, the number input is `components/ui/Stepper.tsx` (tap, hold, or type).
+- Inside a superset only the partner that's owed has the live set (`findNextInGroup()`), and rest waits for the round.
+
+## Offline (`public/sw.js`, `lib/offline.ts`, `vite.config.ts`)
+
+The build writes the list of its own files into `sw.js` (the `offline()` plugin in `vite.config.ts`). The worker caches
+them all on install, so the app opens with no signal. A new version waits until the person taps **Update** in
+`UpdateReady`, never mid-set. It only answers for this origin and is unregistered in the native apps, which carry their
+own files.
 
 ## Body map (muscle visuals)
 

@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../db/db";
-import type { ExerciseDto, MuscleGroup, TaskDto, TaskListDto, WorkoutDayDto } from "../../db/types";
+import type { MuscleGroup, TaskDto, TaskListDto, WorkoutDayDto } from "../../db/types";
 import { muscleLoad } from "../gym/muscleLoad";
+import { currentDayId, loadWorkout } from "../gym/session";
+import { suggestSet } from "../gym/todayWorkout";
+import { fmtLoadKg } from "../../lib/workout.utils";
 import { computeTodayScore } from "../../lib/todayScore";
 import { computeUnifiedStreak, isFreezeAvailable } from "../../lib/streak.utils";
 import { computeScoresForMonth, type DayMetrics } from "../../lib/dayScore";
@@ -65,39 +68,46 @@ export interface TrainingToday {
   exercises: number;
   totalSets: number;
   doneSets: number;
-  estMin: number;
+  minutesLeft: number;
+  finished: boolean;
+  volume: number;
+  /** What the next set asks for, e.g. "Bench Press, 62.5 kg × 8". */
+  nextSet: { name: string; load: string } | null;
   /** Next scheduled training day when today is rest. */
   next: { name: string; weekday: number } | null;
 }
 
+const RESTING: Omit<TrainingToday, "next"> = {
+  day: null, muscles: [], exercises: 0, totalSets: 0, doneSets: 0, minutesLeft: 0, finished: false, volume: 0, nextSet: null,
+};
+
+// The same workout Train shows, so the card can't disagree with the page:
+// skips, swaps and a day picked off-schedule all count here too.
 export function useTrainingToday(): TrainingToday | undefined {
   const date = todayKey();
   return useLiveQuery(async () => {
-    const wd = new Date().getDay();
-    const schedule = await db.weekSchedule.toArray();
-    const dayId = schedule.find((s) => s.weekday === wd)?.dayId;
-    const day = dayId ? (await db.workoutDays.get(dayId)) ?? null : null;
-    if (!day?.id) {
-      let next: TrainingToday["next"] = null;
-      for (let i = 1; i <= 7 && !next; i++) {
-        const w = (wd + i) % 7;
-        const id = schedule.find((s) => s.weekday === w)?.dayId;
+    const dayId = await currentDayId();
+    const w = dayId ? await loadWorkout(dayId) : null;
+    if (!w) {
+      const wd = new Date().getDay();
+      const schedule = await db.weekSchedule.toArray();
+      for (let i = 1; i <= 7; i++) {
+        const weekday = (wd + i) % 7;
+        const id = schedule.find((s) => s.weekday === weekday)?.dayId;
         const d = id ? await db.workoutDays.get(id) : undefined;
-        if (d) next = { name: d.name, weekday: w };
+        if (d) return { ...RESTING, next: { name: d.name, weekday } };
       }
-      return { day: null, muscles: [], exercises: 0, totalSets: 0, doneSets: 0, estMin: 0, next };
+      return { ...RESTING, next: null };
     }
-    const [plan, session] = await Promise.all([
-      db.dayExercises.where({ dayId: day.id }).toArray(),
-      db.workoutSessions.where({ date, dayId: day.id }).first(),
-    ]);
-    const library = (await db.exercises.bulkGet(plan.map((p) => p.exerciseId))).filter((e): e is ExerciseDto => !!e);
-    const { hot: muscles } = muscleLoad(day.muscles, plan, library);
-    const doneSets = session?.id ? await db.workoutSets.where({ sessionId: session.id }).count() : 0;
-    const totalSets = plan.reduce((s, e) => s + e.sets, 0);
-    // ~40s under the bar per set plus its programmed rest.
-    const estMin = Math.round(plan.reduce((s, e) => s + e.sets * (40 + e.restSec), 0) / 60);
-    return { day, muscles, exercises: plan.length, totalSets, doneSets, estMin, next: null };
+    const slots = [...w.slots.values()];
+    const n = w.next;
+    const s = n && suggestSet(n.slot, n.setIndex);
+    return {
+      day: w.day, muscles: muscleLoad(w.day.muscles, slots.map((x) => x.plan), slots.map((x) => x.ex)).hot,
+      exercises: slots.length, totalSets: w.totalSets, doneSets: w.doneSets, minutesLeft: w.minutesLeft, finished: w.finished, volume: w.volume,
+      nextSet: n && s ? { name: n.slot.ex.name, load: `${fmtLoadKg(s.weightKg, n.slot.bodyweight)} × ${s.reps}` } : null,
+      next: null,
+    };
   }, [date]);
 }
 

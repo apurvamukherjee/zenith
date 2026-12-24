@@ -1,0 +1,35 @@
+/* ---- Weekly volume ---- */
+.hw { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: repeating-linear-gradient(118deg, transparent 0 18px, color-mix(in srgb, var(--ink) 2.6%, transparent) 18px 19px), linear-gradient(180deg, var(--surface-2), var(--surface)); }
+.hw-head b { display: block; font-family: var(--font-display); font-stretch: 66%; font-size: 46px; font-weight: 900; line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.hw-head span { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.hw-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: end; gap: 5px; height: 84px; margin-top: 12px; }
+.hw-bars button { height: 100%; display: flex; align-items: flex-end; padding: 0 1px; border: 0; background: none; cursor: pointer; }
+.hw-bars i { display: block; width: 100%; border-radius: 2px; transform: skewX(-9deg); transform-origin: bottom; background: color-mix(in srgb, var(--ink) 24%, transparent); transition: background 0.15s; }
+.hw-bars button[aria-pressed="true"] i { background: var(--accent); box-shadow: 0 0 16px var(--ember-glow); }
+
+/* ---- Workout rows ---- */
+.hx-count { font-variant-numeric: tabular-nums; }
+.hx-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.hx + .hx { border-top: 1px solid var(--border); }
+.hx-main { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.hx-main:focus-visible { outline-offset: -3px; }
+.hx-date { flex-shrink: 0; width: 32px; display: flex; flex-direction: column; align-items: center; }
+.hx-date b { font-family: var(--font-display); font-stretch: 70%; font-size: 24px; font-weight: 900; line-height: 0.95; font-variant-numeric: tabular-nums; }
+.hx-date small { font-size: 12px; color: var(--ink-soft); }
+.hx-text { flex: 1; min-width: 0; }
+.hx-title { display: block; font-family: var(--font-display); font-stretch: 78%; font-size: 16px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hx-meta { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.hx-pr { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 700; color: var(--gold); }
+.hx-chev { flex-shrink: 0; color: var(--ink-soft); transition: transform 0.2s; }
+.hx.is-open .hx-chev { transform: rotate(180deg); }
+.hx-body { padding: 0 12px 6px 56px; }
+.hx-note { display: flex; gap: 6px; margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: var(--ink); }
+.hx-note svg { flex-shrink: 0; margin-top: 2px; color: var(--ink-soft); }
+.hx-lift + .hx-lift { margin-top: 8px; }
+.hx-lift__name { min-height: 28px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.hx-sets { display: flex; flex-wrap: wrap; gap: 5px; }
+.hx-sets button { min-width: 58px; min-height: 38px; padding: 0 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--ink); font-family: var(--font-display); font-stretch: 76%; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
+.hx-sets button i { margin: 0 1px; font-style: normal; opacity: 0.55; }
+.hx-sets button.is-pr { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+.hx-del { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 13px; cursor: pointer; }
+.hx-more { margin-top: 12px; min-height: 46px; }

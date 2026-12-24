@@ -13,19 +13,19 @@
 .gl-rings .z-rings svg circle:first-child { opacity: 0.9; }
 .gl-score { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 .gl-score small { font-size: 18px; opacity: 0.7; }
-.gl-score__label { margin-top: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; }
+.gl-score__label { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.6; }
 .gl-pillars { display: flex; gap: 14px; margin-top: 16px; font-size: 11px; font-weight: 800; }
 .gl-pillars span { display: inline-flex; align-items: center; gap: 4px; opacity: 0.55; }
 .gl-pillars span.is-done { opacity: 1; }
 .gl-pillars em { font-style: normal; color: #fff; }
 .gl-streak { display: flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 14px; font-family: var(--font-display); font-stretch: 80%; font-size: 22px; font-weight: 800; }
-.gl-streak svg { color: #ff2740; filter: drop-shadow(0 0 8px rgba(255, 39, 64, 0.6)); }
+.gl-streak svg { color: var(--accent); filter: drop-shadow(0 0 8px var(--ember-glow)); }
 .gl-week { display: flex; gap: 6px; margin-top: 10px; }
 .gl-week i { width: 18px; height: 18px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); }
-.gl-week i.is-high { background: #37d67a; }
-.gl-week i.is-mid { background: #f6b93b; }
-.gl-week i.is-low { background: #ff5c7a; }
-.gl-brand { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 10.5px; letter-spacing: 0.22em; opacity: 0.55; }
+.gl-week i.is-high { background: #c8ff2e; }
+.gl-week i.is-mid { background: #ffb02e; }
+.gl-week i.is-low { background: #ff2a3c; }
+.gl-brand { display: flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 11px; letter-spacing: 0.22em; opacity: 0.55; }
 .gl-brand img { object-fit: contain; }
 .gl-share { min-height: 48px; padding: 0 28px; }
 html[data-motion="reduce"] .gl-glow { animation: none; }

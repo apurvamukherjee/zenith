@@ -16,7 +16,7 @@ export function Skeleton({ height = 16, width = "100%", radius = 6, style }: Pro
       style={{
         height, width, borderRadius: radius,
         // UI #2 — red-tinted shimmer instead of the old grey. Even loading
-        // states now feel gothic. `var(--ember-inner)` sits between the
+        // states match the theme. `var(--ember-inner)` sits between the
         // two surface tones so the wave still reads on both light + dark.
         background: "linear-gradient(90deg, var(--surface) 0%, var(--ember-inner) 50%, var(--surface) 100%)",
         backgroundSize: "200% 100%",

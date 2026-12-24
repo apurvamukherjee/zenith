@@ -74,7 +74,6 @@ export function useArcToday(trainedToday: MuscleGroup[] | undefined): ArcToday |
       gauntlet: date >= GAUNTLET.start && date <= GAUNTLET.end
         ? rows.filter((r) => isKept(r) && r.date >= GAUNTLET.start && r.date <= GAUNTLET.end).length : null,
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date, joined, reserves, readinessRaw, avoidKey, examUntil]);
 }
 
@@ -102,7 +101,7 @@ async function celebrateMilestone(): Promise<void> {
   const hit = MILESTONES.filter((m) => kept >= m && !seen.includes(m)).pop();
   if (!hit) return;
   await setSetting("arcMilestones", [...seen, ...MILESTONES.filter((m) => m <= hit && !seen.includes(m))].join(","));
-  celebrate({ kind: "arc", title: hit === 61 ? "61 days. The arc is closed." : `${hit} days kept.`, subtitle: hit < 61 ? `${61 - hit} to go. Winter's still coming.` : "You did the whole winter." });
+  celebrate({ kind: "arc", title: hit === 61 ? "61 days. The arc is closed." : `${hit} days kept.`, detail: hit < 61 ? `${61 - hit} to go. Winter's still coming.` : "You did the whole winter." });
 }
 
 /** Sick/injury pause — today or, at most, yesterday. */

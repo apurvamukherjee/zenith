@@ -15,14 +15,17 @@ const DEFAULT_PLAN = { sets: 3, repLow: 8, repHigh: 12, weightKg: 0, restSec: 90
 // Library picker for both the Planner and the Train tab. Creating a custom
 // exercise swaps the list for a form in the same sheet, rather than stacking
 // a second sheet (two useBackClose history entries unwind each other).
-export function AddExerciseSheet({ open, onClose, dayId, dayMuscles, day, hint = "Adds to this day in your plan, at the end of today's list." }: {
-  open: boolean; onClose: () => void; dayId: number; dayMuscles: MuscleGroup[]; day: DayExerciseDto[]; hint?: string;
+export function AddExerciseSheet({ open, onClose, dayId, dayMuscles, day, onAddToday }: {
+  open: boolean; onClose: () => void; dayId: number; dayMuscles: MuscleGroup[]; day: DayExerciseDto[];
+  /** Mid-workout: offers adding it to today only, and leaving the plan alone. */
+  onAddToday?: (exerciseId: number, plan: typeof DEFAULT_PLAN) => Promise<void>;
 }) {
   const { message } = App.useApp();
   const library = useExerciseLibrary();
   const [q, setQ] = useState("");
   const [muscle, setMuscle] = useState<MuscleGroup | "all">("all");
   const [creating, setCreating] = useState<string | null>(null);
+  const [todayOnly, setTodayOnly] = useState(true);
   const close = () => { setCreating(null); setQ(""); onClose(); };
   useBackClose(open, close);
 
@@ -37,8 +40,9 @@ export function AddExerciseSheet({ open, onClose, dayId, dayMuscles, day, hint =
   const chips: (MuscleGroup | "all")[] = ["all", ...dayMuscles, ...ALL_MUSCLES.filter((m) => !dayMuscles.includes(m))];
 
   async function add(id: number, name: string) {
-    await addDayExercise(dayId, id, DEFAULT_PLAN);
-    message.success(`${name} added`);
+    if (onAddToday && todayOnly) await onAddToday(id, DEFAULT_PLAN);
+    else await addDayExercise(dayId, id, DEFAULT_PLAN);
+    message.success(onAddToday && todayOnly ? `${name} added for today` : `${name} added to the plan`);
     close();
   }
 
@@ -50,11 +54,16 @@ export function AddExerciseSheet({ open, onClose, dayId, dayMuscles, day, hint =
           onCreated={(id, name) => void add(id, name)} onUseExisting={(ex) => void add(ex.id!, ex.name)} />
       ) : (
         <>
-          <p className="sp-hint">{hint}</p>
+          {onAddToday && (
+            <div className="z-pick sp-scope" role="radiogroup" aria-label="Add it to">
+              <button type="button" role="radio" aria-checked={todayOnly} onClick={() => setTodayOnly(true)}>Just today</button>
+              <button type="button" role="radio" aria-checked={!todayOnly} onClick={() => setTodayOnly(false)}>Every time</button>
+            </div>
+          )}
           <Input allowClear prefix={<TbSearch />} placeholder="Search exercises" value={q} onChange={(e) => setQ(e.target.value)} />
           <div className="ae-chips" role="group" aria-label="Filter by muscle">
             {chips.map((m) => (
-              <button key={m} type="button" className={`ss-quick__btn${muscle === m ? " is-on" : ""}${m !== "all" && dayMuscles.includes(m) ? " is-day" : ""}`}
+              <button key={m} type="button" className={`ae-chip${m !== "all" && dayMuscles.includes(m) ? " is-day" : ""}`} aria-pressed={muscle === m}
                 onClick={() => setMuscle(m)}>
                 {m === "all" ? "All" : MUSCLE_LABELS[m]}
               </button>

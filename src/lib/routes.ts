@@ -4,6 +4,7 @@ const ROUTE_META: Record<string, RouteMeta> = {
   "/":          { title: "Home",        rank: 0, tab: true },
   "/workout":   { title: "Train",       rank: 0, tab: true },
   "/planner":   { title: "Planner",     rank: 1, tab: false },
+  "/history":   { title: "Past workouts", rank: 1, tab: false },
   "/nutrition":  { title: "Nutrition",   rank: 0, tab: true },
   "/study":     { title: "Learn",       rank: 0, tab: true },
   "/profile":   { title: "Stats",       rank: 0, tab: true },

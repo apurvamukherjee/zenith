@@ -1,104 +1,125 @@
-import { useState, type CSSProperties } from "react";
-import { motion } from "framer-motion";
-import { TbTrophy, TbChartLine, TbTrendingUp, TbTrendingDown, TbStack2, TbBarbell } from "react-icons/tb";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useLiveQuery } from "dexie-react-hooks";
+import { Select } from "antd";
+import { TbTrophy, TbChartLine, TbTrendingUp, TbTrendingDown, TbHistory } from "react-icons/tb";
+import { LineChart, Line, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { db } from "../../db/db";
 import { PageTransition } from "../../components/PageTransition";
 import { SectionTitle } from "../../components/SectionTitle";
 import { EmptyState } from "../../components/EmptyState";
 import { AnimatedNumber } from "../../components/AnimatedNumber";
-import { Hero } from "../../components/ui/Hero";
 import { ListGroup, ListRow } from "../../components/ui/List";
 import { useExerciseHistory, useLoggedExercises, useRecentPRs } from "./useWorkoutProgress";
-import { progressionByDate, volumeLoad } from "../../lib/workout.utils";
+import { fmtLoadKg, progressionByDate, volumeLoad } from "../../lib/workout.utils";
+import { isTimed } from "../../lib/training/exercise";
 import { prettyDate } from "../../lib/date.utils";
 import { useTokens } from "../../hooks/useTokens";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { Records } from "../gym/ExerciseSheet";
 import { MuscleHeatCard } from "./MuscleHeatCard";
+import "../gym/train.css";
 import "./progress.css";
 
+const QUICK = 6;
+type Metric = "strength" | "volume";
+
+// `?ex=` carries the lift, so search results and other pages can open one directly.
 export function WorkoutProgressPage() {
   const t = useTokens();
   const reduced = useReducedMotion();
-  const exercises = useLoggedExercises() ?? [];
-  const [selected, setSelected] = useState<string>();
-  const active = selected ?? exercises[0];
-  const history = useExerciseHistory(active) ?? [];
+  const exercises = useLoggedExercises();
+  const [params, setParams] = useSearchParams();
+  const [metric, setMetric] = useState<Metric>("strength");
+  const asked = params.get("ex");
+  const active = exercises?.find((e) => e.name === asked) ?? exercises?.[0];
+  const history = useExerciseHistory(active?.name) ?? [];
+  const ex = useLiveQuery(() => (active ? db.exercises.get(active.exerciseId) : undefined), [active?.exerciseId]);
   const prs = useRecentPRs() ?? [];
+  const pick = (name: string) => setParams({ ex: name }, { replace: true });
 
-  const points = progressionByDate(history).map((p) => ({ ...p, label: prettyDate(p.date) }));
-  const first = points[0]?.topE1rm ?? 0;
-  const latest = points[points.length - 1]?.topE1rm ?? 0;
-  const best = Math.max(0, ...points.map((p) => p.topE1rm));
+  const timed = isTimed(ex);
+  const all = progressionByDate(history).map((p) => ({ ...p, label: prettyDate(p.date), best: timed || p.topE1rm === 0 ? p.topReps : p.topE1rm }));
+  // Loaded and unloaded sessions of a bodyweight lift aren't on one scale; plot whichever kind is current.
+  const loaded = !timed && (all[all.length - 1]?.topE1rm ?? 0) > 0;
+  const points = all.filter((p) => (loaded ? p.topE1rm > 0 : true));
+  const latest = points[points.length - 1]?.best ?? 0;
+  const first = points[0]?.best ?? 0;
+  const best = Math.max(0, ...points.map((p) => p.best));
   const gain = first ? Math.round(((latest - first) / first) * 100) : 0;
-  const last = points[points.length - 1];
+  const unit = timed ? "sec" : loaded ? "kg max" : "reps";
+  const axis = { tick: { fontSize: 11, fill: t.ink }, axisLine: false, tickLine: false } as const;
+  const tip = { background: "var(--surface-3)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--ink)", fontSize: 12 };
 
   return (
     <PageTransition>
-      <SectionTitle eyebrow="Progress" title="Getting stronger" />
+      <SectionTitle eyebrow="Progress" title="Strength" right={<Link to="/history" className="z-btn"><TbHistory size={16} /> Workouts</Link>} />
 
-      {exercises.length === 0 ? (
-        <EmptyState icon={<TbChartLine size={40} />} title="No sessions logged yet"
-          hint="Hit Train, log a few sets, and your strength curves appear here automatically." />
-      ) : (
+      {exercises && exercises.length === 0 ? (
+        <EmptyState icon={<TbChartLine size={40} />} title="Nothing to plot yet"
+          hint="Log a few sets on Train and each lift gets its own curve here." />
+      ) : active && (
         <>
-          <MuscleHeatCard />
-          <div className="pg-chips" role="tablist" aria-label="Exercise">
-            {exercises.map((e) => (
-              <button key={e} type="button" role="tab" aria-selected={e === active}
-                className={`pg-chip${e === active ? " is-on" : ""}`} onClick={() => setSelected(e)}>
-                {e === active && <motion.span layoutId="pg-chip-bg" className="pg-chip__bg" transition={{ type: "spring", stiffness: 500, damping: 36 }} />}
-                <span className="pg-chip__label">{e}</span>
-              </button>
-            ))}
-          </div>
-
-          <Hero eyebrow={active} tone="ember" className="pg-hero"
-            right={points.length > 1 && (
-              <span className="pg-gain">{gain >= 0 ? <TbTrendingUp size={13} /> : <TbTrendingDown size={13} />} {gain >= 0 ? "+" : ""}{gain}%</span>
-            )}>
-            <div className="z-hero__big"><AnimatedNumber value={latest} /><small>kg e1RM</small></div>
-            <div className="z-hero__sub">Best ever {best} kg · {points.length} session{points.length === 1 ? "" : "s"}</div>
+          <section className="pg" aria-label={`${active.name} progress`}>
+            <div className="pg-pick">
+              <Select showSearch value={active.name} onChange={pick} aria-label="Exercise" optionFilterProp="label"
+                options={exercises!.map((e) => ({ label: e.name, value: e.name }))} />
+            </div>
+            <div className="pg-chips">
+              {exercises!.slice(0, QUICK).map((e) => (
+                <button key={e.name} type="button" aria-pressed={e.name === active.name} onClick={() => pick(e.name)}>{e.name}</button>
+              ))}
+            </div>
+            <div className="pg-top">
+              <div className="pg-big"><AnimatedNumber value={Math.round(latest)} /><small>{unit}</small></div>
+              <div className="pg-side">
+                {points.length > 1 && <span className={`pg-gain${gain < 0 ? " is-down" : ""}`}>{gain >= 0 ? <TbTrendingUp size={14} /> : <TbTrendingDown size={14} />} {gain >= 0 ? "+" : "−"}{Math.abs(gain)}%</span>}
+                <small>Best {Math.round(best)} over {points.length} {points.length === 1 ? "session" : "sessions"}</small>
+              </div>
+            </div>
+            {!timed && (
+              <div className="z-pick" role="radiogroup" aria-label="Chart">
+                <button type="button" role="radio" aria-checked={metric === "strength"} onClick={() => setMetric("strength")}>{loaded ? "Estimated max" : "Best reps"}</button>
+                <button type="button" role="radio" aria-checked={metric === "volume"} onClick={() => setMetric("volume")}>Kilos moved</button>
+              </div>
+            )}
             <div className="pg-chart">
-              <ResponsiveContainer>
-                <LineChart data={points} margin={{ top: 10, right: 6, left: -22, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="pg-line" x1="0" x2="1">
-                      <stop offset="0%" stopColor="#ffffff" stopOpacity={0.55} />
-                      <stop offset="100%" stopColor="#ffffff" />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.12)" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: "rgba(255,255,255,0.7)" }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 10, fill: "rgba(255,255,255,0.7)" }} axisLine={false} tickLine={false} />
-                  <Tooltip formatter={(v: number, _n, p) => [`${v} kg (top set ${p.payload.topWeight}×${p.payload.topReps})`, "e1RM"]} />
-                  <Line type="monotone" dataKey="topE1rm" stroke="url(#pg-line)" strokeWidth={3} dot={{ r: 3, fill: "#fff", strokeWidth: 0 }} activeDot={{ r: 5 }} isAnimationActive={!reduced} />
-                </LineChart>
-              </ResponsiveContainer>
+              {points.length < 2 ? <p className="pg-empty">One more session and the line starts.</p> : (
+                <ResponsiveContainer>
+                  {metric === "volume" && !timed ? (
+                    <BarChart data={points} margin={{ top: 10, right: 4, left: -16, bottom: 0 }}>
+                      <CartesianGrid stroke={t.grid} vertical={false} />
+                      <XAxis dataKey="label" {...axis} minTickGap={24} /><YAxis {...axis} />
+                      <Tooltip cursor={{ fill: t.grid }} contentStyle={tip} formatter={(v: number) => [`${v.toLocaleString()} kg`, "Moved"]} />
+                      <Bar dataKey="volume" fill={t.accent} radius={[2, 2, 0, 0]} isAnimationActive={!reduced} />
+                    </BarChart>
+                  ) : (
+                    <LineChart data={points} margin={{ top: 10, right: 6, left: -22, bottom: 0 }}>
+                      <CartesianGrid stroke={t.grid} vertical={false} />
+                      <XAxis dataKey="label" {...axis} minTickGap={24} />
+                      <YAxis {...axis} domain={["dataMin - 5", "dataMax + 5"]} tickFormatter={(v: number) => String(Math.round(v))} />
+                      <Tooltip contentStyle={tip} formatter={(v: number, _n, p) => [`${v} ${unit} (${p.payload.topWeight} × ${p.payload.topReps})`, "Best set"]} />
+                      <Line type="monotone" dataKey="best" stroke={t.accent} strokeWidth={3} dot={{ r: 3, fill: t.accent, strokeWidth: 0 }} activeDot={{ r: 5 }} isAnimationActive={!reduced} />
+                    </LineChart>
+                  )}
+                </ResponsiveContainer>
+              )}
             </div>
-          </Hero>
-
-          <div className="z-bento" style={{ marginTop: 12 }}>
-            <div className="z-tile" style={{ "--c": "var(--accent)" } as CSSProperties}>
-              <div className="z-tile__head"><span className="z-ico z-ico--sm"><TbStack2 size={14} /></span>Volume</div>
-              <div className="z-tile__big"><b>{volumeLoad(history).toLocaleString()}</b><small>kg</small></div>
-            </div>
-            <div className="z-tile" style={{ "--c": "var(--gold)" } as CSSProperties}>
-              <div className="z-tile__head"><span className="z-ico z-ico--sm"><TbBarbell size={14} /></span>Top set</div>
-              <div className="z-tile__big"><b>{last?.topWeight ?? "–"}</b><small>kg × {last?.topReps ?? "–"}</small></div>
-            </div>
-          </div>
-          <div className="z-list-foot">e1RM rises when you add weight <em>or</em> reps — beat last week either way.</div>
+            {ex && history.length > 0 && <Records ex={ex} sets={history} />}
+            <p className="pg-foot">{volumeLoad(history).toLocaleString()} kg moved on this lift so far. Estimated max goes up when you add weight or reps.</p>
+          </section>
+          <MuscleHeatCard />
         </>
       )}
 
-      <ListGroup title="Recent PRs">
-        {prs.length === 0 ? (
-          <div className="pg-empty">No PRs yet — your first logged set of each lift counts.</div>
-        ) : prs.map((p) => (
-          <ListRow key={p.id} icon={<TbTrophy size={15} />} color={t.gold} label={p.exerciseName}
-            hint={prettyDate(p.date)} value={<b style={{ color: "var(--ink)" }}>{p.weightKg} × {p.reps}</b>} />
-        ))}
-      </ListGroup>
+      {prs.length > 0 && (
+        <ListGroup title="Latest records">
+          {prs.map((p) => (
+            <ListRow key={p.id} icon={<TbTrophy size={15} />} color={t.gold} label={p.exerciseName} hint={prettyDate(p.date)} onClick={() => { pick(p.exerciseName); document.querySelector("main")?.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); }}
+              value={<b style={{ color: "var(--ink)" }}>{fmtLoadKg(p.weightKg, p.bwKg !== undefined)} × {p.reps}</b>} />
+          ))}
+        </ListGroup>
+      )}
     </PageTransition>
   );
 }

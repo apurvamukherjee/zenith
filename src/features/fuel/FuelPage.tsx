@@ -84,8 +84,8 @@ export function FuelPage() {
             <ResponsiveContainer>
               <LineChart data={chart} margin={{ top: 12, right: 10, left: -20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={t.grid} vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 10, fill: t.ink }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 10, fill: t.ink }} axisLine={false} tickLine={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: t.ink }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: t.ink }} axisLine={false} tickLine={false} />
                 {stats.avgMileage > 0 && <ReferenceLine y={stats.avgMileage} stroke={t.gold} strokeDasharray="4 4" strokeOpacity={0.5} />}
                 <Tooltip formatter={(v: number) => [`${v} km/L`, "Mileage"]} />
                 <Line type="monotone" dataKey="mileage" stroke={t.gold} strokeWidth={3} dot={{ r: 3, fill: t.gold, strokeWidth: 0 }} isAnimationActive={!reduced} />

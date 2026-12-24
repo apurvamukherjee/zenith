@@ -1,5 +1,6 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../db/db";
+import { volumeLoad } from "../../lib/workout.utils";
 
 interface MonthSummary {
   avgScore: number; bestWeek: { weekLabel: string; avg: number } | null;
@@ -36,7 +37,7 @@ export function useMonthSummary(dates: string[], scores: Map<string, { score: nu
 
   return {
     avgScore, bestWeek,
-    totalVolume: Math.round(raw.sets.reduce((s, x) => s + x.weightKg * x.reps, 0)),
+    totalVolume: volumeLoad(raw.sets),
     totalSets: raw.sets.length,
     totalStudyMin: raw.study.reduce((s, x) => s + x.minutes, 0),
     daysActive: activeDays.length,

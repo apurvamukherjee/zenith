@@ -6,13 +6,11 @@ import {
   TbCopy, TbDroplet, TbStack2, TbX,
 } from "react-icons/tb";
 import dayjs from "dayjs";
-import { useLiveQuery } from "dexie-react-hooks";
 import { PageTransition } from "../../components/PageTransition";
 import { SectionTitle } from "../../components/SectionTitle";
 import { EmptyState } from "../../components/EmptyState";
 import { TimeSelect } from "../../components/TimeSelect";
 import { ColdIcon } from "../../components/ColdIcon";
-import { db } from "../../db/db";
 import type { MealDto, ScheduleKind } from "../../db/types";
 import {
   useSchedules, useTodayLogs, useTodayMeals, addSchedule, deleteSchedule, markDone,
@@ -62,12 +60,10 @@ export function NutritionPage() {
     { title: "Bulk delete", body: "Long-press any meal to enter selection mode. Then tap 'All N' to select everything and delete in one go." },
   ];
 
-  const latestBw = useLiveQuery(async () => (await db.bodyweight.orderBy("date").last())?.kg, []);
-  const proteinDefault = useSetting("proteinTargetG");
+  const proteinTarget = Number(useSetting("proteinTargetG"));
   const calorieTarget = useSetting("calorieTargetKcal");
   const carbTarget = useSetting("carbTargetG");
   const fatTarget = useSetting("fatTargetG");
-  const proteinTarget = latestBw ? Math.round(latestBw * 1.8) : proteinDefault;
 
   const doneIds = new Set(logs.map((l) => l.scheduleId));
 
@@ -266,7 +262,7 @@ function ManageScheduleModal({ open, onClose }: { open: boolean; onClose: () => 
         <Input placeholder="Name (e.g. Creatine, Breakfast)" value={label} onChange={(e) => setLabel(e.target.value)} />
         <div style={{ display: "flex", gap: 10 }}>
           <Input placeholder="Dose / note (optional)" value={dose} onChange={(e) => setDose(e.target.value)} style={{ flex: 1 }} />
-          <TimeSelect value={time} onChange={setTime} />
+          <TimeSelect label="Meal time" value={time} onChange={setTime} />
         </div>
       </div>
     </Modal>

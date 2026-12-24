@@ -18,8 +18,8 @@ function isCancel(err: unknown): boolean {
   return err instanceof Error && /cancel/i.test(err.message);
 }
 
-function browserDownload(name: string, content: string, mime: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: mime }));
+function browserDownload(name: string, content: Blob) {
+  const url = URL.createObjectURL(content);
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
@@ -33,7 +33,7 @@ function browserDownload(name: string, content: string, mime: string) {
 /** Save a text file: share sheet on native, download in the browser. */
 export async function saveFile(name: string, content: string, mime: string): Promise<ShareOutcome> {
   if (!isNative()) {
-    browserDownload(name, content, mime);
+    browserDownload(name, new Blob([content], { type: mime }));
     return "done";
   }
   const { uri } = await Filesystem.writeFile({ path: name, data: content, directory: Directory.Cache, encoding: Encoding.UTF8 });
@@ -44,6 +44,36 @@ export async function saveFile(name: string, content: string, mime: string): Pro
     if (isCancel(err)) return "cancelled";
     throw err;
   }
+}
+
+function toBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(",")[1]);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(blob);
+  });
+}
+
+/** Share a picture: the OS sheet where there is one, otherwise a download. */
+export async function shareImage(name: string, image: Blob, title: string): Promise<ShareOutcome> {
+  try {
+    if (isNative()) {
+      const { uri } = await Filesystem.writeFile({ path: name, data: await toBase64(image), directory: Directory.Cache });
+      await Share.share({ title, files: [uri], dialogTitle: title });
+      return "done";
+    }
+    const files = [new File([image], name, { type: image.type })];
+    if (navigator.canShare?.({ files })) {
+      await navigator.share({ files, title });
+      return "done";
+    }
+  } catch (err) {
+    if (isCancel(err)) return "cancelled";
+    throw err;
+  }
+  browserDownload(name, image);
+  return "done";
 }
 
 /** Share plain text: native sheet, then Web Share, then the clipboard. */

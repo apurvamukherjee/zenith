@@ -2,9 +2,9 @@ import { useRef, lazy, Suspense, useEffect, useState, useCallback } from "react"
 import { AppBar } from "./AppBar";
 import { BottomNav } from "./BottomNav";
 import { AnimatedRoutes } from "./AnimatedRoutes";
-import { NavStrip } from "./NavStrip";
-import { QuickLogFab } from "./QuickLogFab";
+import { QuickLog } from "./QuickLog";
 import { PwaInstallPrompt } from "./PwaInstallPrompt";
+import { UpdateReady } from "./UpdateReady";
 import { GlobalRestChip } from "./GlobalRestChip";
 import { PRCelebration } from "./PRCelebration";
 import { PeakFlash } from "./PeakFlash";
@@ -40,6 +40,7 @@ export function AppShell() {
     setLevelUp({ level, name });
   }, []);
   useXPEngine(onLevelUp);
+  const closeLevelUp = useCallback(() => setLevelUp(null), []);
 
   // WebAudio warm-up on first gesture.
   useEffect(() => {
@@ -47,6 +48,10 @@ export function AppShell() {
     window.addEventListener("pointerdown", on, { once: true });
     return () => window.removeEventListener("pointerdown", on);
   }, []);
+
+  const [quickLog, setQuickLog] = useState(false);
+  const openQuickLog = useCallback(() => setQuickLog(true), []);
+  const closeQuickLog = useCallback(() => setQuickLog(false), []);
 
   const bgImage = useSetting("bgImage");
   const bgBlur = useSetting("bgBlur");
@@ -74,17 +79,15 @@ export function AppShell() {
       <div className="app-column" style={{ position: "relative", zIndex: 2, maxWidth: 480, margin: "0 auto",
         height: "100dvh", display: "flex", flexDirection: "column" }}>
         <AppBar />
-        <NavStrip />
-        {/* +72px past the nav = the FAB's 56px + gap, so the last card on any
-            page can scroll clear of it instead of ending underneath.
-            GlobalRestChip raises --float-pad while it floats above the FAB. */}
-        <main ref={mainRef} style={{ flex: 1, minHeight: 0, overflowY: "auto", paddingBottom: "calc(var(--nav-offset) + var(--float-pad, 72px))" }}>
+        {/* GlobalRestChip raises --float-pad while it floats above the dock. */}
+        <main ref={mainRef} style={{ flex: 1, minHeight: 0, overflowY: "auto", paddingBottom: "calc(var(--nav-offset) + var(--float-pad, 10px))" }}>
           <AnimatedRoutes />
         </main>
-        <QuickLogFab />
+        <QuickLog open={quickLog} onClose={closeQuickLog} />
         <GlobalRestChip />
         <PwaInstallPrompt />
-        <BottomNav />
+        <UpdateReady />
+        <BottomNav onQuickLog={openQuickLog} />
       </div>
       {/* Google Calendar sync's background half (debounced push + pull-on-
           connect) — gated behind convexConfigured the same way every other
@@ -100,7 +103,7 @@ export function AppShell() {
         <LevelUpOverlay
           level={levelUp.level}
           name={levelUp.name}
-          onDone={() => setLevelUp(null)}
+          onDone={closeLevelUp}
         />
       )}
       {eggs.showDebug && (

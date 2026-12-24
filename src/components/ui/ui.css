@@ -154,7 +154,7 @@ a.z-row:active, button.z-row:active, .z-row[role="button"]:active { background: 
 .z-pill {
   --c: var(--ink-soft);
   display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; white-space: nowrap;
-  font-size: 11px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+  font-size: 11px; font-weight: 700; color: color-mix(in srgb, var(--c) 86%, var(--ink)); background: color-mix(in srgb, var(--c) 14%, transparent);
 }
 
 /* ---------- Page entrance ----------------------------------------------- */
@@ -211,14 +211,8 @@ html[data-motion="reduce"] .z-embers { display: none; }
 /* ---------- Page chrome ------------------------------------------------- */
 .z-page { padding: 2px 12px 20px; }
 .z-section-title {
-  position: sticky; top: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-  margin-bottom: 8px; padding: 4px 0 8px;
-  background: linear-gradient(var(--section-title-bg) 75%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-  -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent);
+  position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 8px; padding: 4px 0 8px;
 }
-/* Full-bleed inside the standard page gutter only, where the math is known. */
-.z-page > .z-section-title { margin-inline: -12px; padding-inline: 12px; }
 /* Redline page title: big condensed caps, tight leading. The eyebrow gets a
    slanted red slab (parallelogram) — the signature mark of the system. */
 .z-section-title h2 { margin: 3px 0 0; font-size: 30px; font-weight: 900; font-stretch: 74%; line-height: 0.98; letter-spacing: -0.005em; text-transform: uppercase; overflow-wrap: anywhere; }
@@ -226,25 +220,13 @@ html[data-motion="reduce"] .z-embers { display: none; }
 .z-section-title__eyebrow::before { content: ""; width: 14px; height: 9px; background: var(--accent); transform: skewX(-24deg); box-shadow: 0 0 10px var(--ember-glow); }
 .z-section-title__right { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
 
-.z-appbar {
-  display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 8px;
-  height: 46px; padding: 0 8px;
-  background: var(--nav-bg); transition: box-shadow 0.25s;
-}
-.z-appbar.is-scrolled { box-shadow: 0 1px 0 var(--border), 0 10px 24px -20px rgba(0, 0, 0, 0.8); }
+.z-appbar { display: flex; align-items: center; gap: 8px; height: 46px; padding-left: 12px; background: var(--nav-bg); }
 .z-appbar__back {
-  width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; cursor: pointer;
-  color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  flex: none; width: 38px; height: 34px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; padding: 0;
+  color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); transition: transform 0.14s;
 }
-.z-appbar__title {
-  text-align: center; font-family: var(--font-display); font-stretch: 80%; font-size: 15px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  opacity: 0; transform: translateY(6px); transition: opacity 0.25s, transform 0.25s cubic-bezier(.22, 1, .36, 1);
-}
-.z-appbar.is-scrolled .z-appbar__title { opacity: 1; transform: none; }
-
-.z-navstrip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 12px 8px; }
+.z-appbar__back:active { transform: scale(0.9); }
+.z-navstrip { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 6px 12px 6px 0; }
 .z-navstrip::-webkit-scrollbar { display: none; }
 .z-navstrip__chip {
   flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px 0 9px;
@@ -252,7 +234,8 @@ html[data-motion="reduce"] .z-embers { display: none; }
   background: var(--surface); border: 1px solid var(--border); transition: transform 0.14s;
 }
 .z-navstrip__chip svg { color: var(--c); }
-.z-navstrip__chip:hover { color: var(--ink); }
+.z-navstrip__chip:hover, .z-navstrip__chip.active { color: var(--ink); }
+.z-navstrip__chip.active { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
 .z-navstrip__chip:active { transform: scale(0.94); }
 
 .z-empty { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 22px 14px; text-align: center; color: var(--ink-soft); }
@@ -311,6 +294,8 @@ html[data-motion="reduce"] .z-embers { display: none; }
 }
 .z-hero--ember::before { background: #fff; box-shadow: 0 0 14px rgba(255, 255, 255, 0.7); }
 .z-hero .gothic-eyebrow { font-size: 11px; }
+/* Red on a green or gold glow is hard to read: there the label takes the hero's own colour. */
+.z-hero[style*="--hc"]:not(.z-hero--ember) .gothic-eyebrow { color: color-mix(in srgb, var(--hc) 78%, var(--ink)); }
 
 /* Tiles and list rows press with a quick hard scale + red edge flash. */
 .z-tile--press:active, .z-card--press:active { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
@@ -414,3 +399,76 @@ a.z-row:active, button.z-row:active, .z-row[role="button"]:active {
 @media (prefers-contrast: more) {
   .app-root:not([data-wallpaper]) { background: var(--bg) !important; }
 }
+
+/* ---------- Tach (rev-counter progress) --------------------------------- */
+.z-tach { position: relative; flex-shrink: 0; }
+.z-tach svg { display: block; overflow: visible; }
+.z-tach__seg { stroke: color-mix(in srgb, var(--ink) 13%, transparent); transition: stroke 0.3s; }
+.z-tach__seg.is-on { stroke: var(--ink); }
+.z-tach__seg.is-on.is-hot { stroke: var(--accent); }
+.z-tach__seg.is-tip { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 80%, transparent)); }
+.z-tach__red { stroke: var(--accent); opacity: 0.75; }
+.z-tach.is-full .z-tach__seg.is-on { stroke: var(--volt); }
+.z-tach.is-full .z-tach__red { stroke: var(--volt); }
+.z-tach__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.z-tach__center b { font-family: var(--font-display); font-stretch: 70%; font-size: 30px; font-weight: 900; line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.z-tach__center span { margin-top: 3px; font-family: var(--font-display); font-stretch: 78%; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- Stepper ------------------------------------------------------ */
+.z-step { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: stretch; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); overflow: hidden; }
+.z-step:focus-within { border-color: var(--accent); }
+.z-step__btn { min-height: 48px; display: grid; place-items: center; border: 0; background: none; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.z-step__btn:active { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.z-step__btn:focus-visible { outline-offset: -3px; }
+.z-step__mid { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 0 6px; border-inline: 1px solid var(--border); }
+.z-step__mid .ant-input-number.ant-input-number { width: 100%; min-height: 0; border: 0 !important; background: none !important; box-shadow: none !important; }
+.z-step__mid .ant-input-number-input.ant-input-number-input { height: 26px; padding: 0; text-align: center; font-family: var(--font-display); font-stretch: 74%; font-size: 24px !important; font-weight: 900; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.z-step--big .z-step__mid .ant-input-number-input.ant-input-number-input { height: 46px; font-stretch: 68%; font-size: 48px !important; line-height: 46px; }
+.z-step__unit { font-family: var(--font-display); font-stretch: 78%; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+
+/* ---------- Primary action ----------------------------------------------- */
+/* The one big button on a screen: hard red slab, chamfered like a pit board. */
+.z-go {
+  width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 0; cursor: pointer;
+  font-family: var(--font-display); font-stretch: 78%; font-size: 18px; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: #fff;
+  background: repeating-linear-gradient(118deg, transparent 0 14px, rgba(255, 255, 255, 0.07) 14px 15px), var(--accent);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: transform 0.12s cubic-bezier(.22, 1, .36, 1), filter 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.z-go:active { transform: scale(0.98); filter: brightness(1.12); }
+.z-go:disabled { opacity: 0.4; cursor: default; transform: none; }
+.z-go:focus-visible { outline-offset: -5px; outline-color: #fff; }
+.z-go--ink { color: var(--bg); background: var(--ink); }
+.z-go--volt { color: #0b0f00; background: var(--volt); }
+:root:not([data-theme="dark"]) .z-go--volt { color: #fff; }
+
+/* ---------- Small-choice row (one of a few) ------------------------------ */
+.z-pick { display: flex; gap: 6px; }
+.z-pick button {
+  flex: 1; min-width: 0; min-height: 40px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--ink-soft);
+  font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background 0.15s, color 0.15s;
+}
+.z-pick button:active { transform: scale(0.97); }
+.z-pick button[aria-pressed="true"], .z-pick button[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+/* ---------- New version bar ---------------------------------------------- */
+.up { position: fixed; z-index: 44; bottom: calc(var(--nav-offset) + 8px); left: max(12px, calc(50vw - var(--col-half) + 12px)); right: max(12px, calc(50vw - var(--col-half) + 12px)); display: flex; align-items: center; gap: 9px; min-height: 56px; padding: 0 10px 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6); font-size: 13.5px; font-weight: 600; }
+.up svg { flex-shrink: 0; color: var(--accent); }
+.up span { flex: 1; min-width: 0; }
+.z-pick--wrap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* ---------- Loading ------------------------------------------------------ */
+.z-loading { display: inline-flex; gap: 5px; padding: 8px; animation: z-loading-in .2s .25s both; }
+.z-loading i { width: 9px; height: 15px; border-radius: 2px; transform: skewX(-12deg); background: var(--surface-3); animation: z-loading .9s ease-in-out infinite; }
+@keyframes z-loading { 0%, 60%, 100% { background: var(--surface-3); } 25% { background: var(--accent); box-shadow: 0 0 10px var(--ember-glow); } }
+@keyframes z-loading-in { from { opacity: 0; } }
+
+/* ---------- Quick log ---------------------------------------------------- */
+.ql-water { display: grid; grid-template-columns: 28px repeat(3, 1fr); align-items: center; gap: 8px; margin: 4px 0 10px; color: var(--info); }
+.ql-water button { height: 52px; border: 1px solid color-mix(in srgb, var(--info) 35%, var(--border)); border-radius: 10px; background: color-mix(in srgb, var(--info) 12%, var(--surface-2)); color: var(--ink); font: 900 21px var(--font-display); font-stretch: 78%; cursor: pointer; }
+.ql-water small { margin-left: 2px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.ql-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ql-grid button { display: grid; justify-items: center; align-content: center; gap: 6px; height: 78px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: 800 14px var(--font-display); font-stretch: 85%; cursor: pointer; }
+.ql-grid svg { color: var(--c); }
+.ql-water button:active, .ql-grid button:active { transform: scale(.95); }
+.ql-search { display: flex; align-items: center; gap: 9px; width: 100%; height: 48px; margin-top: 10px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-3); color: var(--ink-soft); font: 600 15px Inter, sans-serif; cursor: pointer; }

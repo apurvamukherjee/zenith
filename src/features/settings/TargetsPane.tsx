@@ -1,10 +1,12 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { Slider } from "antd";
+import { useLiveQuery } from "dexie-react-hooks";
 import { AnimatePresence, motion } from "framer-motion";
 import { TbDroplet, TbDropletPlus, TbSunrise, TbMoon, TbMeat, TbBread, TbFlame, TbBolt, TbHourglass, TbMinus, TbPlus } from "react-icons/tb";
 import { useSetting, setSetting, type SettingKey } from "../../hooks/useSettings";
 import { fmtDuration } from "../../lib/date.utils";
 import { hapticLight } from "../../lib/haptics";
+import { latestBodyweight } from "../gym/session";
 import { useDraft } from "./useDraft";
 
 interface DialProps {
@@ -127,6 +129,7 @@ const hh = (h: number) => `${String(h).padStart(2, "0")}:00`;
 
 export function TargetsPane() {
   const wake = Number(useSetting("wakeHour"));
+  const bodyKg = useLiveQuery(() => latestBodyweight(), []) ?? 0;
   return (
     <>
       <div className="z-list-title">Hydration</div>
@@ -142,7 +145,7 @@ export function TargetsPane() {
       <div className="z-list-title">Nutrition</div>
       <div className="zs-dials">
         <TargetDial k="proteinTargetG" row="protein" icon={<TbMeat size={15} />} color="var(--teal)" label="Protein"
-          min={30} max={300} step={5} format={(v) => `${v} g`} />
+          min={30} max={300} step={5} format={(v) => `${v} g`} hint={bodyKg ? (v) => `${(v / bodyKg).toFixed(1)} g per kg` : undefined} />
         <TargetDial k="carbTargetG" row="carbs" icon={<TbBread size={15} />} color="var(--gold)" label="Carbs"
           min={0} max={700} step={10} format={(v) => `${v} g`} />
         <TargetDial k="fatTargetG" row="fat" icon={<TbFlame size={15} />} color="var(--info)" label="Fat"

@@ -51,14 +51,14 @@ export function getTheme(mode: Mode, accentOverride?: string): ThemeConfig {
       components,
     };
   }
-  const accent = accentOverride ?? "#e0102a";
+  const accent = accentOverride ?? "#d40d26";
   return {
     ...base,
     token: {
       ...shared,
       colorPrimary: accent,
       colorInfo: accent,
-      colorSuccess: "#3f7d00",
+      colorSuccess: "#356900",
       colorWarning: "#b86e00",
       colorError: "#c8102a",
       colorBgLayout: "#f3f3f4",
@@ -73,6 +73,6 @@ export const VIOLET = "var(--accent)";
 
 // Concrete hexes for contexts where CSS vars don't resolve (recharts SVG attrs).
 export const TOKENS = {
-  light: { accent: "#e0102a", teal: "#e2530f", gold: "#c27a00", danger: "#c8102a", info: "#2f62d6", success: "#3f7d00", grid: "rgba(20,20,30,0.10)", ink: "#6b6b74" },
+  light: { accent: "#d40d26", teal: "#c2410c", gold: "#935c00", danger: "#c8102a", info: "#2f62d6", success: "#356900", grid: "rgba(20,20,30,0.10)", ink: "#6b6b74" },
   dark: { accent: "#ff2a3c", teal: "#ff6a1f", gold: "#ffb02e", danger: "#ff4d5e", info: "#5b9dff", success: "#c8ff2e", grid: "rgba(255,255,255,0.08)", ink: "#8a8a94" },
 };

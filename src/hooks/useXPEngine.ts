@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { onMutation, GAMEPLAY_TABLES } from "../lib/mutations";
 import { grantXP, getTotalXP, xpToLevel } from "../lib/xp";
 import { db } from "../db/db";
-import { todayKey } from "../lib/date.utils";
+import { lastNDates, todayKey } from "../lib/date.utils";
 import { computeUnifiedStreak } from "../lib/streak.utils";
 import { computeTodayScore } from "../lib/todayScore";
 import { inArc } from "../lib/winterArc";
@@ -28,7 +28,10 @@ export function useXPEngine(onLevelUp?: (level: number, name: string) => void) {
       // ── Sets: +2 per set logged today, PR bonus for the fresh ones ────────
       // Counting grants (not current sets) means deleting and re-logging a
       // set can't farm XP.
-      const todaySets = await db.workoutSets.where("date").equals(today).toArray();
+      // By when they were logged, not the session's date: a workout that runs
+      // past midnight still belongs to yesterday but earns its XP now.
+      const midnight = new Date().setHours(0, 0, 0, 0);
+      const todaySets = (await db.workoutSets.where("date").anyOf(lastNDates(2)).toArray()).filter((s) => s.createdAt >= midnight);
       const setsGranted = granted("set");
       if (todaySets.length > setsGranted) {
         await grantXP("set", todaySets.length - setsGranted);

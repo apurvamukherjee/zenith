@@ -1,11 +1,11 @@
 /* Nutrition. Rows/lists/hero come from the kit; this is page-specific glue. */
 .nu-hero__body { display: flex; align-items: center; gap: 14px; }
 .nu-hero__kcal { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.nu-hero__unit { margin-top: 3px; font-size: 9px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.nu-hero__unit { margin-top: 3px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
 .nu-legend-rows { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
 .nu-legend-rows li { display: flex; align-items: center; gap: 9px; }
 .nu-legend-rows__text { min-width: 0; display: flex; flex-direction: column; }
-.nu-legend-rows small { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
+.nu-legend-rows small { font-size: 11px; font-weight: 700; color: var(--ink-soft); line-height: 1.2; }
 .nu-legend-rows b { font-family: var(--font-display); font-stretch: 80%; font-size: 14px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .nu-legend-rows em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
 
@@ -42,7 +42,7 @@
 .nu-meal__time { width: 40px; flex-shrink: 0; font-size: 11.5px; font-weight: 800; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .nu-meal__name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nu-meal__macros { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; }
-.nu-m { padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); }
+.nu-m { padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; color: color-mix(in srgb, var(--c) 86%, var(--ink)); background: color-mix(in srgb, var(--c) 13%, transparent); }
 .nu-meal__kcal { font-size: 11px; color: var(--ink-soft); }
 .nu-meal__actions { display: flex; gap: 2px; flex-shrink: 0; }
 .nu-icon { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 11px; background: none; color: var(--ink-soft); cursor: pointer; }
