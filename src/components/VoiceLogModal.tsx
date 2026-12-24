@@ -10,9 +10,10 @@ import { useBackClose } from "../hooks/useBackClose";
 import { hapticSuccess } from "../lib/haptics";
 import { useIsMobile } from "../hooks/useIsMobile";
 import { addWater } from "../features/water/useWater";
-import { useExerciseLibrary, useTodayDayId, useDayExercises, ensureSession, logSet } from "../features/gym/useGym";
-import { useSessionSets, useTodaySession } from "../features/gym/useGym";
-import { celebrate } from "../lib/celebrate";
+import { useExerciseLibrary } from "../features/gym/useGym";
+import { ensureSession, logSet, useCurrentDayId, useWorkout } from "../features/gym/session";
+import { celebrateRecord } from "../lib/celebrate";
+import { isBodyweight, isTimed } from "../lib/training/exercise";
 
 interface Props { open: boolean; onClose: () => void; }
 
@@ -63,10 +64,8 @@ export function VoiceLogModal({ open, onClose }: Props) {
   const { supported, listening, transcript, error, start, stop, reset } = useVoiceLog();
   const foods = useFoods();
   const exercises = useExerciseLibrary();
-  const todayDayId = useTodayDayId();
-  const dayExercises = useDayExercises(todayDayId ?? undefined);
-  const session = useTodaySession(todayDayId ?? null);
-  const sessionSets = useSessionSets(session?.id);
+  const dayId = useCurrentDayId();
+  const workout = useWorkout(open ? dayId : null);
 
   const intent: VoiceIntent = useMemo(
     () => (transcript && !listening ? parseVoiceInput(transcript) : null),
@@ -118,37 +117,31 @@ export function VoiceLogModal({ open, onClose }: Props) {
     }
 
     if (resolved.kind === "set") {
-      if (!todayDayId) {
+      if (!dayId) {
         message.warning("Today is a rest day — pick a workout day first.");
         return;
       }
       // Determine next setIndex: count existing sets for this exercise + 1.
       // Falls back to the planner's remembered order if we can't resolve.
-      const sid = await ensureSession(todayDayId);
-      const done = sessionSets.filter((s) => s.exerciseId === resolved.exerciseId);
+      const done = (workout?.sets ?? []).filter((s) => s.exerciseId === resolved.exerciseId);
       const nextIndex = done.length + 1;
       // Sanity: refuse to log a 999th set. Cap at the planned count + 3.
-      const plan = dayExercises.find((d) => d.exerciseId === resolved.exerciseId);
-      const cap = (plan?.sets ?? 5) + 3;
+      const slot = [...(workout?.slots.values() ?? [])].find((s) => s.ex.id === resolved.exerciseId);
+      const cap = (slot?.plan.sets ?? 5) + 3;
       if (nextIndex > cap) {
         message.warning(`Already logged ${done.length} sets of ${resolved.exerciseName}.`);
         return;
       }
-      const { isPR, e1rm } = await logSet({
-        sessionId: sid,
+      const { isPR, e1rm } = await logSet(await ensureSession(dayId), {
         exerciseId: resolved.exerciseId,
-        exerciseName: resolved.exerciseName,
         setIndex: nextIndex,
         weightKg: resolved.weightKg,
         reps: resolved.reps,
       });
       hapticSuccess();
       if (isPR) {
-        celebrate({
-          kind: "pr",
-          title: "New PR",
-          subtitle: `${resolved.exerciseName} · ${resolved.weightKg}kg × ${resolved.reps} · e1RM ${Math.round(e1rm)}`,
-        });
+        const ex = exercises.find((e) => e.id === resolved.exerciseId);
+        celebrateRecord(resolved.exerciseName, { weightKg: resolved.weightKg, reps: resolved.reps, e1rm }, { bodyweight: !!ex && isBodyweight(ex), timed: !!ex && isTimed(ex) });
       }
       message.success(`Logged: ${resolved.exerciseName} ${resolved.weightKg}kg × ${resolved.reps}`);
       onClose();

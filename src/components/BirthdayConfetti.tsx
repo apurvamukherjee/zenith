@@ -45,6 +45,8 @@ export function BirthdayConfetti() {
       });
     }
     return arr;
+    // A new rain gets new flakes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rainKey]);
 
   if (rainKey === 0) return null;
@@ -63,7 +65,7 @@ export function BirthdayConfetti() {
           style={{
             position: "absolute", left: `${f.x}%`, top: 0,
             width: 8, height: 12, borderRadius: 2,
-            background: Math.random() < 0.7 ? "#ff2740" : "#f6b93b",
+            background: Math.random() < 0.7 ? "#ff2a3c" : "#ffb02e",
           }}
         />
       ))}

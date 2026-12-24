@@ -55,7 +55,7 @@ export interface AccentThemeDef {
 export const DEFAULT_ACCENT = "gothic-red";
 
 export const ACCENT_THEMES: AccentThemeDef[] = [
-  { id: "gothic-red", label: "Redline", hint: "Own the peak. Default.", light: "#e0102a", dark: "#ff2a3c", unlock: () => true },
+  { id: "gothic-red", label: "Redline", hint: "Own the peak. Default.", light: "#d40d26", dark: "#ff2a3c", unlock: () => true },
   { id: "bronze", label: "Bronze", hint: "Reach Level 5 — Bronze.", light: "#9a5a1f", dark: "#d98a3d", unlock: (c) => c.level >= 5 },
   { id: "gold", label: "Gold", hint: "Reach Level 13 — Gold.", light: "#a8790a", dark: "#f6b93b", unlock: (c) => c.level >= 13 },
   { id: "violet", label: "Violet", hint: "Reach Level 16 — Mythic.", light: "#6b2fb3", dark: "#9b5cff", unlock: (c) => c.level >= 16 },

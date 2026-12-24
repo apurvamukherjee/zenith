@@ -52,7 +52,7 @@ export function SleepClock({ sleepAt, wakeAt, reduced, children }: {
         })}
         {[0, 6, 12, 18].map((h) => {
           const [x, y] = pt(h * 60, r - 28);
-          return <text key={h} x={x} y={y + 3} textAnchor="middle" fontSize="8.5" fontWeight="700" style={{ fill: "var(--ink-soft)" }}>{h === 0 ? "00" : h}</text>;
+          return <text key={h} x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" style={{ fill: "var(--ink-soft)" }}>{h === 0 ? "00" : h}</text>;
         })}
         {has && (
           <motion.path d={arc} fill="none" strokeWidth={12} strokeLinecap="round"

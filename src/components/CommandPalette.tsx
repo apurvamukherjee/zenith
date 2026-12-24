@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Input, Modal } from "antd";
+import { Input, Modal, type InputRef } from "antd";
 import {
   TbSearch, TbHome, TbBarbell, TbCalendar, TbSettings, TbMeat,
   TbDroplet, TbMoon, TbBook2, TbGasStation, TbClipboardList, TbTrophy, TbBolt, TbCheckbox,
-  TbWallet, TbInbox, TbFlame,
-} from "react-icons/tb";
+  TbWallet, TbInbox, TbFlame, TbHistory, TbChartLine } from "react-icons/tb";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db/db";
 import { useBackClose } from "../hooks/useBackClose";
@@ -30,12 +29,12 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
   const [q, setQ] = useState("");
 
   // Dynamic sources: exercises + foods + tasks. Names alone; the palette just navigates.
-  const exercises = useLiveQuery(() => db.exercises.orderBy("name").toArray(), []) ?? [];
-  const foods = useLiveQuery(() => db.foods.orderBy("name").toArray(), []) ?? [];
-  const tasks = useLiveQuery(() => db.tasks.where("status").anyOf(["todo", "in_progress"]).toArray(), []) ?? [];
+  const exercises = useLiveQuery(() => db.exercises.orderBy("name").toArray(), [], []);
+  const foods = useLiveQuery(() => db.foods.orderBy("name").toArray(), [], []);
+  const tasks = useLiveQuery(() => db.tasks.where("status").anyOf(["todo", "in_progress"]).toArray(), [], []);
 
   const commands: Command[] = useMemo(() => {
-    const nav = (path: string) => () => { navigate(path); onClose(); };
+    const nav = (path: string) => () => { navigate(path, { replace: true }); onClose(); }; // replaces the entry this dialog added
     const water = (ml: number) => async () => {
       await addWater(ml);
       void hapticLight();
@@ -45,6 +44,9 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
       { id: "nav-home", label: "Go to Home", icon: TbHome, action: nav("/"), keywords: "dashboard" },
       { id: "nav-train", label: "Log workout", icon: TbBarbell, action: nav("/workout"), keywords: "gym session sets" },
       { id: "nav-plan", label: "Open Planner", icon: TbClipboardList, action: nav("/planner"), keywords: "program routine" },
+      { id: "nav-history", label: "Past workouts", icon: TbHistory, action: nav("/history"), keywords: "history log sessions edit" },
+      { id: "nav-progress", label: "Open Progress", icon: TbChartLine, action: nav("/progress"), keywords: "strength records pr chart" },
+      { id: "nav-gym", label: "Bar, plates and rest settings", icon: TbSettings, action: nav("/settings?s=training"), keywords: "training plate calculator sound" },
       { id: "nav-nutr", label: "Open Nutrition", icon: TbMeat, action: nav("/nutrition"), keywords: "meals macros protein food" },
       { id: "nav-water", label: "Open Water", icon: TbDroplet, action: nav("/water"), keywords: "hydration" },
       { id: "nav-sleep", label: "Open Sleep", icon: TbMoon, action: nav("/sleep"), keywords: "bedtime" },
@@ -62,10 +64,10 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
       { id: "act-water-1l", label: "Log 1L water", hint: "Quick log", icon: TbDroplet, action: water(1000) },
     ];
     // Dynamic commands: jump to /progress focused on an exercise, log a food.
-    for (const ex of exercises.slice(0, 40)) {
+    for (const ex of exercises) {
       base.push({
         id: `ex-${ex.id}`, label: ex.name, hint: "exercise · view progress",
-        icon: TbBarbell, action: nav(`/progress`), keywords: (ex.primaryMuscle ?? "") + " workout",
+        icon: TbBarbell, action: nav(`/progress?ex=${encodeURIComponent(ex.name)}`), keywords: (ex.primaryMuscle ?? "") + " workout",
       });
     }
     for (const f of foods.slice(0, 40)) {
@@ -95,6 +97,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
       .slice(0, 20);
   }, [q, commands]);
 
+  const input = useRef<InputRef>(null);
   const [cursor, setCursor] = useState(0);
   useEffect(() => { setCursor(0); }, [q]);
 
@@ -103,10 +106,12 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
       open={open} onCancel={onClose} footer={null} title={null} closable={false}
       styles={{ body: { padding: 0 }, content: { padding: 0 } }}
       width={520} destroyOnHidden
+      // The dialog takes focus for itself as it opens; take it back once it has.
+      afterOpenChange={(on) => { if (on) input.current?.focus(); else setQ(""); }}
     >
       <div style={{ padding: 12, borderBottom: "1px solid var(--border)" }}>
         <Input
-          size="large" autoFocus placeholder="Type a command…"
+          ref={input} size="large" placeholder="Exercises, foods, tasks, pages"
           prefix={<TbSearch />} value={q}
           onChange={(e) => setQ(e.target.value)}
           onPressEnter={() => { const c = filtered[cursor]; if (c) void c.action(); }}
@@ -132,14 +137,14 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
               onClick={() => void c.action()}
               style={{
                 display: "flex", width: "100%", alignItems: "center", gap: 10,
-                padding: "10px 14px", border: "none",
+                minHeight: 46, padding: "0 14px", border: "none",
                 background: active ? "var(--surface-2)" : "transparent",
                 color: "var(--ink)", textAlign: "left", cursor: "pointer",
                 borderBottom: "1px solid var(--border)",
               }}
             >
               <Icon size={16} style={{ color: "var(--accent)", flex: "0 0 auto" }} />
-              <span style={{ fontSize: 13, fontWeight: 600, flex: 1, minWidth: 0, textOverflow: "ellipsis", whiteSpace: "nowrap", overflow: "hidden" }}>
+              <span style={{ fontSize: 15, fontWeight: 600, flex: 1, minWidth: 0, textOverflow: "ellipsis", whiteSpace: "nowrap", overflow: "hidden" }}>
                 {c.label}
               </span>
               {c.hint && <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>{c.hint}</span>}
@@ -147,12 +152,13 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
           );
         })}
       </div>
-      <div style={{ padding: "6px 12px", fontSize: 12, color: "var(--ink-soft)", borderTop: "1px solid var(--border)" }}>
-        ↑↓ navigate · ↵ run · esc close
-      </div>
     </Modal>
   );
 }
+
+const OPEN_SEARCH = "zenith:search";
+/** For places with no keyboard to press Ctrl+K on. */
+export const openSearch = () => window.dispatchEvent(new Event(OPEN_SEARCH));
 
 // Global mounter — wraps CommandPalette with a hotkey listener. Import once.
 export function CommandPaletteHost() {
@@ -164,8 +170,10 @@ export function CommandPaletteHost() {
         setOpen((v) => !v);
       }
     }
+    const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener(OPEN_SEARCH, onOpen);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener(OPEN_SEARCH, onOpen); };
   }, []);
   return <CommandPalette open={open} onClose={() => setOpen(false)} />;
 }

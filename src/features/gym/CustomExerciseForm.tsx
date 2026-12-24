@@ -82,7 +82,7 @@ export function CustomExerciseForm({ initialName, onCancel, onCreated, onUseExis
 
       <div className="ss-actions">
         <button type="button" className="ss-del cx-back" onClick={onCancel} aria-label="Back to the list"><TbArrowLeft size={20} /></button>
-        <button type="button" className="ss-go" disabled={!canSave} onClick={() => void save()}>
+        <button type="button" className="z-go" disabled={!canSave} onClick={() => void save()}>
           {muscles.primary ? "Create & add" : "Pick a primary muscle"}
         </button>
       </div>

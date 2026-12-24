@@ -40,7 +40,8 @@ export function WeekView({ weekStart, onDayTap, onFocus, onTapTask, onToggleDone
   const tasks = useLiveQuery(
     () => db.tasks.where("date").anyOf(dates).toArray(),
     [dates.join(",")],
-  ) ?? [];
+    [],
+  );
 
   const byDate = useMemo(() => {
     const m = new Map<string, TaskDto[]>();
@@ -66,7 +67,7 @@ export function WeekView({ weekStart, onDayTap, onFocus, onTapTask, onToggleDone
   return (
     <div style={{ marginTop: 12 }}>
       <div ref={scrollRef} style={{
-        position: "relative", height: 460, overflow: "auto",
+        position: "relative", height: "max(460px, calc(100dvh - 272px))", overflow: "auto",
         background: "var(--surface)", borderRadius: 12, border: "1px solid var(--border)",
       }}>
         <div style={{ position: "relative", width: GUTTER + 7 * COL_W }}>

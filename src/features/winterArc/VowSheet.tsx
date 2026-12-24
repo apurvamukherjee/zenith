@@ -50,7 +50,7 @@ export function VowSheet({ onClose }: { onClose: () => void }) {
         <div className="arc-vow__row">
           <label>
             <span>When I do the drill</span>
-            <TimeSelect value={when} onChange={setWhen} />
+            <TimeSelect label="When" value={when} onChange={setWhen} />
           </label>
           <label>
             <span>Where</span>

@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useConvexAuth } from "convex/react";
 import {
   TbUser, TbTarget, TbPalette, TbAccessible, TbBell, TbCloud, TbDatabase, TbCode, TbSearch,
-  TbSparkles, TbAward, TbQuote, TbUsersGroup, TbShare2, TbChevronRight, TbContrast2, TbRun,
+  TbSparkles, TbAward, TbQuote, TbUsersGroup, TbShare2, TbChevronRight, TbContrast2, TbRun, TbBarbell,
 } from "react-icons/tb";
 import { SectionTitle } from "../../components/SectionTitle";
 import { MountainGrows } from "../../components/MountainGrows";
@@ -25,13 +25,15 @@ import { GoogleCalendarCard } from "../googleCalendar/GoogleCalendarCard";
 import { PlanImportCard } from "../gym/PlanImportCard";
 import { ProfilePane } from "./ProfilePane";
 import { TargetsPane } from "./TargetsPane";
+import { TrainingPane } from "./TrainingPane";
 import { AppearancePane } from "./AppearancePane";
 import { BackupPane } from "./BackupPane";
-import { searchSettings, SEARCH_INDEX, type PaneId } from "./settingsIndex";
+import { searchSettings, type PaneId } from "./settingsIndex";
 import "./settings.css";
 
 const PANES: Record<PaneId, { title: string; icon: ComponentType<{ size?: number }>; color: string }> = {
   profile: { title: "Profile", icon: TbUser, color: "var(--accent)" },
+  training: { title: "Training", icon: TbBarbell, color: "var(--accent)" },
   targets: { title: "Daily targets", icon: TbTarget, color: "var(--teal)" },
   appearance: { title: "Appearance", icon: TbPalette, color: "var(--gold)" },
   accessibility: { title: "Accessibility", icon: TbAccessible, color: "var(--info)" },
@@ -108,6 +110,7 @@ function PaneView({ id, focus }: { id: PaneId; focus: string | null }) {
     <>
       <SectionTitle eyebrow="Settings" title={meta.title} />
       {id === "profile" && <ProfilePane />}
+      {id === "training" && <TrainingPane />}
       {id === "targets" && <TargetsPane />}
       {id === "appearance" && <AppearancePane />}
       {id === "accessibility" && <AccessibilityPane />}
@@ -207,6 +210,7 @@ function CloudValue() {
 }
 
 function OverviewGroups({ open }: { open: (id: PaneId, f?: string) => void }) {
+  const bar = Number(useSetting("barKg"));
   const water = Number(useSetting("waterGoalMl"));
   const protein = Number(useSetting("proteinTargetG"));
   const sleep = Number(useSetting("sleepTargetMin"));
@@ -225,6 +229,7 @@ function OverviewGroups({ open }: { open: (id: PaneId, f?: string) => void }) {
   return (
     <>
       <ListGroup title="You">
+        {row("training", `${bar} kg bar`)}
         {row("targets", `${+(water / 1000).toFixed(2)}L · ${protein}g · ${fmtDuration(sleep)}`)}
         {row("appearance", `${mode} · ${accent}`)}
         {row("accessibility", contrast && motionOff ? "2 on" : contrast ? "High contrast" : motionOff ? "Less motion" : "Default")}
@@ -252,7 +257,7 @@ function OverviewGroups({ open }: { open: (id: PaneId, f?: string) => void }) {
         <MountainGrows />
         <div className="zs-about__brand">Zenith · Own the peak</div>
         <div className="zs-about__by">by Apurva</div>
-        <div className="zs-about__count">{SEARCH_INDEX.length} settings · searchable</div>
+        <div className="zs-about__count">Zenith v{__APP_VERSION__}</div>
       </div>
     </>
   );

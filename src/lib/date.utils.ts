@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
-import isoWeek from "dayjs/plugin/isoWeek";
-import customParseFormat from "dayjs/plugin/customParseFormat";
+import isoWeek from "dayjs/plugin/isoWeek.js";
+import customParseFormat from "dayjs/plugin/customParseFormat.js";
 dayjs.extend(isoWeek);
 dayjs.extend(customParseFormat);
 
@@ -23,7 +23,7 @@ export function prettyDate(iso: string): string {
 export function sleepDurationMin(sleepAt: string, wakeAt: string): number {
   const [sh, sm] = sleepAt.split(":").map(Number);
   const [wh, wm] = wakeAt.split(":").map(Number);
-  let start = sh * 60 + sm;
+  const start = sh * 60 + sm;
   let end = wh * 60 + wm;
   if (end <= start) end += 24 * 60; // slept past midnight
   return end - start;

@@ -1,10 +1,10 @@
-import type { DayExerciseDto, WorkoutSetDto } from "../../db/types";
+import type { DayExerciseDto, WorkoutSessionDto, WorkoutSetDto } from "../../db/types.ts";
 
 export type Item = { type: "single"; ex: DayExerciseDto } | { type: "group"; exs: DayExerciseDto[] };
 
 // Folds consecutive same-supersetGroupId exercises (by `order`) into one group
-// item. Shared between SessionLogger (renders ExerciseBlock/SupersetBlock) and
-// GymFocusMode (walks the same order to decide what's next) so the two views
+// item. Shared between the Train page's list and
+// Focus (walks the same order to decide what's next) so the two views
 // can never disagree about grouping.
 export function buildItems(exercises: DayExerciseDto[]): Item[] {
   const items: Item[] = [];
@@ -67,6 +67,24 @@ export function placeAfterGroup(day: DayExerciseDto[], anchor: DayExerciseDto, p
   let at = rest.findIndex((e) => e.id === anchor.id);
   while (anchor.supersetGroupId != null && rest[at + 1]?.supersetGroupId === anchor.supersetGroupId) at++;
   return [...rest.slice(0, at + 1), partner, ...rest.slice(at + 1)];
+}
+
+// The plan with today's own changes on top: swapped exercises and anything
+// added for this workout alone. Set counts are applied later (withSetCounts),
+// once the coach has had its say about how many sets today calls for.
+export function withTodaysChanges(plan: DayExerciseDto[], session?: Pick<WorkoutSessionDto, "swaps" | "added">): DayExerciseDto[] {
+  const swaps = session?.swaps ?? {};
+  return [
+    ...plan.map((e) => (e.id !== undefined && swaps[e.id] !== undefined ? { ...e, exerciseId: swaps[e.id] } : e)),
+    ...(session?.added ?? []),
+  ];
+}
+
+/** Your own set count for today wins over the coach's, which wins over the plan's. */
+export function withSetCounts(
+  exs: DayExerciseDto[], coached: ReadonlyMap<number, number>, mine: WorkoutSessionDto["setCounts"],
+): DayExerciseDto[] {
+  return exs.map((e) => ({ ...e, sets: (e.id !== undefined ? mine?.[e.id] ?? coached.get(e.id) : undefined) ?? e.sets }));
 }
 
 // Stable identity for a block: its first exercise's row id.

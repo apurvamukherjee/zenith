@@ -67,7 +67,7 @@ export function GlancePage() {
           ))}
         </div>
 
-        <div className="gl-streak"><TbFlame size={22} /> <AnimatedNumber value={streak} />-day streak</div>
+        <div className="gl-streak"><TbFlame size={22} /> <span><AnimatedNumber value={streak} />-day streak</span></div>
         <div className="gl-week" aria-label="Last 7 days">
           {week.map((d) => <i key={d.date} className={!d.hasAny ? "" : d.score >= 75 ? "is-high" : d.score >= 40 ? "is-mid" : "is-low"} />)}
         </div>

@@ -17,7 +17,7 @@ function ThemePreview({ mode }: { mode: "dark" | "light" }) {
   const bg = dark ? "#050506" : "#f3f3f4";
   const surface = dark ? "#101013" : "#ffffff";
   const ink = dark ? "#f6f6f7" : "#0b0b0d";
-  const accent = dark ? "#ff2a3c" : "#e0102a";
+  const accent = dark ? "#ff2a3c" : "#d40d26";
   return (
     <div className="zs-preview" style={{ background: bg }}>
       <div className="zs-preview__card" style={{ background: surface }}>

@@ -267,7 +267,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
           <>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>Starts</span>
-              <TimeSelect value={time} onChange={setTime} size="small" />
+              <TimeSelect label="Start time" value={time} onChange={setTime} size="small" />
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: 13, fontWeight: 600 }}>Time block (has an end)</span>
@@ -276,7 +276,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
             {hasEnd && (
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                 <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>Ends</span>
-                <TimeSelect value={endTime} onChange={setEndTime} size="small" />
+                <TimeSelect label="End time" value={endTime} onChange={setEndTime} size="small" />
               </div>
             )}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>

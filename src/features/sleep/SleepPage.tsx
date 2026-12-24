@@ -85,8 +85,8 @@ export function SleepPage() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={t.grid} vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 10, fill: "#8f8590" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 10, fill: "#8f8590" }} domain={[0, 10]} axisLine={false} tickLine={false} />
+              <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#8f8590" }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 11, fill: "#8f8590" }} domain={[0, 10]} axisLine={false} tickLine={false} />
               <ReferenceLine y={target / 60} stroke={t.gold} strokeDasharray="4 4" strokeOpacity={0.55} />
               <Tooltip formatter={(v: number) => [`${v} h`, "Sleep"]} />
               <Line type="monotone" dataKey="hours" stroke="url(#sl-line)" strokeWidth={3} connectNulls dot={{ r: 2.5, fill: t.gold, strokeWidth: 0 }} isAnimationActive={!reduced} />

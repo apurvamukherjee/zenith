@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { TbHome2, TbBarbell, TbApple, TbBook2, TbChartHistogram } from "react-icons/tb";
+import { TbHome2, TbBarbell, TbApple, TbBolt, TbBook2, TbChartHistogram } from "react-icons/tb";
 import type { IconType } from "react-icons";
 import { hapticLight } from "../lib/haptics";
 
@@ -15,10 +15,10 @@ const items: { to: string; label: string; Icon: IconType }[] = [
   { to: "/profile", label: "Stats", Icon: TbChartHistogram },
 ];
 
-// Floating glass dock. Fixed (not sticky) so it never depends on ancestor flex
+// Floating dock, with quick log beside the tabs so it never sits on a page. Fixed (not sticky) so it never depends on ancestor flex
 // sizing; indicator is a single transform-translated element (compositor-only)
 // instead of a framer layoutId, which can mis-measure during route/resize changes.
-export function BottomNav() {
+export function BottomNav({ onQuickLog }: { onQuickLog: () => void }) {
   const { pathname } = useLocation();
   const active = items.findIndex((i) => (i.to === "/" ? pathname === "/" : pathname.startsWith(i.to)));
 
@@ -50,6 +50,7 @@ export function BottomNav() {
           </NavLink>
         ))}
       </div>
+      <button type="button" className="dock__log" aria-label="Quick log" onClick={() => { void hapticLight(); onQuickLog(); }}><TbBolt size={27} /></button>
     </nav>
   );
 }

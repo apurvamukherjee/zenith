@@ -59,8 +59,9 @@ export function DayTaskSheet({ date, onClose, onDateChange, onFocus, onGymTap }:
 
   const allTasks = useLiveQuery(
     (): Promise<TaskDto[]> => date ? db.tasks.where("date").anyOf(queryDates).toArray() : Promise.resolve([]),
-    [queryDates.join(",")],
-  ) ?? [];
+    [queryDates],
+    [],
+  );
 
   const dayTasks = useMemo(() =>
     allTasks.filter((t) => t.date === date && t.status !== "cancelled")

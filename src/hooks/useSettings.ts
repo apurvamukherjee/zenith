@@ -31,6 +31,15 @@ export const DEFAULTS = {
   coachNutrition: 0,
   activeWorkoutPlanId: 0, // db.workoutPlans row id currently live in workoutDays/weekSchedule; 0 = not yet seeded
   gymFocusMode: 0,        // 1 = fullscreen one-set-at-a-time view is open on /workout
+  // Training
+  barKg: 20,              // the bar used unless an exercise says otherwise
+  plates: "25,20,15,10,5,2.5,1.25", // plates your gym has, kg, comma-separated
+  dumbbellStepKg: 2.5,    // gap between dumbbells on the rack
+  restSound: 1,           // 1 = tick the last 3 seconds of a rest and ring at zero
+  keepAwake: 1,           // 1 = hold the screen on while a workout is running
+  readinessAsk: 1,        // 1 = ask how you feel before the first set
+  blockStart: "",         // YYYY-MM-DD the current training block began, "" = none
+  blockWeeks: 5,          // its length, last week included (that one is the deload)
   // Reminders (times are HH:mm)
   remWater: 1,
   remWaterEveryH: 2,

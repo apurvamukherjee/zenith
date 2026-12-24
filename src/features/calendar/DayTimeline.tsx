@@ -35,7 +35,8 @@ export function DayTimeline({ date, onFocus, onGymTap, onTapTask, onToggleDone, 
   const tasks = useLiveQuery(
     () => db.tasks.where("date").equals(date).toArray(),
     [date],
-  ) ?? [];
+    [],
+  );
   const visibleTasks = useMemo(
     () => tasks.filter((tk) => !visibleListIds || visibleListIds.has(tk.listId)),
     [tasks, visibleListIds],
@@ -100,7 +101,7 @@ export function DayTimeline({ date, onFocus, onGymTap, onTapTask, onToggleDone, 
 
       {/* Scrollable timeline */}
       <div ref={scrollRef} style={{
-        position: "relative", height: 360, overflowY: "auto",
+        position: "relative", height: "max(360px, calc(100dvh - 384px))", overflowY: "auto",
         background: "var(--surface)", borderRadius: 12,
         border: "1px solid var(--border)",
       }}>

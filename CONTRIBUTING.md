@@ -19,10 +19,11 @@ To test a date-dependent feature, add `?now=2026-11-10T08:00` to the URL in dev 
 
 ## Checks
 
-Run all three before opening a PR. CI runs the same ones.
+Run all four before opening a PR. CI runs the same ones.
 
 ```bash
 npm run typecheck
+npm run lint
 npm test
 npm run build
 ```

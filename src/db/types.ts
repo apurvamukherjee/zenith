@@ -14,6 +14,10 @@ export interface ExerciseDto {
   equipment: string;
   cues?: string;
   isCustom: number;
+  // Your own setup reminder ("seat 4, narrow grip"), shown while you train.
+  note?: string;
+  // The bar this lift uses when it isn't the default one (EZ, trap, T-bar).
+  barKg?: number;
 }
 
 export interface WorkoutDayDto {
@@ -71,6 +75,17 @@ export interface WorkoutSessionDto {
   // item keys (the first dayExercise id of a single or superset block).
   todayOrder?: number[];
   skipped?: number[];
+  // Also today-only, keyed by dayExercise id: a different exercise in that slot
+  // (machine taken), and a different number of sets.
+  swaps?: Record<number, number>;
+  setCounts?: Record<number, number>;
+  // Exercises added for this workout alone. Negative ids, so they can never
+  // collide with a real dayExercise row.
+  added?: DayExerciseDto[];
+  finishedAt?: number;
+  // The day's name when it was trained. Switching plans replaces the day rows,
+  // so without this an old workout forgets what it was.
+  dayName?: string;
 }
 // A drop set: one logged set (weightKg/reps above = the top/primary stage)
 // followed by one or more weight-drop stages performed back-to-back with no
@@ -82,6 +97,18 @@ export interface WorkoutSetDto {
   setIndex: number; weightKg: number; reps: number; e1rm: number; isPR: boolean;
   effort?: Effort; createdAt: number;
   dropStages?: DropStageDto[];
+  // Bodyweight lifts only: the lifter's weight on the day (0 = never logged).
+  // `weightKg` is then just what was added (belt, vest) or taken off (assisted,
+  // negative). Rows from before this field existed don't have it.
+  bwKg?: number;
+}
+
+// ---- Readiness ----
+// One check-in per day, before training. The score is stored so an old day
+// still reads the same if the formula changes.
+export interface ReadinessDto {
+  date: string; soreness: 0 | 1 | 2; energy: 0 | 1 | 2;
+  score: number; band: "push" | "steady" | "hold" | "ease"; at: number;
 }
 
 export interface BodyweightDto { id?: number; date: string; kg: number; }
@@ -239,9 +266,9 @@ export interface CosmeticUnlockDto {
 
 // ---- Phase-3 usage history ------------------------------------------------
 // Keyed store used by predictive-input UX. Key format: "<kind>:<itemId>".
-//   • "weight:<exerciseId>" → last-used weight for that exercise (kg)
-//   • "reps:<exerciseId>"   → last-used reps
-//   • "grams:<foodId>"      → last-used portion size for a catalog food
+//   • "grams:<foodId>" → last-used portion size for a catalog food
+// ("weight:" and "reps:" rows from before v17 are dead: training targets come
+// from the logged sets themselves, see lib/training/coach.ts.)
 // One row per key; updated in-place. Never deleted.
 export interface UsageHistoryDto {
   key: string;

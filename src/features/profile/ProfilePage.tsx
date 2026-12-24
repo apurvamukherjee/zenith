@@ -88,12 +88,12 @@ export function ProfilePage() {
           hint={unseen > 0 ? `${unseen} new to claim` : `${unlockedCount} of ${total} conquered`}
           value={unseen > 0 ? <span className="z-pill" style={{ "--c": "var(--accent)" } as CSSProperties}>{unseen} new</span> : undefined} />
         <ListRow icon={<TbClipboardList size={16} />} color="var(--teal)" label="Workout planner" hint="Exercises, days & weekly schedule" to="/planner" />
-        <ListRow icon={<TbChartLine size={16} />} color="var(--info)" label="Strength progress" hint="e1RM charts and PR log" to="/progress" />
+        <ListRow icon={<TbChartLine size={16} />} color="var(--info)" label="Strength progress" hint="Estimated maxes and records per lift" to="/progress" />
       </ListGroup>
 
       {review && (
         <>
-          <div className="z-list-title">This week</div>
+          <div className="z-list-title">Last 7 days</div>
           <div className="z-bento">
             {review.stats.slice(0, 6).map((st) => (
               <div key={st.key} className="z-tile pf-tile">
@@ -144,8 +144,8 @@ export function ProfilePage() {
               <ResponsiveContainer>
                 <LineChart data={bodyweight.series} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={t.grid} vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 9, fill: t.ink }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fontSize: 9, fill: t.ink }} domain={["dataMin - 1", "dataMax + 1"]} axisLine={false} tickLine={false} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: t.ink }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: t.ink }} domain={["dataMin - 1", "dataMax + 1"]} axisLine={false} tickLine={false} />
                   <Tooltip formatter={(v: number) => [`${v} kg`, "Weight"]} />
                   <Line type="monotone" dataKey="kg" stroke={t.accent} strokeWidth={3} dot={{ r: 2.5, fill: t.accent, strokeWidth: 0 }} isAnimationActive={!reduced} />
                 </LineChart>

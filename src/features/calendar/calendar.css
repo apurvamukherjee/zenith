@@ -1,0 +1,21 @@
+.cal-nav { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px auto; align-items: center; gap: 2px; margin-bottom: 10px; }
+.cal-nav > button { height: 40px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+.cal-nav > button:active { background: var(--surface-3); }
+.cal-nav > .cal-nav__label { justify-items: start; padding: 0 4px; font: 900 19px var(--font-display); font-stretch: 78%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-nav__label:disabled { cursor: default; }
+.cal-nav .ant-segmented { margin-left: 6px; }
+
+/* A day fills up from the bottom with its score. */
+.cal-day {
+  position: relative; aspect-ratio: 1; padding: 0; overflow: hidden; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--ink);
+  font: 800 17px var(--font-display); font-stretch: 78%; font-variant-numeric: tabular-nums;
+}
+.cal-day:disabled { cursor: default; background: none; color: var(--ink-soft); }
+.cal-day.is-today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cal-day.is-ranged { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.cal-day__score { position: absolute; inset: auto 0 0; height: var(--pct); background: linear-gradient(color-mix(in srgb, var(--c) 38%, transparent), color-mix(in srgb, var(--c) 14%, transparent)); border-bottom: 3px solid var(--c); pointer-events: none; }
+.cal-day__gym { position: absolute; top: 5px; left: 5px; width: 10px; height: 4px; border-radius: 1px; transform: skewX(-24deg); background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.cal-day__gym.is-done { background: var(--accent); }
+.cal-foot { display: flex; gap: 8px; margin-top: 12px; }
+.cal-foot .ant-btn { flex: 1; }

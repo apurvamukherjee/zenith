@@ -51,7 +51,7 @@ function AccentCard({ def, unlocked, equipped, mode, onEquip }: {
   return (
     <div
       {...(unlocked ? pressable(onEquip) : {})} aria-pressed={unlocked ? equipped : undefined}
-      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, width: 76, cursor: unlocked ? "pointer" : "default" }}
+      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, minWidth: 0, cursor: unlocked ? "pointer" : "default" }}
     >
       <div style={{ position: "relative" }}>
         <div style={{
@@ -62,8 +62,8 @@ function AccentCard({ def, unlocked, equipped, mode, onEquip }: {
         }} />
         {equipped ? <CheckDot /> : !unlocked && <LockDot />}
       </div>
-      <div style={{ fontSize: 12, fontWeight: 700, textAlign: "center", opacity: unlocked ? 1 : 0.6 }}>{def.label}</div>
-      {!unlocked && <div style={{ fontSize: 12.5, color: "var(--ink-soft)", textAlign: "center" }}>{def.hint}</div>}
+      <div style={{ fontSize: 12, fontWeight: 700, textAlign: "center", opacity: unlocked ? 1 : 0.75 }}>{def.label}</div>
+      {!unlocked && <div style={{ fontSize: 11.5, lineHeight: 1.3, color: "var(--ink-soft)", textAlign: "center" }}>{def.hint}</div>}
     </div>
   );
 }
@@ -74,7 +74,7 @@ function FrameCard({ def, unlocked, equipped, onEquip }: {
   return (
     <div
       {...(unlocked ? pressable(onEquip) : {})} aria-pressed={unlocked ? equipped : undefined}
-      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, width: 82, cursor: unlocked ? "pointer" : "default" }}
+      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, minWidth: 0, cursor: unlocked ? "pointer" : "default" }}
     >
       <div style={{ position: "relative" }}>
         {unlocked ? (
@@ -90,8 +90,8 @@ function FrameCard({ def, unlocked, equipped, onEquip }: {
         {equipped && <CheckDot />}
         {!unlocked && <LockDot />}
       </div>
-      <div style={{ fontSize: 12, fontWeight: 700, textAlign: "center", opacity: unlocked ? 1 : 0.6 }}>{def.label}</div>
-      {!unlocked && <div style={{ fontSize: 12.5, color: "var(--ink-soft)", textAlign: "center" }}>{def.hint}</div>}
+      <div style={{ fontSize: 12, fontWeight: 700, textAlign: "center", opacity: unlocked ? 1 : 0.75 }}>{def.label}</div>
+      {!unlocked && <div style={{ fontSize: 11.5, lineHeight: 1.3, color: "var(--ink-soft)", textAlign: "center" }}>{def.hint}</div>}
     </div>
   );
 }
@@ -100,7 +100,7 @@ function TitleChip({ name, equipped, onEquip }: { name: string; equipped: boolea
   return (
     <div {...pressable(onEquip)} style={{
       padding: "6px 14px", borderRadius: 999, cursor: "pointer",
-      background: equipped ? "var(--accent)" : "var(--surface)",
+      background: equipped ? "color-mix(in srgb, var(--accent) 86%, #000)" : "var(--surface)",
       color: equipped ? "#fff" : "var(--ink)",
       border: `1px solid ${equipped ? "var(--accent)" : "var(--border)"}`,
       fontSize: 12.5, fontWeight: 700,

@@ -1,4 +1,4 @@
-export type PaneId = "profile" | "targets" | "appearance" | "accessibility" | "reminders" | "connections" | "backup" | "plan";
+export type PaneId = "profile" | "training" | "targets" | "appearance" | "accessibility" | "reminders" | "connections" | "backup" | "plan";
 
 interface SearchEntry {
   pane: PaneId;
@@ -12,6 +12,12 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { pane: "profile", key: "photo", label: "Profile picture", terms: "avatar photo image camera" },
   { pane: "profile", key: "name", label: "Name", terms: "display name profile" },
   { pane: "profile", key: "birthday", label: "Birthday", terms: "birth date cake confetti" },
+  { pane: "training", key: "bar", label: "Bar weight", terms: "barbell plates olympic kg gym" },
+  { pane: "training", key: "plates", label: "Plates in your gym", terms: "plate calculator barbell load kg" },
+  { pane: "training", key: "dumbbell", label: "Dumbbell jumps", terms: "step increment rack kg" },
+  { pane: "training", key: "sound", label: "Rest timer sound", terms: "bell beep tick audio mute" },
+  { pane: "training", key: "awake", label: "Keep screen on", terms: "wake lock sleep display workout" },
+  { pane: "training", key: "readiness", label: "Ask how I feel", terms: "readiness soreness energy check in recovery" },
   { pane: "targets", key: "water", label: "Water goal", terms: "hydration ml litre liter daily target" },
   { pane: "targets", key: "bump", label: "Training-day water bonus", terms: "workout extra ml hydration" },
   { pane: "targets", key: "window", label: "Hours awake", terms: "waking window water pace" },

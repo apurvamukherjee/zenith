@@ -63,7 +63,7 @@
 .arc-hero__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
 .arc-hero__stats > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 6px; border-radius: 14px; background: rgba(170, 210, 255, 0.07); box-shadow: inset 0 0 0 1px var(--ice-line); text-align: center; }
 .arc-hero__stats b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
-.arc-hero__stats span { display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ice); }
+.arc-hero__stats span { display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ice); }
 .arc-hero__bar { position: relative; height: 8px; margin-top: 14px; border-radius: 999px; background: rgba(170, 210, 255, 0.12); }
 .arc-hero__bar > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, #4f8fd8, var(--ice-bright)); box-shadow: 0 0 12px rgba(170, 210, 255, 0.7); transition: width 0.6s ease; }
 .arc-hero__bar > em { position: absolute; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #0b1828; box-shadow: 0 0 0 1px rgba(170, 210, 255, 0.5); }
@@ -86,7 +86,7 @@
 
 /* Frost map */
 .arc-map { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; max-width: 420px; margin: 0 auto; }
-.arc-map__dow { text-align: center; font-size: 10px; font-weight: 800; color: rgba(169, 207, 255, 0.6); }
+.arc-map__dow { text-align: center; font-size: 11px; font-weight: 800; color: rgba(169, 207, 255, 0.6); }
 .arc-map__cell {
   position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 0; border: 0; border-radius: 9px;
   font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: rgba(234, 244, 255, 0.55);

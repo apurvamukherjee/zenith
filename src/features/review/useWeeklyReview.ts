@@ -2,6 +2,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../db/db";
 import { useSetting } from "../../hooks/useSettings";
 import { lastNDates } from "../../lib/date.utils";
+import { volumeLoad } from "../../lib/workout.utils";
 
 interface Insight { emoji: string; text: string; good: boolean; }
 interface ReviewStat { key: string; label: string; value: number; decimals: number; suffix?: string; prefix?: string; deltaPct: number | null; }
@@ -12,7 +13,7 @@ function pctDelta(cur: number, prev: number): number | null {
 }
 
 export function useWeeklyReview() {
-  const proteinDefault = useSetting("proteinTargetG");
+  const proteinTarget = useSetting("proteinTargetG");
   const waterGoal = useSetting("waterGoalMl");
   const sleepTarget = useSetting("sleepTargetMin");
 
@@ -23,15 +24,14 @@ export function useWeeklyReview() {
     const inCur = (date: string) => cur.has(date);
     const inPrev = (date: string) => prev.has(date);
 
-    const [sets, sessions, meals, sleep, study, fuel, water, bw] = await Promise.all([
+    const [sets, sessions, meals, sleep, study, fuel, water] = await Promise.all([
       db.workoutSets.toArray(), db.workoutSessions.toArray(), db.meals.toArray(),
       db.sleep.toArray(), db.studySessions.toArray(), db.fuel.toArray(),
-      db.water.toArray(), db.bodyweight.orderBy("date").last(),
+      db.water.toArray(),
     ]);
-    const proteinTarget = bw?.kg ? Math.round(bw.kg * 1.8) : proteinDefault;
 
     const vol = (pred: (d: string) => boolean) =>
-      sets.filter((s) => pred(s.date)).reduce((sum, s) => sum + s.weightKg * s.reps, 0);
+      volumeLoad(sets.filter((s) => pred(s.date)));
     const studyMin = (pred: (d: string) => boolean) =>
       study.filter((s) => pred(s.date)).reduce((sum, s) => sum + s.minutes, 0);
     const spent = (pred: (d: string) => boolean) =>
@@ -115,5 +115,5 @@ export function useWeeklyReview() {
       insights.push({ emoji: "seed", good: true, text: "Log a few more days and Zenith will start surfacing patterns across your sleep, food and lifts." });
 
     return { stats, insights, proteinTarget };
-  }, [proteinDefault, waterGoal, sleepTarget]);
+  }, [proteinTarget, waterGoal, sleepTarget]);
 }

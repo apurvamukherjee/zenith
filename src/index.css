@@ -28,11 +28,15 @@
   --surface: #ffffff;
   --ink: #0b0b0d;
   --ink-soft: #5d5d66;
-  --violet: #e0102a;
-  --accent: #e0102a;
-  --gold: #c27a00;
-  --teal: #e2530f;
-  --volt: #4d7c00;
+  --violet: #d40d26;
+  --accent: #d40d26;
+  --gold: #935c00;
+  --teal: #c2410c;
+  --volt: #3f6a00;
+  /* Text needs the dark shades above; rings, bars and day fills use these. */
+  --gold-fill: #e08a00;
+  --teal-fill: #ea580c;
+  --volt-fill: #5c9a00;
   --border: #e2e2e6;
   --nav-bg: rgba(255, 255, 255, 0.94);
   --hero: linear-gradient(125deg, #ff2a3c 0%, #c40f22 48%, #4a040c 100%);
@@ -40,8 +44,8 @@
   --ember-inner: rgba(224, 16, 42, 0.10);
   --surface-2: #f8f8f9;
   --surface-3: #ececef;
-  --success: #3f7d00;
-  --warn: #b86e00;
+  --success: #356900;
+  --warn: #8f5600;
   --danger: #c8102a;
   --info: #2f62d6;
   --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 24px;
@@ -70,6 +74,9 @@
   --gold: #ffb02e;
   --teal: #ff6a1f;
   --volt: #c8ff2e;
+  --gold-fill: #ffb02e;
+  --teal-fill: #ff6a1f;
+  --volt-fill: #c8ff2e;
   --border: #232329;
   --nav-bg: rgba(8, 8, 10, 0.92);
   --hero: linear-gradient(125deg, #ff2a3c 0%, #c40f22 46%, #3a030a 100%);
@@ -202,21 +209,6 @@ h1, h2, h3, h4, .display {
   opacity: 0.18;
 }
 
-/* UI #8 — ember-corner. A soft red glow anchored to the bottom-right of a
-   card. Not visible in isolation but always present. Use `.ember-corner`
-   on any positioned parent. */
-.ember-corner { position: relative; }
-.ember-corner::after {
-  content: "";
-  position: absolute;
-  right: 0; bottom: 0;
-  width: 60px; height: 60px;
-  background: radial-gradient(circle at 100% 100%, var(--ember-glow), transparent 60%);
-  pointer-events: none;
-  border-radius: inherit;
-  opacity: 0.5;
-}
-
 /* UI #6 — progress bar leading edge spark. antd Progress renders as
    .ant-progress-bg (the filled portion). We attach a small circle at its
    trailing end via ::after so it feels like flowing energy. */
@@ -238,90 +230,9 @@ h1, h2, h3, h4, .display {
   display: none;
 }
 
-/* UI #9 — icon-stroke standardization. Global rules for Tabler icons so I
-   don't have to sweep every call site. Primary-action buttons (buttons
-   inside .ant-btn-primary and floating actions) get slightly thinner
-   strokes; decorative icons (inside statistics, section headers) get the
-   thinnest. This is opt-in via className/context so I don't accidentally
-   thin out chrome icons like Modal close buttons. */
-.tb-hair svg { stroke-width: 1.25 !important; }
-.tb-thin svg { stroke-width: 1.5 !important; }
-
-/* UI #7 — hairline divider utility (already present, keeping for completeness).
-   .hairline { existing } */
-
-/* Cinzel is a Roman-monumental serif — the gothic-title font in horror books
-   and dark-fantasy games. We only apply it where we actually want that mood
-   (splash wordmark, About page hero) — nowhere in the app UI, so Inter/Jakarta
-   stay in charge everywhere else. */
 .gothic { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; letter-spacing: 0.06em; }
 
-/* -----------------------------------------------------------------------------
-   SPLASH — glitch / scanline / breathing glow
-   ----------------------------------------------------------------------------- */
-
-/* RGB-split glitch: three copies of the same text, two offset with color channels,
-   shifted x/y in tight bursts. Only fires during .glitch-active windows. */
-@keyframes glitch-jitter {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-2px, 1px); }
-  40% { transform: translate(2px, -1px); }
-  60% { transform: translate(-1px, 2px); }
-  80% { transform: translate(1px, -2px); }
-}
-@keyframes glitch-clip {
-  0%, 100% { clip-path: inset(0 0 0 0); }
-  20% { clip-path: inset(20% 0 60% 0); }
-  40% { clip-path: inset(60% 0 20% 0); }
-  60% { clip-path: inset(35% 0 45% 0); }
-  80% { clip-path: inset(75% 0 5% 0); }
-}
-.glitch { position: relative; display: inline-block; }
-.glitch::before, .glitch::after {
-  content: attr(data-text);
-  position: absolute; inset: 0; pointer-events: none;
-  mix-blend-mode: screen;
-}
-.glitch::before { color: #ff2740; text-shadow: 2px 0 #ff2740; }
-.glitch::after  { color: #4b8fff; text-shadow: -2px 0 #4b8fff; }
-.glitch.glitch-active { animation: glitch-jitter 180ms steps(5) infinite; }
-.glitch.glitch-active::before { animation: glitch-jitter 200ms steps(5) infinite, glitch-clip 200ms steps(5) infinite; }
-.glitch.glitch-active::after  { animation: glitch-jitter 160ms steps(5) reverse infinite, glitch-clip 220ms steps(5) reverse infinite; }
-
-/* Breathing red glow — used on the "by Apurva" signature. Softly pulses to
-   feel alive without demanding attention. */
-@keyframes signature-breathe {
-  0%, 100% { text-shadow: 0 0 6px rgba(255, 39, 64, 0.4), 0 0 12px rgba(255, 39, 64, 0.2); opacity: 0.85; }
-  50% { text-shadow: 0 0 12px rgba(255, 39, 64, 0.85), 0 0 24px rgba(255, 39, 64, 0.4); opacity: 1; }
-}
-.signature-glow { animation: signature-breathe 2.4s ease-in-out infinite; }
-
-/* Horizontal scanline sweep (loading bar) — a single red line that traverses
-   the wordmark once, more moody than a percentage bar. */
-@keyframes scan-sweep {
-  0% { transform: translateX(-100%); opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translateX(100%); opacity: 0; }
-}
-.scan-line { animation: scan-sweep 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-/* Vignette wrapper — dims edges of the splash to concentrate the eye. */
-.gothic-vignette::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 0%, transparent 45%, rgba(0,0,0,0.75) 100%);
-}
-
-/* Falling ash — grey specks drifting down. Used instead of glowing red particles
-   for a colder, less "sparkler" feel. */
-@keyframes ash-fall {
-  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 0.5; }
-  90% { opacity: 0.5; }
-  100% { transform: translateY(110vh) translateX(20px) rotate(180deg); opacity: 0; }
-}
-.ash { animation: ash-fall linear infinite; will-change: transform; }
-
+/* Winter Arc's snow. */
 @keyframes snow-fall {
   0% { transform: translate3d(0, -5vh, 0); }
   50% { transform: translate3d(var(--dx), 50vh, 0); }
@@ -340,72 +251,14 @@ h1, h2, h3, h4, .display {
 .hero-grad { background: var(--hero) !important; }
 .avatar-grad { background: var(--hero) !important; }
 
-/* ------------------------------------------------------------------------
-   GOTHIC POLISH — Batch 3
-   Ember glow, red pulse, hairline dividers, blood-metal shadows.
-   Everything opt-in so existing components stay untouched unless they add
-   the class. Uses the CSS vars set in :root / [data-theme="dark"] so all
-   glow color stays automatic across the two modes.
-   ------------------------------------------------------------------------ */
-
-/* Ember card: subtle red inner-ring + outer-glow. Use on any card/panel
-   that should read as "important" (discipline ring, hero blocks). */
-.ember-card {
-  box-shadow:
-    inset 0 0 0 1px var(--ember-inner),
-    0 0 22px -12px var(--ember-glow),
-    0 6px 24px -18px rgba(0, 0, 0, 0.5);
-  border-radius: 12px;
-}
-
-/* Ember ring: use around progress rings / avatars. Pure outer halo, no
-   inner border, animated. */
-/* #13 — Discipline ring animates on mount. antd's dashboard Progress uses an
+/* Rings animate on mount. antd's dashboard Progress uses an
    SVG circle with stroke-dashoffset for the fill. Adding a transition makes
    the ring count up from 0 on first render instead of snapping. */
 .ant-progress-circle .ant-progress-circle-path {
   transition: stroke-dashoffset 800ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-.ember-ring {
-  position: relative;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ember-ring * {
-  user-select: none;
-  -webkit-user-select: none;
-}
-.ember-ring::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--ember-glow), transparent 70%);
-  filter: blur(6px);
-  z-index: -1;
-  animation: ember-pulse 3.5s ease-in-out infinite;
-}
-/* #1 — Cloud sync success pulse. Green dot briefly fades and expands its
-   halo, then decays to invisible. Zero-cost when idle. */
-@keyframes cloud-pulse {
-  0%   { opacity: 0; transform: scale(0.5); box-shadow: 0 0 0 0 rgba(18,179,161,0.55); }
-  40%  { opacity: 1; transform: scale(1);   box-shadow: 0 0 0 4px rgba(18,179,161,0.35); }
-  100% { opacity: 0; transform: scale(1);   box-shadow: 0 0 0 10px rgba(18,179,161,0);   }
-}
-
-@keyframes ember-pulse {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50%      { opacity: 0.90; transform: scale(1.06); }
-}
-
-/* Red text-glow — for the streak flame, PR numbers, alert headings. */
-.text-ember {
-  color: var(--accent);
-  text-shadow: 0 0 10px var(--ember-glow), 0 0 22px rgba(0, 0, 0, 0.35);
-}
-
-/* Gothic hairline divider — fading red line, replaces flat borders. Use as
+/* Hairline divider — fading red line, replaces flat borders. Use as
    a `<hr class="hairline" />` or as border-image in bespoke sections. */
 .hairline {
   height: 1px;
@@ -413,35 +266,6 @@ h1, h2, h3, h4, .display {
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0.5;
   margin: 12px 0;
-}
-
-/* Blood-metal shadow — heavier, moodier drop for elevated surfaces. */
-.metal-shadow {
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.02) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.35) inset,
-    0 12px 32px -14px rgba(0, 0, 0, 0.55),
-    0 2px 8px -4px var(--ember-inner);
-}
-
-/* Slow scan-line breathe for the splash / hero backgrounds. Adds a barely-
-   visible vertical sweep. */
-@keyframes ember-scan {
-  0%   { transform: translateY(-100%); opacity: 0; }
-  50%  { opacity: 0.06; }
-  100% { transform: translateY(100%); opacity: 0; }
-}
-.ember-scan {
-  position: relative;
-  overflow: hidden;
-}
-.ember-scan::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 0%, var(--accent) 50%, transparent 100%);
-  animation: ember-scan 6s ease-in-out infinite;
-  pointer-events: none;
 }
 
 /* ghost placeholder styling for "beat last week" numbers */
@@ -477,7 +301,6 @@ button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
 /* User-toggled reduce-motion. Doubles down on the OS media query above so
    users on systems without the OS toggle can still opt in from Settings. */
 html[data-motion="reduce"] * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-html[data-motion="reduce"] .ember-ring { animation: none !important; }
 
 /* Focus Mode / Gym Focus Mode scroll lock (hooks/useLockScroll.ts). `main`
    is AppShell's real scroll container; iOS Safari otherwise scroll-chains a
@@ -503,17 +326,9 @@ html[data-contrast="high"] {
   --border: #ffffff;
 }
 html[data-contrast="high"] .hero-grad,
-html[data-contrast="high"] .ember-ring::before,
 html[data-contrast="high"] .avatar-grad {
   background: var(--accent) !important;
 }
-html[data-contrast="high"] .text-ember {
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  -webkit-text-fill-color: var(--accent) !important;
-  color: var(--accent) !important;
-}
-
 /* Bottom-sheet: applied on mobile by the <Sheet> wrapper. `.ant-modal-wrap`
    is `display:block` in this antd version (no flex/grid centering trick),
    so `align-items` alone is a no-op — the wrap must be made a flex
@@ -573,31 +388,39 @@ html[data-contrast="high"] .text-ember {
 .ant-btn-text.ant-btn-icon-only { border-radius: 12px; }
 
 
-/* ---------- Floating glass dock ----------------------------------------- */
+/* Pages fade out before they reach the dock, so half-lines never show around it. */
+.app-column::after {
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; height: calc(var(--nav-offset) + 14px); pointer-events: none;
+  background: linear-gradient(transparent, var(--bg) 46%);
+}
+.app-column:has(.arc-page)::after { background: linear-gradient(transparent, #050c17 46%); }
+[data-wallpaper] .app-column::after { display: none; }
+
+/* ---------- Floating dock ------------------------------------------------ */
 .dock {
-  position: fixed; left: 0; right: 0; margin: 0 auto; z-index: 10;
+  position: fixed; left: 0; right: 0; margin: 0 auto; z-index: 10; display: flex; gap: 8px;
   bottom: calc(8px + var(--sab));
   width: min(calc(100% - 24px), 456px);
   transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s ease;
 }
 .dock--hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
 .dock__track {
-  position: relative; display: grid; grid-template-columns: repeat(5, 1fr);
+  position: relative; flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(5, 1fr);
   height: 58px; padding: 5px; border-radius: 12px;
-  background: var(--nav-bg);
-  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-  box-shadow: 0 18px 40px -16px rgba(0,0,0,.75),
-    inset 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  /* Solid, not glass: blurring whatever scrolls behind it tinted the whole bar
+     and cost a repaint on every frame of a scroll. */
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow: 0 18px 40px -16px rgba(0,0,0,.75);
   contain: layout paint;
   transform: translateZ(0);
 }
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .dock__track {
-    background: color-mix(in srgb, var(--surface) 62%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    backdrop-filter: blur(20px) saturate(160%);
-  }
+.dock__log {
+  flex: none; width: 58px; height: 58px; display: grid; place-items: center; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--accent); color: #fff; box-shadow: 0 14px 30px -12px var(--ember-glow); transition: transform .12s ease;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
 }
+.dock__log:active { transform: scale(.92); }
 /* Redline indicator: a lit slab under the active tab with a hard red bar on
    its top edge — reads like a tachometer needle sitting in the redline. */
 .dock__indicator {
@@ -616,8 +439,8 @@ html[data-contrast="high"] .text-ember {
   position: relative; z-index: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 3px; min-height: var(--tap);
   color: var(--ink-soft); text-decoration: none; font-weight: 800;
-  font-family: var(--font-display); font-stretch: 80%; font-size: 10.5px;
-  letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-display); font-stretch: 80%; font-size: 11px;
+  letter-spacing: 0.04em; text-transform: uppercase;
   transition: color .2s ease, transform .12s ease; -webkit-tap-highlight-color: transparent;
 }
 .dock__item:active { transform: scale(.92); }
@@ -639,6 +462,7 @@ html[data-contrast="high"] .text-ember {
 }
 .ant-input-number, .ant-picker, .ant-input-affix-wrapper:not(.ant-input-textarea-affix-wrapper) { min-height: 44px; }
 .ant-select .ant-select-selector { min-height: 44px !important; align-items: center; }
+.ant-select-single.ant-select-sm { height: auto; }
 .ant-input:hover, .ant-input-affix-wrapper:hover, .ant-input-number:hover,
 .ant-select:hover .ant-select-selector, .ant-picker:hover { border-color: var(--ink-soft) !important; }
 .ant-input:focus, .ant-input-focused, .ant-input-affix-wrapper-focused,
@@ -742,7 +566,4 @@ input[type="date"]:focus, input[type="time"]:focus, input[type="month"]:focus {
   .home-col { display: flex; flex-direction: column; gap: 8px; }
 }
 
-/* Sticky section headers: tinted glass normally, but a tinted box reads as a
-   dark rectangle over a custom wallpaper — keep only the blur there. */
-:root { --section-title-bg: color-mix(in srgb, var(--bg) 82%, transparent); }
-[data-wallpaper] { --section-title-bg: transparent; }
+.ant-empty .ant-empty-description { color: var(--ink-soft); }

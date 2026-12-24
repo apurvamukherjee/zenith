@@ -1,7 +1,7 @@
 .bm { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .bm-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 12px; background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--accent) 7%, var(--surface-2)), var(--surface-2) 70%); border: 1px solid var(--border); }
 .bm-fig svg { width: 100%; max-width: 120px; height: auto; overflow: visible; }
-.bm-fig figcaption { font-size: 10px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.bm-fig figcaption { font-size: 11px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
 
 .bm svg path, .bm-glyph svg path { stroke-linejoin: round; }
 .bm-outline path { fill: color-mix(in srgb, var(--ink) 70%, transparent); stroke: color-mix(in srgb, var(--ink) 70%, transparent); stroke-width: 2.4; }
@@ -45,8 +45,8 @@ html[data-motion="reduce"] .bm-flash { display: none; }
 .bm-pick { display: flex; flex-direction: column; gap: 10px; }
 .bm-hint { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); text-align: center; }
 .bm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.bm-chip { min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--ink-soft); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s; }
-.bm-chip.is-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); box-shadow: 0 0 12px -4px var(--accent); }
+.bm-chip { min-height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-2); color: var(--ink-soft); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.bm-chip.is-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
 .bm-chip.is-assist { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); color: var(--ink); }
 .bm-chip:active { transform: scale(0.96); }
 .bm-mode { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
@@ -58,10 +58,10 @@ html[data-motion="reduce"] .bm-flash { display: none; }
 .bm-dot--cold { background: color-mix(in srgb, var(--ink) 12%, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--border); }
 
 /* ---- MuscleCard ---- */
-.mc { margin-bottom: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.mc { /* The figures are ~100 paths each: skip them until they're near the screen. */ content-visibility: auto; contain-intrinsic-size: auto 480px; margin-bottom: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.mc-eyebrow { font-size: 10px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
-.mc-legend { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.mc-eyebrow { font-size: 11px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.mc-legend { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
 .mc-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .mc-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 12px 0 0; padding: 0; list-style: none; }
 .mc-list li { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; column-gap: 8px; row-gap: 4px; }
@@ -71,7 +71,7 @@ html[data-motion="reduce"] .bm-flash { display: none; }
 .mc-val small { font-size: 11px; color: var(--ink-soft); }
 .mc-bar { grid-column: 2 / -1; height: 3px; border-radius: 2px; background: var(--border); overflow: hidden; }
 .mc-bar span { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform 0.5s cubic-bezier(.22, 1, .36, 1); }
-.mc-tag { grid-column: 2 / -1; font-style: normal; font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
+.mc-tag { grid-column: 2 / -1; font-style: normal; font-size: 11px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
 .mc-tag--good { color: var(--accent); }
 .mc-tag--low, .mc-tag--none { color: var(--ink-soft); }
 .mc-tag--high { color: var(--gold); }
@@ -79,7 +79,7 @@ html[data-motion="reduce"] .bm-flash { display: none; }
 .mc-foot { margin: 12px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-soft); }
 .mc-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; margin: -2px 0 10px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
 .mc-tabs button { min-height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; cursor: pointer; }
-.mc-tabs button.is-on { background: var(--accent); color: #fff; box-shadow: 0 6px 14px -8px var(--accent); }
+.mc-tabs button.is-on { background: color-mix(in srgb, var(--accent) 86%, #000); color: #fff; box-shadow: 0 6px 14px -8px var(--accent); }
 .mc-val small.mc-up, .mc-val small.mc-down { display: inline-flex; align-items: center; font-weight: 800; }
 .mc-val small.mc-up { color: var(--accent); }
 .mc-foot b { color: var(--ink); font-weight: 800; }

@@ -34,10 +34,11 @@ import { useMonthSummary } from "./useMonthSummary";
 import { useGoalsForMonth, useUpcomingGoals, addGoalDay, daysUntil, useMilestoneCounts } from "./useGoalDays";
 import { GoalDetailSheet } from "./GoalDetailSheet";
 import { usePhotoDatesInMonth } from "./useDayPhoto";
-import { backfillSession } from "../gym/useGym";
+import { backfillSession } from "../gym/session";
 import { buildICS, exportICS } from "../../lib/icsExport";
 import { shareText } from "../../lib/saveFile";
 import type { TaskDto, GoalDayDto } from "../../db/types";
+import "./calendar.css";
 import dayjs from "dayjs";
 import { pressable } from "../../lib/a11y";
 import { useArcStates } from "../winterArc/useWinterArc";
@@ -80,11 +81,8 @@ const VIEW_OPTIONS: { label: React.ReactNode; value: ViewMode }[] = [
 const SWIPE_THRESHOLD = 70;
 const VELOCITY_THRESHOLD = 300;
 
-function colorFor(pct: number, hasAny: boolean, t: { teal: string; gold: string }): string {
-  if (!hasAny) return "var(--border)";
-  if (pct >= 75) return t.teal;
-  if (pct >= 40) return t.gold;
-  return "#ff5c7a";
+function colorFor(pct: number): string {
+  return pct >= 75 ? "var(--volt-fill)" : pct >= 40 ? "var(--gold-fill)" : "var(--danger)";
 }
 
 const slideVariants = {
@@ -219,14 +217,12 @@ export function CalendarPage() {
     const d = dayjs(viewDate);
     return d.subtract(d.day(), "day").format("YYYY-MM-DD");
   }, [viewDate]);
-  const weekLabel = `${dayjs(weekStart).format("D MMM")} – ${dayjs(weekStart).add(6, "day").format("D MMM YYYY")}`;
-  const dayLabel = dayjs(viewDate).format("dddd, D MMMM");
 
   function prevMonth() { setDirection(-1); if (month === 0) { setYear(year - 1); setMonth(11); } else setMonth(month - 1); }
   function nextMonth() { setDirection(1); if (month === 11) { setYear(year + 1); setMonth(0); } else setMonth(month + 1); }
   function stepPeriod(dir: 1 | -1) {
     setDirection(dir);
-    if (view === "month") { dir === 1 ? nextMonth() : prevMonth(); }
+    if (view === "month") (dir === 1 ? nextMonth : prevMonth)();
     else if (view === "week") setViewDate((d) => dayjs(d).add(dir * 7, "day").format("YYYY-MM-DD"));
     else setViewDate((d) => dayjs(d).add(dir, "day").format("YYYY-MM-DD"));
   }
@@ -290,11 +286,18 @@ export function CalendarPage() {
   }
 
   const periodKey = view === "month" ? `month-${year}-${month}` : view === "week" ? `week-${weekStart}` : `day-${viewDate}`;
-  const headerLabel = view === "month" ? monthLabel : view === "week" ? weekLabel : dayLabel;
+  // Short, so it fits beside the view switch.
+  const headerLabel = view === "month" ? dayjs(new Date(year, month, 1)).format("MMM YYYY")
+    : view === "week" ? `${dayjs(weekStart).format("D")}–${dayjs(weekStart).add(6, "day").format("D MMM")}` : dayjs(viewDate).format("ddd, D MMM");
 
   return (
     <PageTransition>
-      <SectionTitle eyebrow="Calendar" title="Your discipline, day by day" />
+      <SectionTitle eyebrow="Every day counts" title="Calendar" right={<>
+        <button type="button" className="z-iconbtn" aria-label="Search" onClick={() => setSearchOpen(true)}><TbSearch size={20} /></button>
+        <button type="button" className="z-iconbtn" aria-label="Layers" onClick={() => setLayersOpen(true)}><TbStack2 size={20} /></button>
+        <Button type="primary" icon={<TbPlus size={18} />} aria-label="New event"
+          onClick={() => openEditor(undefined, { date: view === "day" ? viewDate : view === "week" ? weekStart : (selected ?? todayKey()) })} />
+      </>} />
 
       {/* Upcoming goal countdown */}
       {upcomingGoals.length > 0 && (
@@ -317,30 +320,11 @@ export function CalendarPage() {
         </div>
       )}
 
-      {/* View switcher + layers/search/export/new-event */}
-      <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
-        <Segmented style={{ flex: 1, minWidth: 0 }} value={view} onChange={(v) => changeView(v as ViewMode)} options={VIEW_OPTIONS} />
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 4 }}>
-          <Button size="small" type="text" icon={<TbSearch size={15} />} aria-label="Search" onClick={() => setSearchOpen(true)} />
-          <Button size="small" type="text" icon={<TbStack2 size={15} />} aria-label="Layers" onClick={() => setLayersOpen(true)} />
-          <Button size="small" type="text" icon={<TbFileExport size={15} />} aria-label="Export calendar" onClick={handleExportICS} />
-          <Button size="small" type="primary" icon={<TbPlus size={15} />} aria-label="New event"
-            onClick={() => openEditor(undefined, { date: view === "day" ? viewDate : view === "week" ? weekStart : (selected ?? todayKey()) })} />
-        </div>
-      </div>
-
-      {/* Period nav + label */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-        <Button type="text" icon={<TbChevronLeft />} onClick={() => stepPeriod(-1)} aria-label="Previous" />
-        <button onClick={() => view === "month" && setShowSummary(true)} style={{
-          background: "none", border: "none", padding: "10px 8px", margin: "-10px -8px",
-          fontFamily: "var(--font-display)",
-          fontWeight: 700, fontSize: view === "month" ? 15 : 13, letterSpacing: "0.1em",
-          textTransform: "uppercase", cursor: view === "month" ? "pointer" : "default", color: "var(--ink)",
-        }}>
-          {headerLabel}
-        </button>
-        <Button type="text" icon={<TbChevronRight />} onClick={() => stepPeriod(1)} aria-label="Next" />
+      <div className="cal-nav">
+        <button type="button" onClick={() => stepPeriod(-1)} aria-label="Previous"><TbChevronLeft size={20} /></button>
+        <button type="button" className="cal-nav__label" disabled={view !== "month"} onClick={() => setShowSummary(true)}>{headerLabel}</button>
+        <button type="button" onClick={() => stepPeriod(1)} aria-label="Next"><TbChevronRight size={20} /></button>
+        <Segmented value={view} onChange={(v) => changeView(v as ViewMode)} options={VIEW_OPTIONS} />
       </div>
 
       <AnimatePresence mode="wait" custom={direction} initial={false}>
@@ -360,11 +344,6 @@ export function CalendarPage() {
               <Segmented block value={filter} onChange={(v) => setFilter(v as ScoreFilter)}
                 options={FILTERS} style={{ marginBottom: 10 }} />
 
-              <div style={{ display: "flex", gap: 6, marginBottom: 10 }}>
-                <Button size="middle" icon={<TbFlag />} onClick={() => setShowGoalAdd(true)}>Add goal</Button>
-                <Button size="middle" icon={<TbShare />} onClick={exportMonth}>Share month</Button>
-              </div>
-
               <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4, marginBottom: 6 }}>
                 {WEEKDAY_HEADERS.map((d, i) => (
                   <div key={i} style={{ textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--ink-soft)" }}>{d}</div>
@@ -381,7 +360,7 @@ export function CalendarPage() {
                   const hasPhoto = photoDates.has(c.date);
                   const gym = showGymLayer ? gymOverlay.get(c.date) : undefined;
                   const arc = showArcLayer ? arcStates.get(c.date) : undefined;
-                  const barColor = showScoreLayer && c.hasAny ? colorFor(pct, true, t) : undefined;
+                  const barColor = showScoreLayer && c.hasAny ? colorFor(pct) : undefined;
                   const allDayHere = (allDayEvents.get(c.date) ?? []).filter((tk) => visibleListIds.has(tk.listId));
                   return (
                     <motion.button
@@ -392,23 +371,10 @@ export function CalendarPage() {
                       onPointerLeave={handlePressEnd}
                       onClick={() => handleTap(c.date, c.isFuture)}
                       disabled={c.isFuture}
-                      style={{
-                        position: "relative", aspectRatio: "1", borderRadius: 12, overflow: "hidden",
-                        border: inRange ? `2px solid ${t.gold}` : "1px solid transparent",
-                        background: c.isToday ? "var(--ember-inner)" : "var(--surface)",
-                        opacity: c.isFuture ? 0.4 : 1,
-                        color: c.isToday ? "var(--accent)" : "var(--ink)",
-                        fontWeight: c.isToday ? 800 : 600, fontSize: "var(--fs-sm)", cursor: c.isFuture ? "default" : "pointer",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        ...(arc && ARC_FROST[arc]),
-                      }}
+                      className={`cal-day${c.isToday ? " is-today" : ""}${inRange ? " is-ranged" : ""}`}
+                      style={{ "--c": barColor, "--pct": `${Math.max(12, pct)}%`, ...(arc && ARC_FROST[arc]) } as CSSProperties}
                     >
-                      {gym && (
-                        <div style={{
-                          position: "absolute", left: 0, top: 3, bottom: 3, width: 3, borderRadius: 2,
-                          background: gym.done ? t.teal : t.accent, opacity: gym.done ? 1 : 0.5,
-                        }} />
-                      )}
+                      {gym && <i className={`cal-day__gym${gym.done ? " is-done" : ""}`} />}
                       {allDayHere.length > 0 && (
                         <div style={{
                           position: "absolute", top: 2, left: 10, right: 10, height: 3, borderRadius: 2,
@@ -427,19 +393,16 @@ export function CalendarPage() {
                           ))}
                         </div>
                       )}
-                      {barColor && (
-                        <div style={{ position: "absolute", left: 2, right: 2, bottom: 0, height: 3, borderRadius: "0 0 3px 3px", background: barColor }} />
-                      )}
+                      {barColor && <i className="cal-day__score" />}
                     </motion.button>
                   );
                 })}
               </div>
 
               <div style={{ display: "flex", gap: 12, marginTop: 16, fontSize: 12, color: "var(--ink-soft)", flexWrap: "wrap" }}>
-                <Legend color={t.teal} label="Strong (75%+)" />
-                <Legend color={t.gold} label="Okay (40–74%)" />
+                <Legend color="var(--volt-fill)" label="Strong (75%+)" />
+                <Legend color="var(--gold-fill)" label="Okay (40–74%)" />
                 <Legend color="var(--danger)" label="Rough (<40%)" />
-                <Legend color="var(--surface)" label="No data" bordered />
               </div>
               {showArcLayer && arcStates.size > 0 && (
                 <div style={{ display: "flex", gap: 12, marginTop: 8, fontSize: 12, color: "var(--ink-soft)", flexWrap: "wrap" }}>
@@ -448,6 +411,11 @@ export function CalendarPage() {
               )}
               <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 6 }}>
                 Hold a day, then tap another to see stats for that range.
+              </div>
+              <div className="cal-foot">
+                <Button icon={<TbFlag />} onClick={() => setShowGoalAdd(true)}>Add goal</Button>
+                <Button icon={<TbShare />} onClick={exportMonth}>Share</Button>
+                <Button icon={<TbFileExport />} onClick={handleExportICS}>Export</Button>
               </div>
             </>
           )}
@@ -554,10 +522,10 @@ function SummaryTile({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Legend({ color, label, bordered }: { color: string; label: string; bordered?: boolean }) {
+function Legend({ color, label }: { color: string; label: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
-      <div style={{ width: 10, height: 10, borderRadius: 3, background: color, border: bordered ? "1px solid var(--border)" : "none" }} />
+      <div style={{ width: 10, height: 10, borderRadius: 3, background: color }} />
       {label}
     </div>
   );

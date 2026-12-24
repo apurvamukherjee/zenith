@@ -9,27 +9,28 @@ const MINUTES = ["00", "05", "10", "15", "20", "25", "30", "35", "40", "45", "50
 // re-render and the picker snaps back to the last committed hour (looks
 // "stuck"). Two Selects sidestep the whole scroll-panel mechanism — tap to
 // choose, no keyboard, no scrolling, no race condition.
-export function TimeSelect({ value, onChange, size = "middle" }: {
+export function TimeSelect({ value, onChange, label, size = "middle" }: {
   value: string; // "HH:mm"
   onChange: (next: string) => void;
+  label: string; // what the time is for, read out by screen readers
   size?: "small" | "middle" | "large";
 }) {
   const [h, m] = value.split(":");
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+    <div role="group" aria-label={label} style={{ display: "flex", alignItems: "center", gap: 4 }}>
       <Select
-        size={size} value={h} popupMatchSelectWidth={false}
+        aria-label={`${label}, hour`} size={size} value={h} popupMatchSelectWidth={false}
         onChange={(nh) => onChange(`${nh}:${m}`)}
         options={HOURS.map((x) => ({ label: x, value: x }))}
-        style={{ width: size === "small" ? 62 : 76 }}
+        style={{ flex: `0 1 ${size === "small" ? 62 : 76}px`, minWidth: 0 }}
       />
       <span style={{ fontWeight: 700, color: "var(--ink-soft)" }}>:</span>
       <Select
-        size={size} value={m} popupMatchSelectWidth={false}
+        aria-label={`${label}, minutes`} size={size} value={m} popupMatchSelectWidth={false}
         onChange={(nm) => onChange(`${h}:${nm}`)}
         options={MINUTES.map((x) => ({ label: x, value: x }))}
-        style={{ width: size === "small" ? 62 : 76 }}
+        style={{ flex: `0 1 ${size === "small" ? 62 : 76}px`, minWidth: 0 }}
       />
     </div>
   );

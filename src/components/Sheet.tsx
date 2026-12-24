@@ -22,7 +22,7 @@ export function Sheet(props: ModalProps) {
           borderTopRightRadius: 20,
           borderBottomLeftRadius: 0,
           borderBottomRightRadius: 0,
-          paddingBottom: "env(safe-area-inset-bottom)",
+          paddingBottom: "calc(16px + var(--sab))",
           ...(props.styles?.content ?? {}),
         },
       }}

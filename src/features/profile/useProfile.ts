@@ -2,6 +2,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../db/db";
 import { consecutiveStreak, lastNDates, todayKey } from "../../lib/date.utils";
 import { volumeLoad } from "../../lib/workout.utils";
+import { weighOldSets } from "../gym/session";
 import { DEFAULTS } from "../../hooks/useSettings";
 
 export function useProfileStats() {
@@ -95,5 +96,13 @@ function change30d(bw: { date: string; kg: number }[]): number {
 }
 
 export async function logBodyweight(kg: number) {
-  await db.bodyweight.put({ date: todayKey(), kg });
+  // One row per day, with an auto id: a bare put() would try to insert a second
+  // row for the date and trip the unique index.
+  const date = todayKey();
+  await db.transaction("rw", db.bodyweight, async () => {
+    const today = await db.bodyweight.where({ date }).first();
+    if (today?.id) await db.bodyweight.update(today.id, { kg });
+    else await db.bodyweight.add({ date, kg });
+  });
+  await weighOldSets();
 }

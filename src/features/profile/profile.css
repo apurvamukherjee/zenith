@@ -1,7 +1,7 @@
 .pf-id { display: flex; align-items: center; gap: 14px; }
 .pf-id__name { font-size: 22px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pf-id__title { margin-top: 2px; font-size: 12.5px; color: var(--ink-soft); }
-.pf-xp { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pf-xp { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pf-xp span { flex: 1; height: 4px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .pf-xp i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--gold)); }
 .pf-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
@@ -10,7 +10,7 @@
   background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
 }
 .pf-chips b { font-family: var(--font-display); font-stretch: 80%; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.pf-chips small { grid-column: 1 / -1; font-size: 10.5px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-chips small { grid-column: 1 / -1; font-size: 11px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .pf-tile { min-height: 100px; }
 .pf-insight { font-size: 13px; font-weight: 500; line-height: 1.45; }
@@ -25,11 +25,11 @@
 .pf-bw__chart { height: 130px; margin-top: 10px; }
 .pf-muted { margin-top: 8px; font-size: 12.5px; color: var(--ink-soft); }
 
-.pf-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pf-modules { content-visibility: auto; contain-intrinsic-size: auto 700px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .pf-module.is-wide { grid-column: 1 / -1; }
 .pf-module__bar { height: 4px; margin-top: 10px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--c) 14%, transparent); }
 .pf-module__bar i { display: block; height: 100%; border-radius: inherit; background: var(--c); }
 .pf-module__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin: 10px 0 0; }
 .pf-module.is-wide .pf-module__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pf-module__stats dt { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+.pf-module__stats dt { font-size: 11px; font-weight: 700; color: var(--ink-soft); }
 .pf-module__stats dd { margin: 1px 0 0; font-family: var(--font-display); font-stretch: 80%; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }

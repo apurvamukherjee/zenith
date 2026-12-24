@@ -78,7 +78,6 @@ export const pullGoogleCalendarChanges = action({
       try {
         allItems.length = 0;
         pageToken = undefined;
-        // eslint-disable-next-line no-constant-condition
         while (true) {
           const page = await google.listEvents(account.accessToken, account.googleCalendarId, { syncToken, pageToken });
           allItems.push(...page.items);

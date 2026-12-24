@@ -9,6 +9,8 @@ import { getTotalXP, xpToLevel } from "../../lib/xp";
 import { computeScoresForMonth } from "../../lib/dayScore";
 import { computeUnifiedStreak } from "../../lib/streak.utils";
 import { lastNDates, weekKey } from "../../lib/date.utils";
+import { volumeLoad } from "../../lib/workout.utils";
+import { weighOldSets } from "../gym/session";
 import { ACHIEVEMENTS } from "../../lib/achievements";
 
 type Status = "idle" | "syncing" | "error";
@@ -88,7 +90,7 @@ export function useSync() {
 
       const monday = weekDates[0];
       const sets = await db.workoutSets.where("date").aboveOrEqual(monday).toArray();
-      const volumeKg = Math.round(sets.reduce((s, r) => s + r.weightKg * r.reps, 0));
+      const volumeKg = volumeLoad(sets);
 
       const weekEvents = await db.xpEvents.where("weekKey").equals(thisWeek).toArray();
       const weekXP = weekEvents.reduce((s, e) => s + e.xp, 0);
@@ -135,6 +137,7 @@ export function useSync() {
       const res = await fetch(backupRow.url);
       if (!res.ok) throw new Error(`Backup download failed: ${res.status}`);
       await importAll(await res.text());
+      await weighOldSets();
       setSyncStatus("idle");
       return "ok";
     } catch {

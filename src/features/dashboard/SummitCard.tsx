@@ -19,7 +19,7 @@ export interface Pillar {
 }
 
 const COLOR: Record<Pillar["key"], string> = {
-  water: "var(--info)", protein: "var(--teal)", train: "var(--accent)", sleep: "var(--gold)",
+  water: "var(--info)", protein: "var(--teal-fill)", train: "var(--accent)", sleep: "var(--gold-fill)",
 };
 
 const MILESTONES = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365, 500, 1000];
@@ -181,8 +181,8 @@ export function SummitCard({ score, pillars, streak, freezeAvailable, week, urge
             const done = p.pct >= 100;
             return (
               <motion.li key={p.key}
-                initial={reduced ? false : { opacity: 0, x: 14, filter: "blur(4px)" }}
-                animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                initial={reduced ? false : { opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.25 + i * 0.08, type: "spring", stiffness: 240, damping: 24 }}>
                 <Link to={p.to} className={`hb-pillar${done ? " is-done" : ""}`} style={{ "--c": COLOR[p.key] } as CSSProperties}>
                   <span className="hb-pillar__row">
@@ -213,7 +213,7 @@ export function SummitCard({ score, pillars, streak, freezeAvailable, week, urge
         <span className="hb-week" aria-label="Last 7 days">
           {week.map((d, i) => {
             const day = new Date(d.date + "T00:00").getDay();
-            const color = !d.hasAny ? undefined : d.score >= 75 ? "var(--success)" : d.score >= 40 ? "var(--gold)" : "var(--danger)";
+            const color = !d.hasAny ? undefined : d.score >= 75 ? "var(--volt-fill)" : d.score >= 40 ? "var(--gold-fill)" : "var(--danger)";
             return (
               <span key={d.date} className={`hb-week__day${d.isToday ? " is-today" : ""}`}
                 title={`${WEEKDAY[day]} · ${d.hasAny ? `${d.score}%` : "no data"}`}>

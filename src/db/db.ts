@@ -8,8 +8,10 @@ import type {
   AchievementUnlockDto, FoodDto, MealTemplateItemDto, UsageHistoryDto, XpEventDto,
   TaskDto, TaskListDto, RecurringRuleDto, CosmeticUnlockDto, GoogleSyncOutboxDto,
   WorkoutPlanRowDto, ExpenseCategoryDto, ExpenseItemDto, ExpenseDto, CategoryBudgetDto,
-  HabitDto, HabitLogDto, ArcDayDto,
+  HabitDto, HabitLogDto, ArcDayDto, ReadinessDto,
 } from "./types";
+
+export const SCHEMA_VERSION = 17;
 
 class ZenithDB extends Dexie {
   exercises!: Table<ExerciseDto, number>;
@@ -53,6 +55,7 @@ class ZenithDB extends Dexie {
   habits!: Table<HabitDto, number>;
   habitLogs!: Table<HabitLogDto, number>;
   arcDays!: Table<ArcDayDto, string>;
+  readiness!: Table<ReadinessDto, string>;
 
   constructor() {
     super("zenith");
@@ -166,6 +169,13 @@ class ZenithDB extends Dexie {
     this.version(16).stores({
       arcDays: "&date",
     });
+    // v17: pre-workout readiness check-ins, one per day. The training fields
+    // added alongside it (bwKg on sets; swaps, setCounts, added, finishedAt on
+    // sessions; note on exercises) are optional and unindexed, so existing rows
+    // stay valid as they are and nothing needs an upgrade step.
+    this.version(SCHEMA_VERSION).stores({
+      readiness: "&date",
+    });
   }
 }
 
@@ -173,6 +183,8 @@ export const db = new ZenithDB();
 
 import { bumpMutation, suppressMutations } from "../lib/mutations";
 for (const table of db.tables) {
+  // A cache of last-used portion sizes. Not worth a cloud backup on its own.
+  if (table.name === "usageHistory") continue;
   table.hook("creating", () => { bumpMutation(table.name); });
   table.hook("updating", () => { bumpMutation(table.name); });
   table.hook("deleting", () => { bumpMutation(table.name); });
@@ -196,7 +208,7 @@ db.tasks.hook("deleting", (_primKey, obj) => {
 });
 
 export async function exportAll(): Promise<string> {
-  const data: Record<string, unknown> = { version: 16, exportedAt: new Date().toISOString() };
+  const data: Record<string, unknown> = { version: SCHEMA_VERSION, exportedAt: new Date().toISOString() };
   for (const t of db.tables) data[t.name] = await t.toArray();
   return JSON.stringify(data, null, 2);
 }

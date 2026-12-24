@@ -15,8 +15,7 @@ export function useTaskLists() {
 export function useTasks(filters?: { listId?: string; status?: TaskStatus; date?: string }) {
   const key = JSON.stringify(filters ?? {});
   return useLiveQuery(async () => {
-    let coll = db.tasks.orderBy("createdAt");
-    let arr = await coll.reverse().toArray();
+    let arr = await db.tasks.orderBy("createdAt").reverse().toArray();
     if (filters?.listId) arr = arr.filter((t) => t.listId === filters.listId);
     if (filters?.status) arr = arr.filter((t) => t.status === filters.status);
     if (filters?.date) arr = arr.filter((t) => t.date === filters.date);
