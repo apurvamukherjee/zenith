@@ -41,8 +41,6 @@ import type { TaskDto, GoalDayDto } from "../../db/types";
 import "./calendar.css";
 import dayjs from "dayjs";
 import { pressable } from "../../lib/a11y";
-import { useArcStates } from "../winterArc/useWinterArc";
-import type { ArcCellState } from "../../lib/arcCalendar";
 
 function inferMealType() {
   const h = new Date().getHours();
@@ -54,20 +52,6 @@ function inferMealType() {
 
 const WEEKDAY_HEADERS = ["S", "M", "T", "W", "T", "F", "S"];
 
-// Frost layer: an inset ring per Winter Arc day state. Repaired reads as kept
-// (amber, not red) on purpose — seeing the chain intact is what keeps people in.
-const ARC_FROST: Record<ArcCellState, CSSProperties> = {
-  done: { boxShadow: "inset 0 0 0 2px var(--info)" },
-  repaired: { boxShadow: "inset 0 0 0 2px var(--gold)" },
-  reserve: { boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--info) 40%, transparent)" },
-  exempt: { boxShadow: "inset 0 0 0 2px var(--violet)" },
-  owed: { outline: "1.5px dashed var(--danger)", outlineOffset: -3 },
-  scar: { boxShadow: "inset 0 0 0 2px color-mix(in srgb, var(--danger) 65%, transparent)" },
-};
-const ARC_LEGEND: [ArcCellState, string, string][] = [
-  ["done", "var(--info)", "Arc kept"], ["repaired", "var(--gold)", "Repaired"], ["reserve", "color-mix(in srgb, var(--info) 40%, transparent)", "Reserve"],
-  ["exempt", "var(--violet)", "Paused"], ["owed", "var(--danger)", "Owed"], ["scar", "color-mix(in srgb, var(--danger) 65%, transparent)", "Scar"],
-];
 const FILTERS: { label: string; value: ScoreFilter }[] = [
   { label: "All", value: "blended" }, { label: "Water", value: "water" },
   { label: "Sleep", value: "sleep" }, { label: "Train", value: "session" }, { label: "Protein", value: "protein" },
@@ -140,8 +124,6 @@ export function CalendarPage() {
   const [hiddenLists, setHiddenLists] = useState<Set<string>>(new Set());
   const [showGymLayer, setShowGymLayer] = useState(true);
   const [showScoreLayer, setShowScoreLayer] = useState(true);
-  const [showArcLayer, setShowArcLayer] = useState(true);
-  const arcStates = useArcStates();
   const [layersOpen, setLayersOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const visibleListIds = useMemo(
@@ -359,7 +341,6 @@ export function CalendarPage() {
                   const hasGoal = goals.some((g) => g.date === c.date);
                   const hasPhoto = photoDates.has(c.date);
                   const gym = showGymLayer ? gymOverlay.get(c.date) : undefined;
-                  const arc = showArcLayer ? arcStates.get(c.date) : undefined;
                   const barColor = showScoreLayer && c.hasAny ? colorFor(pct) : undefined;
                   const allDayHere = (allDayEvents.get(c.date) ?? []).filter((tk) => visibleListIds.has(tk.listId));
                   return (
@@ -372,7 +353,7 @@ export function CalendarPage() {
                       onClick={() => handleTap(c.date, c.isFuture)}
                       disabled={c.isFuture}
                       className={`cal-day${c.isToday ? " is-today" : ""}${inRange ? " is-ranged" : ""}`}
-                      style={{ "--c": barColor, "--pct": `${Math.max(12, pct)}%`, ...(arc && ARC_FROST[arc]) } as CSSProperties}
+                      style={{ "--c": barColor, "--pct": `${Math.max(12, pct)}%` } as CSSProperties}
                     >
                       {gym && <i className={`cal-day__gym${gym.done ? " is-done" : ""}`} />}
                       {allDayHere.length > 0 && (
@@ -404,11 +385,6 @@ export function CalendarPage() {
                 <Legend color="var(--gold-fill)" label="Okay (40–74%)" />
                 <Legend color="var(--danger)" label="Rough (<40%)" />
               </div>
-              {showArcLayer && arcStates.size > 0 && (
-                <div style={{ display: "flex", gap: 12, marginTop: 8, fontSize: 12, color: "var(--ink-soft)", flexWrap: "wrap" }}>
-                  {ARC_LEGEND.filter(([k]) => [...arcStates.values()].includes(k)).map(([k, c, label]) => <Legend key={k} color={c} label={label} />)}
-                </div>
-              )}
               <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 6 }}>
                 Hold a day, then tap another to see stats for that range.
               </div>
@@ -476,8 +452,6 @@ export function CalendarPage() {
         onToggleGym={() => setShowGymLayer((v) => !v)}
         showScore={showScoreLayer}
         onToggleScore={() => setShowScoreLayer((v) => !v)}
-        showArc={showArcLayer}
-        onToggleArc={() => setShowArcLayer((v) => !v)}
       />
       <CalendarSearchSheet open={searchOpen} onClose={() => setSearchOpen(false)} onJumpTo={jumpToSearchResult} />
 

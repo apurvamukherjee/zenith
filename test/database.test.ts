@@ -49,7 +49,9 @@ const ROWS: Record<string, object[]> = {
     weightKg: 60, reps: 12, e1rm: 84, isPR: i === 1, createdAt: T0 + i * 1000, ...(i === 3 ? { dropStages: [{ weightKg: 40, reps: 10 }] } : {}),
   })),
   bodyweight: [{ id: 1, date: "2026-12-19", kg: 71.5 }],
-  settings: [{ key: "gymFocusMode", value: 0 }, { key: "name", value: "Test lifter" }],
+  // The Winter Arc is out of the app, but what was logged in it has to stay.
+  arcDays: [{ date: "2026-12-19", kind: "done", at: T0, drill: "burpees", reps: 40 }, { date: "2026-12-20", kind: "reserve", at: T0 }],
+  settings: [{ key: "arcJoined", value: "2026-11-02" }, { key: "gymFocusMode", value: 0 }, { key: "name", value: "Test lifter" }],
   usageHistory: [{ key: "weight:1", value: 60, updatedAt: T0 }],
   meals: [{ id: 1, date: "2026-12-20", time: "13:00", name: "Rice", mealType: "lunch", protein: 10, calories: 400 }],
 };

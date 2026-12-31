@@ -6,7 +6,6 @@
 // registerPlugin proxy, so the web bundle cost is negligible.
 import { Capacitor } from "@capacitor/core";
 import { LocalNotifications as LN } from "@capacitor/local-notifications";
-import { ARC_PUSH_ID_BASE, ARC_PRIVATE_CHANNEL } from "./arcVoice";
 
 export interface ReminderConfig {
   water: boolean; waterEveryH: number;
@@ -79,11 +78,10 @@ export async function requestNotificationPermission(): Promise<boolean> {
 // reminders (ids TASK_REMINDER_ID_BASE+) both live in the same native pending
 // queue, so each scheduler only ever cancels/rewrites notifications in its own
 // id range — otherwise re-syncing one would wipe out the other.
-// Winter Arc pushes (ARC_PUSH_ID_BASE+) sit above every task id, so task
-// re-syncs must stop short of them.
 export const TASK_REMINDER_ID_BASE = 20000;
-const TASK_RANGE: [number, number] = [TASK_REMINDER_ID_BASE, ARC_PUSH_ID_BASE];
-export const ARC_RANGE: [number, number] = [ARC_PUSH_ID_BASE, ARC_PUSH_ID_BASE * 2];
+// Ids from here up belonged to the Winter Arc, which could leave a week of
+// pushes waiting on the phone. They count as ours, so the next re-sync drops them.
+const TASK_RANGE: [number, number] = [TASK_REMINDER_ID_BASE, 2_000_000];
 const DAILY_REMINDER_ID_BASE = 1000;
 // Below both ranges so neither re-sync cancels a running rest timer.
 const REST_TIMER_ID = 1;
@@ -126,27 +124,21 @@ export async function cancelRestNotification(): Promise<void> {
   await LN.cancel({ notifications: [{ id: REST_TIMER_ID }] });
 }
 
-export async function ensureArcPrivateChannel(): Promise<void> {
-  if (Capacitor.getPlatform() !== "android") return;
-  await LN.createChannel({ id: ARC_PRIVATE_CHANNEL, name: "Winter Arc · unhinged", importance: 4, visibility: 0 });
-}
-
-export interface OneOffReminder { id: number; title: string; body: string; at: Date; channelId?: string }
+export interface OneOffReminder { id: number; title: string; body: string; at: Date }
 
 // Schedule one-off (non-repeating) native notifications for specific dated
 // calendar events with a "remind me" time set — distinct from the repeating
 // time-of-day reminders above.
-export async function applyOneOffReminders(reminders: OneOffReminder[], [lo, hi] = TASK_RANGE): Promise<boolean> {
+export async function applyOneOffReminders(reminders: OneOffReminder[]): Promise<boolean> {
   try {
     const exact = await canExact();
     const pending = await LN.getPending();
-    const ours = pending.notifications.filter((n) => n.id >= lo && n.id < hi);
+    const ours = pending.notifications.filter((n) => n.id >= TASK_RANGE[0] && n.id < TASK_RANGE[1]);
     if (ours.length) await LN.cancel({ notifications: ours.map((n) => ({ id: n.id })) });
     if (reminders.length) {
       await LN.schedule({
         notifications: reminders.map((r) => ({
           id: r.id, title: r.title, body: r.body, schedule: { at: r.at, allowWhileIdle: true }, isExactNotification: exact,
-          channelId: r.channelId,
         })),
       });
     }

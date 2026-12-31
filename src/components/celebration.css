@@ -1,6 +1,5 @@
 .pr { position: fixed; top: calc(15vh + var(--sat)); left: 0; right: 0; z-index: 10000; pointer-events: none; overflow: hidden; padding: 12px 0; }
 .pr-slab { margin: 0 -12px; font-family: var(--font-display); background: #ffb02e; color: #0a0a0b; box-shadow: 0 24px 60px -20px rgba(255, 176, 46, .55); }
-.pr-slab[data-kind="arc"] { background: #ff2a3c; color: #fff; box-shadow: 0 24px 60px -20px rgba(255, 42, 60, .55); }
 .pr-in { max-width: 480px; margin: 0 auto; padding: 14px 32px 12px; display: grid; justify-items: start; }
 .pr-kind { font-size: 13px; font-weight: 900; font-stretch: 85%; letter-spacing: .16em; text-transform: uppercase; }
 .pr-value { font-size: clamp(44px, 14.5vw, 68px); font-weight: 900; font-stretch: 72%; line-height: .95; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }

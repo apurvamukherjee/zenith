@@ -22,7 +22,6 @@ import { useEasterEggs } from "../hooks/useEasterEggs";
 import { useXPEngine } from "../hooks/useXPEngine";
 import { unlockAudio } from "../lib/audio";
 import { convexConfigured } from "../lib/convexClient";
-import { useArcVoice } from "../features/winterArc/useArcVoice";
 
 const CloudEngines = lazy(() => import("./CloudEngines"));
 const DebugPanel = lazy(() => import("./DebugPanel").then((m) => ({ default: m.DebugPanel })));
@@ -30,7 +29,6 @@ const DebugPanel = lazy(() => import("./DebugPanel").then((m) => ({ default: m.D
 export function AppShell() {
   useReminderEngine();
   useTaskReminderSync();
-  useArcVoice();
   useAchievementEngine();
   useRewardVaultEngine();
 

@@ -232,14 +232,6 @@ h1, h2, h3, h4, .display {
 
 .gothic { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; letter-spacing: 0.06em; }
 
-/* Winter Arc's snow. */
-@keyframes snow-fall {
-  0% { transform: translate3d(0, -5vh, 0); }
-  50% { transform: translate3d(var(--dx), 50vh, 0); }
-  100% { transform: translate3d(calc(var(--dx) * -0.6), 105vh, 0); }
-}
-.snow { animation: snow-fall linear infinite; will-change: transform; }
-
 /* Fills the viewport with dvh where supported, safe vh fallback for older iOS */
 .app-root {
   min-height: 100vh;
@@ -393,7 +385,6 @@ html[data-contrast="high"] .avatar-grad {
   content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; height: calc(var(--nav-offset) + 14px); pointer-events: none;
   background: linear-gradient(transparent, var(--bg) 46%);
 }
-.app-column:has(.arc-page)::after { background: linear-gradient(transparent, #050c17 46%); }
 [data-wallpaper] .app-column::after { display: none; }
 
 /* ---------- Floating dock ------------------------------------------------ */

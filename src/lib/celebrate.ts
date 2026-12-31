@@ -4,7 +4,6 @@ import { fmtLoadKg } from "./workout.utils";
 // Moments worth interrupting for. The overlay lives once in AppShell, so
 // whoever has the news just calls this and doesn't care which screen is up.
 export interface CelebrationPayload {
-  kind: "pr" | "arc";
   title: string;
   /** The number itself, set big. */
   value?: string;
@@ -21,7 +20,6 @@ export function celebrate(payload: CelebrationPayload): void {
 
 export function celebrateRecord(name: string, set: { weightKg: number; reps: number; e1rm: number }, o: { bodyweight: boolean; timed: boolean }): void {
   celebrate({
-    kind: "pr",
     title: name,
     value: `${fmtLoadKg(set.weightKg, o.bodyweight)} × ${set.reps}${o.timed ? " s" : ""}`,
     detail: set.e1rm > 0 ? `Est. max ${Math.round(set.e1rm)} kg` : undefined,

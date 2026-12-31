@@ -236,10 +236,12 @@ export interface HabitDto {
 }
 export interface HabitLogDto { id?: number; habitId: number; date: string; createdAt: number; }
 
-// ---- Winter Arc ----
+// ---- Winter Arc (taken out of the app Dec 2026) ----
+// Nothing reads or writes these rows any more. The table stays so that what was
+// logged is kept, and still travels in backups.
 // At most one row per arc day; a day with no row is a miss (or a scar once a
 // later day settles past it). The drill is snapshotted so the Dec 31 recap
-// still reads right if the pool in lib/winterArc.ts changes.
+// still reads right without the pool it was drawn from.
 //   done     — drill completed that day (drillKind full/minimum/recovery)
 //   repaired — missed, then paid back by a later day's debt drill
 //   reserve  — missed, covered by one of the arc's Emergency Reserves

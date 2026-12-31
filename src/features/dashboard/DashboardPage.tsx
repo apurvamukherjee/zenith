@@ -4,7 +4,7 @@ import { Avatar } from "antd";
 import { motion, useScroll, useTransform, type MotionProps } from "framer-motion";
 import {
   TbFlame, TbSettings, TbShare2, TbTrophy, TbSun, TbSunrise, TbSunset, TbMoon, TbMoonStars, TbCoffee,
-  TbCalendar, TbChartLine, TbGasStation, TbWallet, TbAward, TbSparkles, TbQuote, TbSnowflake,
+  TbCalendar, TbChartLine, TbGasStation, TbWallet, TbAward, TbSparkles, TbQuote,
 } from "react-icons/tb";
 import type { IconType } from "react-icons";
 import { HomeQuoteCard } from "../../components/HomeQuoteCard";
@@ -18,7 +18,6 @@ import { isDevilsHour, isZenithHour, isPalindromeDate, isHardcoreActive, isSabba
 import { SummitCard, type Pillar } from "./SummitCard";
 import { NextMoveDeck } from "./NextMoveDeck";
 import { TrainingCard } from "./TrainingCard";
-import { ArcDrillCard } from "../winterArc/ArcDrillCard";
 import { WaterTile, MacrosTile, SleepTile, StudyTile, HabitsTile } from "./BentoTiles";
 import { TodayAgenda } from "./TodayAgenda";
 import { Rings } from "../../components/ui/Rings";
@@ -52,8 +51,6 @@ function greeting(h: number, o: { devilsHour: boolean; zenithHour: boolean; pali
 }
 
 const SHORTCUTS: { to: string; label: string; icon: IconType; c: string }[] = [
-  // ponytail: dated to the 2026 arc, like ARC_START — drops off after January.
-  ...(todayKey() < "2027-02-01" ? [{ to: "/arc", label: "Arc", icon: TbSnowflake, c: "var(--info)" }] : []),
   { to: "/calendar", label: "Calendar", icon: TbCalendar, c: "var(--accent)" },
   { to: "/progress", label: "Progress", icon: TbChartLine, c: "var(--teal)" },
   { to: "/fuel", label: "Fuel", icon: TbGasStation, c: "var(--gold)" },
@@ -205,7 +202,6 @@ export function DashboardPage() {
         <motion.div {...rise(2)}>
           <TrainingCard t={training} rocky={setsToday >= 40} />
         </motion.div>
-        <ArcDrillCard trainedToday={training?.muscles} />
         {/* Nothing pressing, nothing shown. */}
         {scoreQuery && training && moves[0].kind !== "steady" && (
           <motion.div {...rise(3)}>

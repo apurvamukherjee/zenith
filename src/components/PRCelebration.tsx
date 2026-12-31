@@ -33,16 +33,16 @@ export function PRCelebration() {
     <div className="pr" role="status">
       <AnimatePresence>
         {now && (
-          <motion.div key={`${now.title}${now.value}`} className="pr-slab" data-kind={now.kind}
+          <motion.div key={`${now.title}${now.value}`} className="pr-slab"
             initial={{ x: "-105%", skewX: -14 }} animate={{ x: 0, skewX: -5 }} exit={{ x: "105%", skewX: -14 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}>
             <div className="pr-in">
-              <span className="pr-kind">{now.kind === "pr" ? "New record" : "Winter Arc"}</span>
+              <span className="pr-kind">New record</span>
               {now.value && <strong className="pr-value">{now.value}</strong>}
               <span className={now.value ? "pr-title" : "pr-value pr-value--text"}>{now.title}</span>
               {now.detail && <span className="pr-detail">{now.detail}</span>}
             </div>
-            {now.kind === "pr" && <div className="pr-quote">{now.quote}</div>}
+            <div className="pr-quote">{now.quote}</div>
           </motion.div>
         )}
       </AnimatePresence>
