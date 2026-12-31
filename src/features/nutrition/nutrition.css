@@ -51,7 +51,7 @@
 
 .nu-water { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .nu-water > svg { color: var(--info); }
-.nu-chip { min-height: 30px; padding: 0 11px; border-radius: 9px 6px 10px 6px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--info) 10%, transparent); color: var(--ink); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.nu-chip { min-height: 36px; padding: 0 11px; border-radius: 9px 6px 10px 6px; border: 1.5px solid var(--line); background: color-mix(in srgb, var(--info) 10%, transparent); color: var(--ink); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
 
 .nu-slot.is-done { opacity: 0.6; }
 .nu-slot.is-done .z-row__label { text-decoration: line-through; }

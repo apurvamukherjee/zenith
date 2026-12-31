@@ -41,7 +41,7 @@ export function GlobalRestChip() {
           style={{
             position: "fixed", bottom: "calc(var(--nav-offset) + 6px)", right: "max(16px, calc(50vw - var(--col-half) + 16px))", zIndex: 45,
             background: "var(--surface)", color: "var(--ink)",
-            border: "var(--panel)", borderRadius: 999,
+            border: "var(--panel)", borderRadius: "12px 8px 13px 7px",
             padding: "6px 10px 6px 6px",
             display: "flex", alignItems: "center", gap: 8,
             boxShadow: "var(--drop)",

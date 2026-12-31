@@ -18,7 +18,7 @@ export interface Pillar {
 }
 
 const COLOR: Record<Pillar["key"], string> = {
-  water: "var(--info)", protein: "var(--teal-fill)", train: "var(--accent)", sleep: "var(--gold-fill)",
+  water: "var(--info-fill)", protein: "var(--teal-fill)", train: "var(--accent)", sleep: "var(--gold-fill)",
 };
 
 const MILESTONES = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365, 500, 1000];

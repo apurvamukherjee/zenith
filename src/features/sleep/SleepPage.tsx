@@ -80,13 +80,13 @@ export function SleepPage() {
             <LineChart data={chart} margin={{ top: 12, right: 10, left: -22, bottom: 0 }}>
               <defs>
                 <linearGradient id="sl-line" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0%" stopColor="#6ea2ff" />
+                  <stop offset="0%" stopColor="#5cb8ff" />
                   <stop offset="100%" stopColor={t.gold} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={t.grid} vertical={false} />
-              <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#8f8590" }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: "#8f8590" }} domain={[0, 10]} axisLine={false} tickLine={false} />
+              <XAxis dataKey="label" tick={{ fontSize: 11, fill: "var(--ink-soft)" }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 11, fill: "var(--ink-soft)" }} domain={[0, 10]} axisLine={false} tickLine={false} />
               <ReferenceLine y={target / 60} stroke={t.gold} strokeDasharray="4 4" strokeOpacity={0.55} />
               <Tooltip formatter={(v: number) => [`${v} h`, "Sleep"]} />
               <Line type="monotone" dataKey="hours" stroke="url(#sl-line)" strokeWidth={3} connectNulls dot={{ r: 2.5, fill: t.gold, strokeWidth: 0 }} isAnimationActive={!reduced} />

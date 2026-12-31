@@ -202,7 +202,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
               const active = listId === p.listId;
               return (
                 <button key={p.listId} onClick={() => setListId(p.listId)} style={{
-                  display: "flex", alignItems: "center", gap: 5, padding: "8px 12px", borderRadius: 999,
+                  display: "flex", alignItems: "center", gap: 5, padding: "8px 12px", borderRadius: "12px 8px 13px 7px",
                   border: `1px solid ${active ? "var(--accent)" : "var(--line)"}`,
                   background: active ? "var(--ember-inner)" : "var(--surface)",
                   color: active ? "var(--accent)" : "var(--ink)",

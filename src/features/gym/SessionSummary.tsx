@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { App, Input } from "antd";
 import { motion } from "framer-motion";
 import { TbArrowBackUp, TbShare2, TbTrophyFilled } from "react-icons/tb";
@@ -29,6 +29,8 @@ export function SessionSummary({ w, minutes, setsLeft, actions, onEdit }: {
   const me = useCharacter();
   const [note, setNote] = useState(w.session?.notes ?? "");
   const [sharing, setSharing] = useState(false);
+  // "Finish early" sits far down the page; the ending is at the top.
+  useEffect(() => { document.querySelector("main")?.scrollTo({ top: 0 }); }, []);
   const bw = useMemo(() => new Map([...w.slots.values()].map((s) => [s.ex.id, s.bodyweight])), [w.slots]);
   const say = (s: WorkoutSetDto) => `${fmtLoadKg(s.weightKg, bw.get(s.exerciseId) ?? s.bwKg !== undefined)} × ${s.reps}`;
 

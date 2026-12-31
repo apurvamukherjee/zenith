@@ -261,8 +261,7 @@
 }
 .hb-habits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .hb-habit { width: 36px; height: 36px; padding: 0; border-radius: 11px 8px 12px 7px; display: grid; place-items: center; cursor: pointer; color: var(--ink-soft); background: var(--surface-2); border: 1.5px dashed var(--ink-soft); transition: background 0.2s, color 0.2s; }
-.hb-habit.is-done { color: #fff; background: var(--c); border: 2px solid var(--line); }
-.hb-habit.is-done svg { filter: drop-shadow(1px 1px 0 var(--line)); }
+.hb-habit.is-done { color: var(--on-c); background: var(--c); border: 2px solid var(--line); }
 
 /* ---------- Agenda ------------------------------------------------------ */
 .hb-agenda { padding: 11px 12px 8px; border-radius: var(--panel-r); background: var(--surface); border: var(--panel); box-shadow: var(--drop); }

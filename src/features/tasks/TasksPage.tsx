@@ -110,9 +110,9 @@ function TaskHub() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleQuickAdd()}
-          placeholder='Type "gym tomorrow 7am" or just a task name'
+          placeholder='Try "gym tomorrow 7am"'
           style={{
-            flex: 1, background: "transparent", border: "none", outline: "none",
+            flex: 1, minWidth: 0, background: "transparent", border: "none", outline: "none",
             color: "var(--ink)", fontSize: 14, fontFamily: "inherit",
           }}
         />

@@ -9,7 +9,7 @@ export async function initStatusBar() {
     const { StatusBar, Style } = await import(/* @vite-ignore */ "@capacitor/status-bar");
     const cachedTheme = localStorage.getItem("zenith-theme");
     await StatusBar.setStyle({ style: cachedTheme === "light" ? Style.Light : Style.Dark });
-    await StatusBar.setBackgroundColor({ color: cachedTheme === "light" ? "#d40d26" : "#050506" });
+    await StatusBar.setBackgroundColor({ color: cachedTheme === "light" ? "#dbe6fb" : "#181233" });
   } catch { /* plugin unavailable */ }
 }
 

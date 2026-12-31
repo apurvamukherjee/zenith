@@ -70,7 +70,7 @@ export async function drawShareCard(card: ShareCard): Promise<Blob> {
   ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
   const red = ctx.createLinearGradient(0, TOP, 0, H);
   red.addColorStop(0, card.accent); red.addColorStop(1, "#5a0c3c");
-  ctx.fillStyle = red; ctx.fillRect(0, TOP, W, H - TOP);
+  ctx.fillStyle = red; ctx.beginPath(); ctx.moveTo(0, TOP); ctx.lineTo(W, TOP - W * 0.025); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
   ctx.save(); ctx.translate(0, TOP); ctx.beginPath(); ctx.rect(0, 0, W, H - TOP); ctx.clip();
   ctx.fillStyle = "rgba(255,255,255,.09)"; ctx.fill(new Path2D(speedPath(W, H - TOP, W * 0.72, -60, 70, 240, 4))); ctx.restore();
 

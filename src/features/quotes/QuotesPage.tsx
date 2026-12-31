@@ -73,6 +73,7 @@ export function QuotesPage() {
               {current && (
                 <motion.div
                   key={current.id}
+                  className="is-paint"
                   custom={dir}
                   drag="x"
                   dragConstraints={{ left: 0, right: 0 }}

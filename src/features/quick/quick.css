@@ -4,6 +4,7 @@
   border: 2.5px solid var(--line); border-radius: 20px 13px 21px 12px / 13px 20px 12px 21px; box-shadow: 2px 3px 0 var(--line); cursor: pointer; font: inherit; color: #17122b;
   background: repeating-conic-gradient(from 6deg at 108% 108%, rgba(255, 255, 255, 0.34) 0 3deg, transparent 3deg 10deg), var(--c);
 }
+@media (min-width: 700px) { .ql-tile { aspect-ratio: 1.7; } }
 .ql-tile__icon { width: 50px; height: 50px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 16px 11px 17px 10px; background: #fff; }
 .ql-tile__label { font-family: var(--font-title); font-size: 19px; line-height: 1.2; }
 .ql-tile__hint { font-size: 12.5px; font-weight: 700; }

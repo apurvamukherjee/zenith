@@ -69,7 +69,7 @@ function BadgeCard({ v, index }: { v: AchievementView; index: number }) {
         </div>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{
-            fontSize: 14, fontWeight: 800, lineHeight: 1.25, overflowWrap: "anywhere",
+            fontSize: 14, fontWeight: 800, lineHeight: 1.25,
             color: unlocked ? "var(--ink)" : "var(--ink-soft)",
             letterSpacing: hidden ? 2 : 0,
           }}>

@@ -18,9 +18,9 @@
 .hb2-card__streak svg { color: var(--gold); }
 .hb2-check {
   position: relative; width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center; border-radius: 15px; cursor: pointer;
-  color: #fff; background: var(--surface-2); border: 2px dashed var(--ink-soft);
+  color: #17122b; background: var(--surface-2); border: 2px dashed var(--ink-soft);
   transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 .hb2-card.is-done .hb2-check { background: var(--c); border: 2px solid var(--line); box-shadow: var(--cel); }
 .hb2-burst { position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--c); pointer-events: none; }
-.hb2-del { width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--ink-soft); cursor: pointer; }
+.hb2-del { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--ink-soft); cursor: pointer; }

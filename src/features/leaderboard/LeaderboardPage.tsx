@@ -152,7 +152,7 @@ function LeaderboardPageInner() {
         const rank = i + 1;
         const levelDef = LEVELS.find((l) => l.level === e.level) ?? LEVELS[0];
         const TIER_COLOR: Record<string, string> = {
-          mythic: "#ff2740", platinum: "#a8a2b0", gold: "#f6b93b", silver: "#c0c0c0", bronze: "#cd7f32",
+          mythic: "#ff4a5d", platinum: "#8f86ab", gold: "#ffcb2e", silver: "#c3ced9", bronze: "#c98a4b",
         };
         return (
           <motion.div key={e.userId}

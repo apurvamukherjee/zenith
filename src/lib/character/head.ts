@@ -104,7 +104,7 @@ const TEETH = "#fff9f4", MAW = "#7a1f35", TONGUE = "#e8707c";
 const mouthOpen = (d: string, teeth: string, tongue: string) => cel(d, { base: MAW, shade: MAW }, { w: 3.2, dx: 0, dy: 0, inside: flat(tongue, TONGUE) + flat(teeth, TEETH) });
 const MOODS: Record<Mood, MoodDef> = {
   calm: { brow: [0, 0], squint: 0, mouth: (s) => line(pen([[290, 207], [299, 209], [310, 206]], 3)) + line(pen([[296, 214], [303, 214]], 1.6), s.line) },
-  grin: { brow: [-4, -3], squint: 0.06, blush: true, mouth: () => mouthOpen(bow([[281, 200], [319, 199, 0.07], [300, 218, -0.3], [281, 200, -0.3]]), "M278 196H322V205.5Q300 209 278 205.5Z", "M288 222Q300 208 313 221V226H288Z") },
+  grin: { brow: [-4, -3], squint: 0.06, blush: true, mouth: () => mouthOpen(bow([[280, 199], [320, 198, 0.07], [300, 217, 0.28], [280, 199, 0.28]]), "M276 194H324V204Q300 207.5 276 204Z", "M286 224Q300 207.5 315 223V228H286Z") },
   focus: { brow: [9, 5], squint: 0.12, mouth: (s) => line(pen([[288, 209], [300, 206], [312, 209]], 3.2, 0.3, 0.3)) + line(pen([[295, 214], [305, 214]], 1.7), s.line) },
   fired: { brow: [14, 7], squint: 0.1, mouth: () => mouthOpen(bow([[280, 199], [300, 197, 0.05], [320, 199, 0.05], [316, 217, -0.16], [300, 222, -0.12], [284, 217, -0.12], [280, 199, -0.16]]), "M276 194H324V204.5Q300 207.5 276 204.5ZM284 219Q300 212 316 219V224H284Z", "M288 217Q300 207 312 217V220H288Z") },
   smirk: { brow: [6, 2], squint: 0.12, mouth: (s) => line(pen([[286, 208], [298, 210], [312, 206], [318, 200]], 3.4, 0.2, 0.35)) + line(pen([[317, 198], [321, 201]], 2.2, 0.5, 0.2)) + line(pen([[296, 215], [305, 214]], 1.6), s.line) },

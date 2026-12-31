@@ -47,7 +47,10 @@
   /* Text needs the dark shades above; rings, bars and day fills use these. */
   --gold-fill: #ffbe2e;
   --teal-fill: #ff7d33;
-  --volt-fill: #35c474;
+  --volt-fill: #46d385;
+  --info-fill: #5cb8ff;
+  --sakura-fill: #ff8fbe;
+  --accent-fill: color-mix(in srgb, var(--accent) 74%, #ffc0b8);
   --border: #cfd6ec;
   --nav-bg: transparent;
   --hero: linear-gradient(160deg, #ff5a4d 0%, #e0203a 55%, #a30f3a 100%);
@@ -69,7 +72,7 @@
   --cel: inset 0 -4px 0 rgba(23, 10, 46, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.38);
   --dots: color-mix(in srgb, var(--ink) 11%, transparent);
   /* An icon sitting on one of the colours above. */
-  --on-c: #ffffff;
+  --on-c: #17122b;
   --fs-xs: 12px; --fs-sm: 13px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 24px;
   --r-sm: 8px; --r-md: 12px; --r-lg: 14px;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
@@ -97,6 +100,9 @@
   --gold-fill: #ffcb45;
   --teal-fill: #ff9550;
   --volt-fill: #82f2a6;
+  --info-fill: #6fcbff;
+  --sakura-fill: #ff9cc7;
+  --accent-fill: var(--accent);
   --border: #40366f;
   --hero: linear-gradient(160deg, #ff5f52 0%, #d9203f 52%, #7c0f45 100%);
   --ember-glow: rgba(5, 3, 14, 0.6);
@@ -111,7 +117,6 @@
   --line: #06030f;
   --cel: inset 0 -4px 0 rgba(8, 3, 24, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.34);
   --dots: color-mix(in srgb, #fff 5%, transparent);
-  --on-c: #17122b;
 }
 
 * { box-sizing: border-box; }
@@ -519,6 +524,16 @@ input[type="date"]:focus, input[type="time"]:focus, input[type="month"]:focus {
 
 .ant-empty .ant-empty-description { color: var(--ink-soft); }
 
+button, input, select, textarea { font-family: inherit; }
+
 /* A task list's icon on its own colour, and how many are open in it. */
 .tk-chip { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 15px 10px 16px 9px; background: linear-gradient(118deg, color-mix(in srgb, var(--c) 66%, #fff) 0 30%, var(--c) 30%); color: var(--on-c); }
 .tk-count { min-width: 28px; height: 28px; display: grid; place-items: center; padding: 0 6px; border: 2px solid var(--line); border-radius: 10px 7px 11px 6px; background: #ffcb2e; color: #17122b; font-size: 14px; font-weight: 900; }
+
+/* Paint. By day the named colours are dark enough to read as text. Where one
+   fills a shape instead of colouring words, these places swap in the bright one. */
+.z-ico, .z-btn--tint, .z-rings, .hb-tile__head, .hb-shortcut, .hb-move, .hb-macros, .nu-legend-rows li, .pf-module, .zs-step, .sl-clock, .fu-gauge, .is-paint {
+  --gold: var(--gold-fill); --warn: var(--gold-fill); --teal: var(--teal-fill); --success: var(--volt-fill); --volt: var(--volt-fill);
+  --info: var(--info-fill); --sakura: var(--sakura-fill); --accent: var(--accent-fill); --danger: var(--accent-fill);
+}
+.z-ico { --ink-soft: #b9b2dc; }

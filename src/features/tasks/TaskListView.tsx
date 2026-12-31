@@ -20,7 +20,7 @@ import type { TaskDto } from "../../db/types";
 import { db } from "../../db/db";
 import { useLiveQuery } from "dexie-react-hooks";
 
-const PRIORITY_COLOR: Record<number, string> = { 1: "#ff2740", 2: "var(--ink-soft)", 3: "var(--teal)" };
+const PRIORITY_COLOR: Record<number, string> = { 1: "var(--accent)", 2: "var(--ink-soft)", 3: "var(--teal)" };
 
 export function TaskListView() {
   const { message } = App.useApp();

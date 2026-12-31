@@ -43,7 +43,7 @@ export function WaterTile({ ml, goal, status, reduced }: { ml: number; goal: num
 
   return (
     <div className={`hb-tile hb-water${done ? " is-done" : ""}`} role="group" aria-label="Water">
-      <Liquid pct={pct} color={done ? "var(--success)" : "var(--info)"} reduced={reduced} />
+      <Liquid pct={pct} color={done ? "var(--volt-fill)" : "var(--info-fill)"} reduced={reduced} />
       <div className="hb-water__marks" aria-hidden>
         {[0.75, 0.5, 0.25].map((f) => (
           <span key={f} style={{ bottom: `${f * 100}%` }}>{((goal * f) / 1000).toFixed(1)}L</span>

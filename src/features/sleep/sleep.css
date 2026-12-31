@@ -7,8 +7,9 @@
 .sl-clock__pin {
   position: absolute; width: max(18px, 13.5cqw); height: max(18px, 13.5cqw); transform: translate(-50%, -50%);
   border-radius: 50%; display: grid; place-items: center; font-size: max(10px, 7.5cqw);
-  background: var(--surface); box-shadow: 0 0 0 2px currentColor, 0 4px 10px -4px currentColor;
+  background: currentColor; box-shadow: 0 0 0 2px var(--line);
 }
+.sl-clock__pin svg { color: #17122b; }
 /* The 6 and 18 hour labels sit on the dial's horizontal midline; the middle
    row reserves that band so the duration stays above it and the range below. */
 .sl-clock__center {
@@ -17,7 +18,7 @@
 .sl-clock__center > :first-child { grid-row: 1; align-self: end; }
 .sl-clock__center > :nth-child(2) { grid-row: 3; align-self: start; }
 .sl-hero__dur { font-size: 12cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-.sl-hero__range { font-size: 6.4cqw; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sl-hero__range { font-size: max(11px, 6.4cqw); font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .sl-facts { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .sl-facts li { display: flex; align-items: center; gap: 9px; }

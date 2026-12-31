@@ -161,18 +161,19 @@ export function ExpensesPage() {
 }
 
 function Donut({ slices, reduced, children }: { slices: { id: string; color: string; v: number }[]; reduced: boolean; children: ReactNode }) {
-  const size = 140, stroke = 16, r = (size - stroke) / 2, c = size / 2;
+  const size = 140, stroke = 16, r = (size - stroke) / 2 - 3, c = size / 2;
   const total = slices.reduce((s, x) => s + x.v, 0);
   let acc = 0;
   return (
     <div className="ex-donut" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
-        <circle cx={c} cy={c} r={r} fill="none" strokeWidth={stroke} style={{ stroke: "color-mix(in srgb, var(--ink) 8%, transparent)" }} />
+        <circle cx={c} cy={c} r={r} strokeWidth={stroke + 5} style={{ stroke: "var(--line)", fill: "var(--surface)" }} />
+        {total === 0 && <circle cx={c} cy={c} r={r} fill="none" strokeWidth={stroke} style={{ stroke: "var(--surface-3)" }} />}
         {total > 0 && slices.map((x, i) => {
           const share = x.v / total;
           const start = acc;
           acc += share;
-          // A hairline gap between slices; skipped when one slice owns the ring.
+          // An ink line between slices; skipped when one slice owns the ring.
           const gap = slices.length > 1 ? Math.min(0.012, share / 3) : 0;
           return (
             <motion.circle key={x.id} cx={c} cy={c} r={r} fill="none" strokeWidth={stroke}

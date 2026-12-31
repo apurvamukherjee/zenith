@@ -49,12 +49,12 @@
 .player-face .chr { width: 100%; height: 100%; }
 
 /* Focus mode: a time block, counted down with someone watching. */
-.fm { position: fixed; inset: 0; z-index: 9998; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 20px 16px calc(24px + var(--sab)); }
-.fm__scene { position: absolute; inset: 0; z-index: -2; }
-.fm__who { position: absolute; z-index: -1; left: 0; right: 0; top: 7%; height: 62%; }
-.fm__close { position: absolute; top: calc(14px + var(--sat)); right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: var(--panel); border-radius: 14px 10px 15px 9px; background: var(--surface); color: var(--ink); cursor: pointer; }
-.fm__panel { width: 100%; max-width: 440px; padding: 16px; border: 2.5px solid var(--line); border-radius: 22px 15px 24px 13px; background: var(--surface); box-shadow: 2px 3px 0 var(--line); text-align: center; }
-.fm__title { margin: 0; font-size: 18px; line-height: 1.3; }
-.fm__clock { margin: 2px 0 8px; font-family: var(--font-display); font-stretch: 76%; font-size: 68px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-.fm__note { margin: 10px 0 14px; font-size: 13.5px; color: var(--ink-soft); }
-.fm__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tfm { position: fixed; inset: 0; z-index: 9998; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 20px 16px calc(24px + var(--sab)); }
+.tfm__scene { position: absolute; inset: 0; z-index: -2; }
+.tfm__who { position: absolute; z-index: -1; left: 0; right: 0; top: 7%; height: 62%; }
+.tfm__close { position: absolute; top: calc(14px + var(--sat)); right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: var(--panel); border-radius: 14px 10px 15px 9px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.tfm__panel { width: 100%; max-width: 440px; padding: 16px; border: 2.5px solid var(--line); border-radius: 22px 15px 24px 13px; background: var(--surface); box-shadow: 2px 3px 0 var(--line); text-align: center; }
+.tfm__title { margin: 0; font-size: 18px; line-height: 1.3; }
+.tfm__clock { margin: 2px 0 8px; font-family: var(--font-display); font-stretch: 76%; font-size: 68px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.tfm__note { margin: 10px 0 14px; font-size: 13.5px; color: var(--ink-soft); }
+.tfm__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

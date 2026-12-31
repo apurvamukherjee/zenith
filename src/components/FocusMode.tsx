@@ -57,18 +57,18 @@ export function FocusMode({ task, onClose }: Props) {
 
   return (
     <AnimatePresence>
-      <motion.div className="fm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-        <Scene id={me.place} hour={new Date().getHours()} className="fm__scene" />
-        <button type="button" className="fm__close" aria-label="Close focus mode" onClick={onClose}><TbX size={22} /></button>
-        <Character look={me.look} build={me.build} pose={remaining === 0 ? "victory" : isGym ? "guard" : "crossed"} mood={remaining === 0 ? "grin" : "focus"} crop="half" align="xMidYMax meet" className="fm__who" />
-        <div className="fm__panel">
-          <h2 className="fm__title">{task.title}</h2>
-          <div className="fm__clock">
+      <motion.div className="tfm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <Scene id={me.place} hour={new Date().getHours()} className="tfm__scene" />
+        <button type="button" className="tfm__close" aria-label="Close focus mode" onClick={onClose}><TbX size={22} /></button>
+        <Character look={me.look} build={me.build} pose={remaining === 0 ? "victory" : isGym ? "guard" : "crossed"} mood={remaining === 0 ? "grin" : "focus"} crop="half" align="xMidYMax meet" className="tfm__who" />
+        <div className="tfm__panel">
+          <h2 className="tfm__title">{task.title}</h2>
+          <div className="tfm__clock">
             {remH > 0 && `${remH}:`}{String(remM).padStart(2, "0")}:{String(remS).padStart(2, "0")}
           </div>
           <div className="z-xp" role="progressbar" aria-label="Time used" aria-valuenow={Math.round(pct)}><i style={{ width: `${pct}%` }} /></div>
-          <p className="fm__note">{remaining === 0 ? "Time's up. Mark it done?" : task.description || "Eyes on this one thing."}</p>
-          <div className="fm__acts">
+          <p className="tfm__note">{remaining === 0 ? "Time's up. Mark it done?" : task.description || "Eyes on this one thing."}</p>
+          <div className="tfm__acts">
             {isGym && <button type="button" className="z-btn z-btn--solid" onClick={() => { onClose(); nav("/workout"); }}><TbBarbell size={16} /> Start workout</button>}
             {isStudy && <button type="button" className="z-btn z-btn--solid" onClick={() => { onClose(); nav("/study"); }}><TbBook2 size={16} /> Start studying</button>}
             <button type="button" className={`z-btn${remaining === 0 ? " z-btn--solid" : ""}`} onClick={handleDoneEarly}><TbCheck size={16} /> {remaining === 0 ? "Done" : "Done early"}</button>

@@ -179,10 +179,15 @@ html[data-motion="reduce"] .z-wave, html[data-motion="reduce"] .z-bubbles, html[
    poster face over a brush underline. */
 .z-section-title__name { min-width: 0; display: flex; align-items: flex-start; gap: 10px; }
 .z-section-title__name .stamp { width: 44px; height: 44px; margin-top: 2px; font-size: 27px; }
-.z-section-title h2 { display: inline; margin: 0; font-size: 23px; line-height: 1.22; overflow-wrap: anywhere;
+.z-section-title h2 { display: inline; margin: 0; font-size: 23px; line-height: 1.22; overflow-wrap: break-word;
   background: linear-gradient(transparent 68%, color-mix(in srgb, var(--accent) 42%, transparent) 68% 90%, transparent 90%); }
 .z-section-title__eyebrow { display: block; margin-bottom: 1px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .z-section-title__right { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+@media (max-width: 350px) {
+  .z-section-title__name { gap: 7px; }
+  .z-section-title__name .stamp { width: 34px; height: 34px; font-size: 21px; }
+  .z-section-title h2 { font-size: 18px; }
+}
 
 .z-appbar { display: flex; align-items: center; gap: 8px; height: 48px; padding-left: 12px; }
 .z-appbar__back {
@@ -331,11 +336,10 @@ a.z-row:active, button.z-row:active, .z-row[role="button"]:active { box-shadow: 
 
 /* ---------- Quick log ---------------------------------------------------- */
 .ql-water { display: grid; grid-template-columns: 28px repeat(3, 1fr); align-items: center; gap: 8px; margin: 4px 0 10px; color: var(--info); }
-.ql-water button { height: 52px; border: 2px solid var(--line); border-radius: 13px 9px 14px 8px; background: color-mix(in srgb, var(--info) 40%, var(--surface)); box-shadow: var(--drop); color: var(--ink); font: 900 21px var(--font-display); font-stretch: 78%; cursor: pointer; }
-.ql-water small { margin-left: 2px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.ql-water button { height: 52px; border: 2px solid var(--line); border-radius: 13px 9px 14px 8px; background: linear-gradient(118deg, color-mix(in srgb, var(--info-fill) 66%, #fff) 0 22%, var(--info-fill) 22%); box-shadow: var(--drop); color: #17122b; font: 900 21px var(--font-display); font-stretch: 78%; cursor: pointer; }
+.ql-water small { margin-left: 2px; font-size: 12px; font-weight: 700; }
 .ql-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.ql-grid button { display: grid; justify-items: center; align-content: center; gap: 6px; height: 80px; border: 2px solid var(--line); border-radius: 13px 9px 14px 8px; background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: var(--ink); font: 700 13px var(--font-body); cursor: pointer; }
-.ql-grid svg { color: var(--c); }
+.ql-grid button { display: grid; justify-items: center; align-content: center; gap: 6px; height: 80px; border: 2px solid var(--line); border-radius: 13px 9px 14px 8px; background: linear-gradient(118deg, color-mix(in srgb, var(--c) 66%, #fff) 0 26%, var(--c) 26%); box-shadow: var(--drop); color: #17122b; font: 800 13px var(--font-body); cursor: pointer; }
 .ql-water button:active, .ql-grid button:active { transform: scale(.95); }
 .ql-search { display: flex; align-items: center; gap: 9px; width: 100%; height: 48px; margin-top: 10px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-3); color: var(--ink-soft); font: 600 15px var(--font-body); cursor: pointer; }
 
