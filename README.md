@@ -4,9 +4,9 @@ An offline tracker for lifters and students that logs workouts, meals, sleep, wa
 git clone https://github.com/apurvamukherjee/Zenith-Own-the-peak && cd Zenith-Own-the-peak && npm i && npm run dev
 ```
 
-[![Zenith: cinematic walkthrough](docs/cinematic-preview.gif)](docs/cinematic.mp4)
+[![Zenith: the opening, the character maker and a level-up](docs/anime-preview.gif)](docs/anime-tour.mp4)
 
-▶ **[Watch the cinematic](docs/cinematic.mp4)** · **[Download MP4](https://github.com/apurvamukherjee/Zenith-Own-the-peak/raw/main/docs/cinematic.mp4)** (52 s, 1080p, original soundtrack). It's recorded from the live app by [`scripts/cinematic`](scripts/cinematic/).
+▶ **[Watch the 20 second tour](docs/anime-tour.mp4)**: the loading runner, the opening, the character maker, a record and a level-up, all recorded from the app.
 
 **Try it without installing:** [zenith-own-the-peak.vercel.app](https://zenith-own-the-peak.vercel.app) · [Android APK](https://github.com/apurvamukherjee/Zenith-Own-the-peak/releases/latest)
 
@@ -208,7 +208,9 @@ Every write fires a small mutation bus. Auto-backup, the XP engine and the achie
 
 ## 🎬 The cinematic
 
-[`docs/cinematic.mp4`](docs/cinematic.mp4) is generated, not hand-edited. [`scripts/cinematic`](scripts/cinematic/) seeds six weeks of demo history in a throwaway browser and records a scripted walkthrough of the live app. It then synthesizes the soundtrack in code and composites captions and an end card. Re-run it after UI changes to keep the video current.
+[`docs/cinematic.mp4`](docs/cinematic.mp4) is generated, not hand-edited. [`scripts/cinematic`](scripts/cinematic/) seeds six weeks of demo history in a throwaway browser and records a scripted walkthrough of the live app. It then synthesizes the soundtrack in code and composites captions and an end card. This one was recorded before the anime redesign, so it shows the older look and the Winter Arc, which has since been taken out. The capture script still follows those older screens and needs new steps before the next recording.
+
+[![Zenith: cinematic walkthrough](docs/cinematic-preview.gif)](docs/cinematic.mp4)
 
 ## 🔒 Privacy
 
