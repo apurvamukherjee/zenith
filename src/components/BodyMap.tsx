@@ -1,12 +1,11 @@
-import { useId, useState, type CSSProperties, type SVGProps } from "react";
+import { useState, type CSSProperties, type SVGProps } from "react";
 import type { MuscleGroup } from "../db/types";
 import { MUSCLE_LABELS } from "../config/exerciseLibrary";
 import "./bodymap.css";
 
-// Muscle heat, 0 (untouched) → 1 (fully lit). Anything from GLOW_FROM up also blooms.
+// Muscle heat, 0 (untouched) → 1 (fully lit). The hardest-worked get the full ink line.
 export type Heat = Partial<Record<MuscleGroup, number>>;
 export type Flash = Partial<Record<MuscleGroup, number>>;
-const GLOW_FROM = 0.5;
 
 // Left half of a 100×196 figure; parts without `center` are mirrored onto the
 // right half. `bone` parts never light up; muscle parts without `m` are anatomy
@@ -87,10 +86,9 @@ const GLYPH: Record<MuscleGroup, { view: View; box: string }> = {
   hamstrings: { view: "back", box: "22 98 56 56" }, calves: { view: "back", box: "22 136 56 56" },
 };
 
-function Figure({ view, heat, flash, onPick, box = FULL_BOX, glow = true }: {
-  view: View; heat: Heat; flash?: Flash; onPick?: (m: MuscleGroup) => void; box?: string; glow?: boolean;
+function Figure({ view, heat, flash, onPick, box = FULL_BOX }: {
+  view: View; heat: Heat; flash?: Flash; onPick?: (m: MuscleGroup) => void; box?: string;
 }) {
-  const glowId = useId();
   const parts = view === "front" ? FRONT : BACK;
   const lines = view === "front" ? FRONT_LINES : BACK_LINES;
   const h = (p: Part) => (p.m ? heat[p.m] ?? 0 : 0);
@@ -108,11 +106,6 @@ function Figure({ view, heat, flash, onPick, box = FULL_BOX, glow = true }: {
 
   return (
     <svg viewBox={box} aria-hidden className={onPick ? "is-pick" : undefined}>
-      <defs>
-        <filter id={glowId} x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="3.4" />
-        </filter>
-      </defs>
       {/* Thick same-colour strokes underneath fuse the parts into one outlined silhouette. */}
       <g className="bm-outline">{draw(() => true, () => ({ pathLength: 1 }), "o")}</g>
       <g>{draw(() => true, (p) => ({ className: p.bone ? "bm-bone" : "bm-idle", ...pick(p) }), "b")}</g>
@@ -121,11 +114,6 @@ function Figure({ view, heat, flash, onPick, box = FULL_BOX, glow = true }: {
       }), "h")}</g>
       <path d={lines} className="bm-lines" />
       <path d={lines} className="bm-lines" transform={MIRROR} />
-      {glow && (
-        <g className="bm-glow" filter={`url(#${glowId})`}>
-          {draw((p) => h(p) >= GLOW_FROM, (p, i) => ({ style: { opacity: (h(p) - 0.3) * 1.2, ...delay(i) } }), "g")}
-        </g>
-      )}
       {/* Keyed on the counter so a bump remounts the path and replays the flash. */}
       {flash && parts.flatMap((p, i) => {
         if (!p.m || !flash[p.m]) return [];
@@ -159,7 +147,7 @@ export function MuscleGlyph({ muscle, size = 18 }: { muscle: MuscleGroup; size?:
   const g = GLYPH[muscle];
   return (
     <span className="bm-glyph" style={{ width: size, height: size }} role="img" aria-label={MUSCLE_LABELS[muscle]}>
-      <Figure view={g.view} heat={{ [muscle]: 1 }} box={g.box} glow={size >= 40} />
+      <Figure view={g.view} heat={{ [muscle]: 1 }} box={g.box} />
     </span>
   );
 }

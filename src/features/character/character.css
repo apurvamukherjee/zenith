@@ -1,42 +1,43 @@
-/* The character and its backdrops. Everything that moves here is a transform or
-   an opacity on one group, so a phone draws the picture once and slides it. */
+/* The character and its backdrops. Shapes inside an SVG can't be handed to the
+   GPU, so every frame of a loop here costs a repaint. They move in steps, a few
+   drawings a second, the way an animator would: cheap, and it looks right. */
 .chr, .scn { display: block; pointer-events: none; }
 .chr > svg, .scn > svg { display: block; width: 100%; height: 100%; }
 .ch { overflow: visible; }
 
-.ch-body { animation: ch-breathe 3.6s ease-in-out infinite; transform-origin: 50% 100%; transform-box: view-box; }
+.ch-body { animation: ch-breathe 3.6s steps(5) infinite; transform-origin: 50% 100%; transform-box: view-box; }
 @keyframes ch-breathe { 50% { transform: translateY(-3px) scaleY(1.004); } }
-.ch-head { animation: ch-nod 3.6s ease-in-out infinite; }
+.ch-head { animation: ch-nod 3.6s steps(4) infinite; }
 @keyframes ch-nod { 50% { transform: translateY(-1.6px); } }
-.ch-eye { animation: ch-blink 5.2s infinite; transform-origin: 0 6px; }
-@keyframes ch-blink { 0%, 95.4%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.06); } 98.6% { transform: scaleY(1); } }
-.ch-cape { animation: ch-cape 4.4s ease-in-out infinite; transform-origin: 300px 290px; }
+.ch-eye { animation: ch-blink 5.2s steps(1) infinite; transform-origin: 0 6px; }
+@keyframes ch-blink { 0%, 100% { transform: scaleY(1); } 95.6% { transform: scaleY(.5); } 96.4% { transform: scaleY(.06); } 98% { transform: scaleY(.6); } 98.8% { transform: scaleY(1); } }
+.ch-cape { animation: ch-cape 4.4s steps(6) infinite; transform-origin: 300px 290px; }
 @keyframes ch-cape { 50% { transform: skewX(-2.4deg) scaleX(1.03); } }
-.ch-tails { animation: ch-tails 2.6s ease-in-out infinite; transform-origin: 360px 126px; }
+.ch-tails { animation: ch-tails 2.6s steps(5) infinite; transform-origin: 360px 126px; }
 @keyframes ch-tails { 50% { transform: rotate(-5deg) skewY(2deg); } }
 
 .ch-aura { animation: ch-flame .52s steps(2, jump-none) infinite alternate; transform-origin: 300px 970px; }
 .ch-aura--b { animation-duration: .38s; }
 @keyframes ch-flame { from { transform: scale(1, 1); } to { transform: scale(1.03, 1.045) skewX(1.4deg); } }
-.ch-halo { animation: ch-turn 40s linear infinite; transform-origin: 50% 50%; transform-box: fill-box; }
+.ch-halo { animation: ch-turn 40s steps(160) infinite; transform-origin: 50% 50%; transform-box: fill-box; }
 @keyframes ch-turn { to { transform: rotate(360deg); } }
-.ch-spark { animation: ch-rise 2.6s linear infinite; }
+.ch-spark { animation: ch-rise 2.6s steps(12) infinite; }
 @keyframes ch-rise { 0% { transform: translateY(60px); opacity: 0; } 25%, 60% { opacity: 1; } 100% { transform: translateY(-220px); opacity: 0; } }
-.ch-petal { animation: ch-fall 6.5s linear infinite; }
+.ch-petal { animation: ch-fall 6.5s steps(40) infinite; }
 @keyframes ch-fall { 0% { transform: translate(40px, -90px); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translate(-70px, 190px); opacity: 0; } }
 .ch-bolt { animation: ch-bolt 2.3s steps(1) infinite; }
 @keyframes ch-bolt { 0%, 8%, 14%, 100% { opacity: 0; } 2%, 10% { opacity: 1; } }
 
-.sc-drift { animation: sc-drift 46s ease-in-out infinite alternate; }
+.sc-drift { animation: sc-drift 46s steps(30) infinite alternate; }
 .sc-drift--slow { animation-duration: 80s; }
 @keyframes sc-drift { from { transform: translateX(-26px); } to { transform: translateX(34px); } }
-.sc-star { animation: sc-star 4s ease-in-out infinite; }
+.sc-star { animation: sc-star 4s steps(2) infinite; }
 @keyframes sc-star { 50% { opacity: .15; } }
-.sc-sway { animation: sc-sway 4s ease-in-out infinite; transform-origin: 50% 0; transform-box: fill-box; }
+.sc-sway { animation: sc-sway 4s steps(6) infinite; transform-origin: 50% 0; transform-box: fill-box; }
 @keyframes sc-sway { 50% { transform: rotate(4deg); } }
 .sc-burst { animation: sc-burst 3.6s ease-out infinite; transform-origin: 50% 50%; transform-box: fill-box; }
 @keyframes sc-burst { 0% { transform: scale(.1); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1.1) translateY(10px); opacity: 0; } }
-.sc-rain { animation: sc-rain .5s linear infinite; }
+.sc-rain { animation: sc-rain .5s steps(4) infinite; }
 @keyframes sc-rain { from { transform: translate(14px, -44px); } to { transform: translate(-14px, 44px); } }
 .sc-shoot { animation: sc-shoot 7s ease-in infinite; }
 @keyframes sc-shoot { 0%, 84% { transform: translate(-120px, -60px); opacity: 0; } 88% { opacity: 1; } 96%, 100% { transform: translate(380px, 160px); opacity: 0; } }

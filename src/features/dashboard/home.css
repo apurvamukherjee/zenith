@@ -8,6 +8,7 @@
 /* The sky, the place, your character and what it has to say. Everything on it
    is lettered white in its own ink line, so it reads on any sky. */
 .hs {
+  content-visibility: auto; contain-intrinsic-size: auto 312px; /* nothing on it moves once it's scrolled away */
   position: relative; overflow: hidden; isolation: isolate; min-height: clamp(286px, 76vw, 340px); display: flex; flex-direction: column;
   border: 2.5px solid var(--line); border-radius: 18px 12px 20px 11px / 12px 18px 11px 20px; box-shadow: 2px 3px 0 var(--line);
 }
@@ -298,9 +299,8 @@
 .hb-now__line { position: relative; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), transparent 85%); }
 .hb-now__line i {
   position: absolute; left: 2px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 4px var(--ember-inner); animation: hb-pulse 1.8s ease-in-out infinite;
+  background: var(--accent); border: 2px solid var(--line); box-sizing: border-box;
 }
-@keyframes hb-pulse { 50% { box-shadow: 0 0 0 8px transparent; } }
 .hb-agenda__more { display: block; padding: 8px 0 2px; text-align: center; font-size: 12px; font-weight: 700; color: var(--accent); }
 
 /* ---------- Shortcuts --------------------------------------------------- */

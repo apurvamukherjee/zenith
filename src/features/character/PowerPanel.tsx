@@ -27,9 +27,9 @@ export function PowerPanel({ stats }: { stats: PartStat[] }) {
           <li key={s.id}>
             <b className="pw-grade" data-grade={s.grade}>{s.grade}</b>
             <div>
-              <span>{s.name}<small>{Math.round(s.sets).toLocaleString()} sets</small></span>
+              <span>{s.name}<small>{Math.round(s.sets).toLocaleString()}</small></span>
               <span className="pw-bar"><i style={{ width: `${s.next ? (s.sets / (s.sets + s.next.sets)) * 100 : 100}%` }} /></span>
-              <small>{s.next ? `${s.next.sets.toLocaleString()} more for ${s.next.grade}` : "Top grade"}</small>
+              <small>{s.next ? `${s.next.sets.toLocaleString()} sets to ${s.next.grade}` : "Top grade"}</small>
             </div>
           </li>
         ))}
