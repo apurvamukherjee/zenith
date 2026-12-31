@@ -8,6 +8,10 @@ attached to each [GitHub Release](https://github.com/apurvamukherjee/Zenith-Own-
 ## [Unreleased]
 
 ### Added
+- **Your own anime character** (`/character`). Twelve hairstyles, eyes, faces, outfits, gear, auras, colours and ten places to stand, saved on your device. It greets you on Home with a line about your day, trains beside you on Train, celebrates records and finished workouts, and is on your share pictures.
+- **It grows the way you train.** Six body parts graded E to S from your lifetime sets, and the ones you train are the ones that get bigger. Each of the 20 levels opens something new to wear.
+- **An anime opening** over the start of the app (about a second once a day, shorter after that, and a tap skips it), and a small you who runs while anything loads, from before the app's own code has arrived.
+- First launch starts with picking a character, who then asks the setup questions.
 - **A target for every set.** Zenith reads your last workouts and says what to put on the bar, and why: one step up when you hit the top of the range, the same again when you didn't, a reset when you've been stuck for three workouts.
 - **Plates and warm-ups.** The plates for each side of the bar, drawn, plus a warm-up ramp to your working weight. Set your bar, plates and dumbbell steps in Settings → Training.
 - **Swap, add, remove.** Swap a taken machine for a match, add an exercise or an extra set, for today only or in the plan.
@@ -50,14 +54,13 @@ attached to each [GitHub Release](https://github.com/apurvamukherjee/Zenith-Own-
 - The back button and the tracker chips share one row, and page titles scroll away with the page.
 - Pages open without waiting for the last one to fade out, and the other tabs load in the background.
 - "This week" in Stats is now called "Last 7 days", which is what it always showed.
-- New start-up sequence (under a second after the first time, and a tap skips it), record banner and level-up screen in the Redline look.
-- New **Redline** look across the whole app: carbon-black neutral surfaces, a hotter redline red, volt-lime for completed goals, and condensed heavy Archivo display type for titles and numbers.
-- Sharper shapes (14px cards, 10px controls, squared chips), a slanted red slab mark on every section title and hero, diagonal speed-stripe heroes, and a tachometer-style bar on the active tab.
-- Compact Redline: tighter gutters, spacing, rows, tiles, dock and inputs so more fits on one screen, with bigger condensed numbers.
-- Instrument-panel details: corner brackets on cards, racing chevrons on heroes, a red rule under page titles, chamfered primary buttons and a faint grid backdrop.
-- Fonts: Archivo (one variable file covering every weight and width) replaces Plus Jakarta Sans and Cinzel in the app. The old files stay in `public/fonts/` for the cinematic title cards.
+- **The whole app is drawn like an anime.** Ink lines round every panel, flat cel shading, speed lines and starbursts, an indigo night theme and a printed-page day theme, a kanji stamp for each screen, and impact frames for records and level-ups.
+- Tighter gutters, spacing, rows, dock and inputs so more fits on one screen, with bigger condensed numbers.
+- Fonts: Dela Gothic One for titles, M PLUS 1 for text and Archivo for numbers, all served by the app. The old title-card fonts stay in `public/fonts/` for the cinematic.
+- Your avatar is your character's face until you set a photo.
 
 ### Removed
+- **Winter Arc.** The event is over: its page, cards, reminders, badges, calendar layer and leaderboard board are gone. The days you logged stay in the database and in backups, and the XP they earned still counts.
 - `CHANGES.md`, a stale note about one old patch. This file is the changelog.
 
 ## [1.5.0] - 2026-11-04

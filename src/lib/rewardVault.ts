@@ -18,7 +18,6 @@ interface VaultContext {
   level: number;
   tierCounts: Record<Tier, number>;
   hasCompletionist: boolean;
-  closedWinterArc: boolean;
 }
 
 export async function buildVaultContext(): Promise<VaultContext> {
@@ -28,21 +27,19 @@ export async function buildVaultContext(): Promise<VaultContext> {
   ]);
   const level = xpToLevel(totalXp).level;
   const tierCounts: Record<Tier, number> = { bronze: 0, silver: 0, gold: 0, platinum: 0, mythic: 0 };
-  let hasCompletionist = false, closedWinterArc = false;
+  let hasCompletionist = false;
   for (const u of unlocked) {
     if (u.id === "completionist") hasCompletionist = true;
-    if (u.id === "arc_close") closedWinterArc = true;
     const def = defById(u.id);
     if (def) tierCounts[def.tier]++;
   }
-  return { totalXp, level, tierCounts, hasCompletionist, closedWinterArc };
+  return { totalXp, level, tierCounts, hasCompletionist };
 }
 
 // ---- Accent themes --------------------------------------------------------
 // Gated on the same LEVELS milestones from lib/xp.ts, so each theme's name
-// matches the level name that unlocks it. `gothic-red` is the default brand
-// identity (CLAUDE.md: "Gothic dark is the default and primary identity") and
-// is always unlocked — it never gets a db.cosmeticUnlocks row.
+// matches the level name that unlocks it. `gothic-red` is the default (the id is
+// older than the look; saved settings and backups point at it) and is always unlocked — it never gets a db.cosmeticUnlocks row.
 export interface AccentThemeDef {
   id: string;
   label: string;
@@ -55,12 +52,12 @@ export interface AccentThemeDef {
 export const DEFAULT_ACCENT = "gothic-red";
 
 export const ACCENT_THEMES: AccentThemeDef[] = [
-  { id: "gothic-red", label: "Redline", hint: "Own the peak. Default.", light: "#d40d26", dark: "#ff2a3c", unlock: () => true },
-  { id: "bronze", label: "Bronze", hint: "Reach Level 5 — Bronze.", light: "#9a5a1f", dark: "#d98a3d", unlock: (c) => c.level >= 5 },
-  { id: "gold", label: "Gold", hint: "Reach Level 13 — Gold.", light: "#a8790a", dark: "#f6b93b", unlock: (c) => c.level >= 13 },
-  { id: "violet", label: "Violet", hint: "Reach Level 16 — Mythic.", light: "#6b2fb3", dark: "#9b5cff", unlock: (c) => c.level >= 16 },
-  { id: "glacier", label: "Glacier", hint: "Close the Winter Arc — clear the Dec 31 drill.", light: "#1f6fa8", dark: "#8ecbff", unlock: (c) => c.closedWinterArc },
-  { id: "zenith", label: "Zenith", hint: "Reach Level 20 — Zenith. The peak.", light: "#141013", dark: "#f5efe6", unlock: (c) => c.level >= 20 },
+  { id: "gothic-red", label: "Hero red", hint: "Own the peak. Default.", light: "#d4102c", dark: "#ff4a5d", unlock: () => true },
+  { id: "bronze", label: "Bronze", hint: "Reach Level 5 — Bronze.", light: "#a35410", dark: "#ff9f45", unlock: (c) => c.level >= 5 },
+  { id: "gold", label: "Gold", hint: "Reach Level 13 — Gold.", light: "#8f6400", dark: "#ffcb45", unlock: (c) => c.level >= 13 },
+  { id: "violet", label: "Violet", hint: "Reach Level 16 — Mythic.", light: "#6a2fd0", dark: "#b58bff", unlock: (c) => c.level >= 16 },
+  { id: "glacier", label: "Glacier", hint: "Reach Level 10 — Silver.", light: "#1467ae", dark: "#6fcbff", unlock: (c) => c.level >= 10 },
+  { id: "zenith", label: "Zenith", hint: "Reach Level 20 — Zenith. The peak.", light: "#17122b", dark: "#fbf8ff", unlock: (c) => c.level >= 20 },
 ];
 
 export function accentById(id: string): AccentThemeDef {
@@ -93,8 +90,8 @@ export const FRAMES: FrameDef[] = [
   { id: "mythic-frame", label: "Mythic Frame", hint: "Own 1 mythic badge.", grad: TIER_META.mythic.grad, glow: TIER_META.mythic.glow, unlock: (c) => c.tierCounts.mythic >= 1 },
   {
     id: "completionist-frame", label: "Completionist Frame", hint: "Unlock The Completionist.",
-    grad: "conic-gradient(from 0deg, #c98a4b, #cdd6dd, #ffd76b, #a8a2b0, #ff2740, #c98a4b)",
-    glow: "rgba(255,39,64,0.55)",
+    grad: "conic-gradient(from 0deg, #c98a4b, #cdd6dd, #ffd76b, #a8a2b0, #ff4a5d, #c98a4b)",
+    glow: "rgba(255,74,93,0.55)",
     unlock: (c) => c.hasCompletionist,
   },
 ];

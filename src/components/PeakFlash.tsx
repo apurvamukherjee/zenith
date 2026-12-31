@@ -22,7 +22,7 @@ export function PeakFlash({ triggerKey }: { triggerKey: number }) {
           style={{
             position: "fixed", inset: 0, zIndex: 300,
             pointerEvents: "none",
-            background: "linear-gradient(135deg,#1a0509 0%,#6e0f1c 55%,var(--accent) 100%)",
+            background: "repeating-conic-gradient(from 0deg at 50% 50%, #fff 0 4deg, var(--accent) 4deg 10deg)",
           }}
         />
       )}

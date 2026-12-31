@@ -1,6 +1,5 @@
 // Dev only: `?now=2026-11-10T09:00` shifts this tab's clock so date-gated
-// features (the Winter Arc runs Nov 1 → Dec 31) can be tested before they're
-// live. The offset sticks for the tab via sessionStorage; `?now=off` clears it.
+// things (greetings, the sky on Home, streaks) can be tested at any hour. The offset sticks for the tab via sessionStorage; `?now=off` clears it.
 // main.tsx only calls this behind import.meta.env.DEV, so prod never ships it.
 export function installDevClock(): void {
   const KEY = "zenith-dev-now";

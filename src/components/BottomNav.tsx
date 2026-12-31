@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { TbHome2, TbBarbell, TbApple, TbBolt, TbBook2, TbChartHistogram } from "react-icons/tb";
 import type { IconType } from "react-icons";
 import { hapticLight } from "../lib/haptics";
+import { Burst } from "./ui/Manga";
 
 // Tasks tab hidden per product decision — feature/route/data untouched, just
 // not surfaced in nav. Re-add `{ to: "/tasks", label: "Tasks", Icon: TbCheckbox }`
@@ -50,7 +51,7 @@ export function BottomNav({ onQuickLog }: { onQuickLog: () => void }) {
           </NavLink>
         ))}
       </div>
-      <button type="button" className="dock__log" aria-label="Quick log" onClick={() => { void hapticLight(); onQuickLog(); }}><TbBolt size={27} /></button>
+      <button type="button" className="dock__log" aria-label="Quick log" onClick={() => { void hapticLight(); onQuickLog(); }}><Burst /><TbBolt size={28} fill="#fff" /></button>
     </nav>
   );
 }

@@ -84,7 +84,7 @@ export function WaterPage() {
       <div style={{ position: "relative" }}>
         <SectionTitle eyebrow="Hydration" title="Water" />
 
-        <Hero color="var(--info)" color2="var(--info)" embers={false} className="wp-hero"
+        <Hero color="var(--info)" className="wp-hero"
           eyebrow="Today"
           right={<span className="z-pill" style={{ "--c": STATUS[status].c } as CSSProperties}>{STATUS[status].label}</span>}>
           <Liquid pct={pct} color={status === "done" ? "var(--success)" : "var(--info)"} reduced={reduced} min={4} />
@@ -116,7 +116,7 @@ export function WaterPage() {
         <div className="wp-custom">
           <SmartInputNumber placeholder="Custom amount" value={custom} onChange={(v) => setCustom(v == null ? undefined : Number(v))}
             min={1} max={5000} controls={false} suffix="ml" aria-label="Custom water amount" style={{ flex: 1 }} />
-          <button type="button" className="z-btn z-btn--solid" style={{ "--c": "var(--info)" } as CSSProperties} disabled={!custom}
+          <button type="button" className="z-btn z-btn--solid z-btn--tint" style={{ "--c": "var(--info)" } as CSSProperties} disabled={!custom}
             onClick={() => { if (custom) { void log(custom); setCustom(undefined); } }}>
             Add
           </button>
@@ -142,7 +142,7 @@ export function WaterPage() {
               <div className="wp-chart">
                 <ResponsiveContainer>
                   <BarChart data={weekly} margin={{ top: 10, right: 6, left: 6, bottom: 0 }}>
-                    <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#8f8590" }} axisLine={false} tickLine={false} />
+                    <XAxis dataKey="date" tick={{ fontSize: 11, fill: "var(--ink-soft)" }} axisLine={false} tickLine={false} />
                     <ReferenceLine y={goal} stroke={t.accent} strokeDasharray="4 4" strokeOpacity={0.5} />
                     <Bar dataKey="ml" radius={[7, 7, 3, 3]} isAnimationActive={!reduced}>
                       {weekly.map((d, i) => <Cell key={i} fill={d.ml >= goal ? t.teal : "rgba(110,162,255,0.45)"} />)}

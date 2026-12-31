@@ -52,7 +52,7 @@ export function WeeklyMacroChart() {
           </defs>
           <XAxis dataKey="label" tick={{ fontSize: 11, fill: t.ink }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fontSize: 11, fill: t.ink }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, fontSize: 12 }} labelStyle={{ fontWeight: 700 }} />
+          <Tooltip contentStyle={{ background: "var(--surface)", border: "var(--panel)", borderRadius: "var(--panel-r)", fontSize: 12 }} labelStyle={{ fontWeight: 700 }} />
           {series.map((s) => s.target > 0 && <ReferenceLine key={`r-${s.k}`} y={s.target} stroke={s.c} strokeDasharray="4 4" strokeOpacity={0.35} />)}
           {series.map((s) => (
             <Area key={s.k} type="monotone" dataKey={s.k} name={s.label} stroke={s.c} fill={`url(#nu-${s.k})`}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { App, Input } from "antd";
 import { motion } from "framer-motion";
 import { TbArrowBackUp, TbShare2, TbTrophyFilled } from "react-icons/tb";
@@ -8,6 +8,10 @@ import { useTokens } from "../../hooks/useTokens";
 import { prettyDate } from "../../lib/date.utils";
 import { shareImage } from "../../lib/saveFile";
 import { fmtLoadKg, prScore } from "../../lib/workout.utils";
+import { Sfx } from "../../components/ui/Manga";
+import { drawCharacter } from "../../lib/character/draw";
+import { drawScene } from "../../lib/character/scenes";
+import { useCharacter } from "../character/useCharacter";
 import type { LoadedWorkout } from "./session";
 import type { WorkoutActions } from "./useWorkoutActions";
 import { drawShareCard } from "./shareCard";
@@ -22,8 +26,11 @@ export function SessionSummary({ w, minutes, setsLeft, actions, onEdit }: {
   const { message } = App.useApp();
   const reduced = useReducedMotion();
   const t = useTokens();
+  const me = useCharacter();
   const [note, setNote] = useState(w.session?.notes ?? "");
   const [sharing, setSharing] = useState(false);
+  // "Finish early" sits far down the page; the ending is at the top.
+  useEffect(() => { document.querySelector("main")?.scrollTo({ top: 0 }); }, []);
   const bw = useMemo(() => new Map([...w.slots.values()].map((s) => [s.ex.id, s.bodyweight])), [w.slots]);
   const say = (s: WorkoutSetDto) => `${fmtLoadKg(s.weightKg, bw.get(s.exerciseId) ?? s.bwKg !== undefined)} × ${s.reps}`;
 
@@ -47,6 +54,7 @@ export function SessionSummary({ w, minutes, setsLeft, actions, onEdit }: {
     try {
       const png = await drawShareCard({
         title: w.day.name, date: prettyDate(w.session!.date), accent: t.accent,
+        figure: drawCharacter(me.look, { build: me.build, pose: "victory", mood: "grin", crop: "half" }), scene: drawScene(me.place, new Date().getHours()),
         stats: [
           { value: w.volume.toLocaleString(), label: "kg moved" },
           { value: String(w.sets.length), label: "sets" },
@@ -63,7 +71,8 @@ export function SessionSummary({ w, minutes, setsLeft, actions, onEdit }: {
 
   return (
     <motion.section className="sm" aria-label="Workout summary" initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-      <div className="sm-eyebrow">{done ? "Workout done" : `Finished with ${setsLeft} ${setsLeft === 1 ? "set" : "sets"} left`}</div>
+      <Sfx className="sm-sfx">おつかれ!</Sfx>
+      <span className="gothic-eyebrow">{done ? "Workout done" : `Finished with ${setsLeft} ${setsLeft === 1 ? "set" : "sets"} left`}</span>
       <div className="sm-big">{w.volume.toLocaleString()}<small>kg moved</small></div>
       <p className="sm-line">
         {delta === null ? (w.volume >= PLATE_KG ? `That's ${Math.round(w.volume / PLATE_KG)} big plates. This is the number to beat next time.` : "This is the workout to beat next time.")

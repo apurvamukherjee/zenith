@@ -115,7 +115,7 @@ export function useSync() {
         level: level.level,
         totalXp: totalXP,
         topBadges,
-        badgeCount: allBadges.length,
+        badgeCount: badgeViews.length,
       }).catch(() => {});
 
       // Our own settings writes above bump the mutation bus on a macrotask;

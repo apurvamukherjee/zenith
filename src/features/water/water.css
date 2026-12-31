@@ -2,8 +2,9 @@
 .wp-hero__body { position: relative; margin-top: 18px; }
 .wp-hero__body .z-hero__big { font-size: 58px; }
 .wp-hero__of { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
-.wp-bump { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; color: var(--accent); background: var(--ember-inner); }
-.wp-hero__pace { margin-top: 10px; max-width: 70%; font-size: 13px; line-height: 1.45; color: var(--ink); opacity: 0.85; }
+.wp-bump { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9px 6px 10px 6px; font-size: 11px; border: 1.5px solid var(--line); color: var(--ink); background: color-mix(in srgb, var(--accent) 34%, var(--surface)); }
+/* On paper of its own: the waterline passes behind it as the day fills up. */
+.wp-hero__pace { width: fit-content; max-width: 74%; margin-top: 10px; padding: 4px 11px 5px; border: 1.5px solid var(--line); border-radius: 11px 8px 12px 7px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.4; }
 
 .wp-marks { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
 .wp-marks span {
@@ -15,10 +16,8 @@
 .wp-quick { position: relative; display: flex; gap: 8px; margin-top: auto; padding-top: 22px; }
 .wp-quick__btn {
   flex: 1; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 2px;
-  border-radius: 12px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 800; color: var(--ink);
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: 14px 9px 15px 8px; cursor: pointer; font: inherit; font-size: 15px; font-weight: 800; color: var(--ink);
+  background: var(--surface); border: 2px solid var(--line); box-shadow: var(--drop);
 }
 .wp-quick__undo { flex: 0 0 50px; color: var(--ink-soft); }
 .wp-quick__btn:disabled { opacity: 0.4; cursor: not-allowed; }

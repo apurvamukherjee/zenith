@@ -45,7 +45,7 @@ export function FuelPage() {
     <PageTransition>
       <SectionTitle eyebrow="Bike" title="Fuel & mileage" />
 
-      <Hero color="var(--gold)" color2="var(--accent)" eyebrow="Latest fill" className="fu-hero"
+      <Hero color="var(--gold)" eyebrow="Latest fill" className="fu-hero"
         right={trend !== null && (
           <span className={`z-pill ${trend >= 0 ? "is-good" : "is-bad"}`}>
             {trend >= 0 ? <TbTrendingUp size={12} /> : <TbTrendingDown size={12} />} {Math.abs(trend)}% vs earlier
@@ -72,7 +72,7 @@ export function FuelPage() {
             <SmartInputNumber value={litres} onChange={(v) => setLitres(v == null ? undefined : Number(v))} placeholder="Litres" suffix="L" style={{ flex: 1 }} controls={false} min={0} aria-label="Litres" />
             <SmartInputNumber value={cost} onChange={(v) => setCost(v == null ? undefined : Number(v))} placeholder="Cost" prefix="₹" style={{ flex: 1 }} controls={false} min={0} aria-label="Cost" />
           </div>
-          <button type="button" className="z-btn z-btn--solid z-btn--block" style={{ minHeight: 48, "--c": "var(--gold)" } as CSSProperties} onClick={submit}>
+          <button type="button" className="z-btn z-btn--solid z-btn--tint z-btn--block" style={{ minHeight: 48, "--c": "var(--gold)" } as CSSProperties} onClick={submit}>
             <TbPlus size={17} /> Add fill-up
           </button>
         </div>
@@ -149,21 +149,22 @@ function Gauge({ value, avg, max, reduced }: { value: number; avg: number; max: 
             <stop offset="100%" style={{ stopColor: "var(--success)" }} />
           </linearGradient>
         </defs>
-        <path d={arc(START, START + SWEEP)} fill="none" strokeWidth={12} strokeLinecap="round" style={{ stroke: "color-mix(in srgb, var(--ink) 9%, transparent)" }} />
-        <motion.path d={arc(START, START + SWEEP)} fill="none" strokeWidth={12} strokeLinecap="round" style={{ stroke: "url(#fu-g)" }}
+        <path d={arc(START, START + SWEEP)} fill="none" strokeWidth={20} strokeLinecap="round" style={{ stroke: "var(--line)" }} />
+        <path d={arc(START, START + SWEEP)} fill="none" strokeWidth={14} strokeLinecap="round" style={{ stroke: "var(--surface-3)" }} />
+        <motion.path d={arc(START, START + SWEEP)} fill="none" strokeWidth={14} strokeLinecap="round" style={{ stroke: "url(#fu-g)" }}
           initial={reduced ? false : { pathLength: 0, opacity: 0 }} animate={{ pathLength: value ? Math.min(1, value / max) : 0, opacity: value ? 1 : 0 }}
           transition={{ type: "spring", stiffness: 40, damping: 14, delay: 0.15 }} />
         {Array.from({ length: 9 }, (_, i) => {
           const d = START + (SWEEP / 8) * i;
           const [x1, y1] = pt(d, r - 16); const [x2, y2] = pt(d, r - 22);
-          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={1.5} style={{ stroke: "color-mix(in srgb, var(--ink) 30%, transparent)" }} />;
+          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={2.5} strokeLinecap="round" style={{ stroke: "var(--ink)" }} />;
         })}
         {avg > 0 && <line x1={ax} y1={ay} x2={ax2} y2={ay2} strokeWidth={2.5} strokeLinecap="round" style={{ stroke: "var(--ink)" }} />}
         <motion.g initial={reduced ? false : { rotate: START + 90 }} animate={{ rotate: ang(value) + 90 }}
           transition={{ type: "spring", stiffness: 60, damping: 9, delay: 0.25 }} style={{ originX: 0.5, originY: 1 }}>
-          <path d={`M ${cx - 3.5} ${cy} L ${cx} ${cy - r + 26} L ${cx + 3.5} ${cy} Z`} style={{ fill: "var(--accent)", filter: "drop-shadow(0 0 4px var(--ember-glow))" }} />
+          <path d={`M ${cx - 6} ${cy} L ${cx} ${cy - r + 22} L ${cx + 6} ${cy} Z`} strokeWidth={3} strokeLinejoin="round" style={{ fill: "var(--accent)", stroke: "var(--line)" }} />
         </motion.g>
-        <circle cx={cx} cy={cy} r={8} style={{ fill: "var(--surface)", stroke: "var(--accent)" }} strokeWidth={3} />
+        <circle cx={cx} cy={cy} r={9} style={{ fill: "#ffcb2e", stroke: "var(--line)" }} strokeWidth={3} />
         <text x={cx} y={cy + 44} textAnchor="middle" className="fu-gauge__value">{value || "—"}</text>
         <text x={cx} y={cy + 60} textAnchor="middle" className="fu-gauge__unit">km/L</text>
       </svg>

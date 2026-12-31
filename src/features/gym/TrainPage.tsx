@@ -4,12 +4,12 @@ import { App, Dropdown, Popconfirm } from "antd";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   TbArrowBackUp, TbArrowsExchange, TbArrowsShuffle, TbCalendarStats, TbCheck, TbChecks, TbChevronRight, TbDots, TbFlagCheck, TbFocus2,
-  TbHistory, TbLink, TbMinus, TbMoon, TbPlayerSkipForward, TbPlayerTrackNext, TbPlus, TbQuote, TbTimeline, TbUnlink,
+  TbHistory, TbLink, TbMinus, TbPlayerSkipForward, TbPlayerTrackNext, TbPlus, TbQuote, TbTimeline, TbUnlink,
 } from "react-icons/tb";
 import type { DayExerciseDto, WorkoutSetDto } from "../../db/types";
 import { PageTransition } from "../../components/PageTransition";
 import { CoachTips } from "../../components/CoachMark";
-import { Tach } from "../../components/ui/Tach";
+import { SpeedLines } from "../../components/ui/Manga";
 import { useSetting, setSetting } from "../../hooks/useSettings";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useWakeLock } from "../../hooks/useWakeLock";
@@ -34,6 +34,10 @@ import { AddExerciseSheet } from "./AddExerciseSheet";
 import { SessionSummary } from "./SessionSummary";
 import { MuscleTargets } from "./MuscleTargets";
 import { FocusMode } from "./FocusMode";
+import { TrainFigure } from "./TrainFigure";
+import { SetsBar } from "../dashboard/TrainingHeroArt";
+import { Character } from "../character/Character";
+import { useCharacter } from "../character/useCharacter";
 import "./train.css";
 
 const REST = 0; // the "Rest" tab; real day ids start at 1
@@ -81,16 +85,17 @@ function Head({ w, date, menu, onFocus }: { w: LoadedWorkout; date: string; menu
   const plan = useActivePlan();
   const min = minutesIn(w);
   return (
-    <header className="th">
+    <header className={`th${w.finished ? " is-done" : ""}`}>
+      <SpeedLines color="#fff" opacity={0.16} className="th-speed" />
       <div className="th-main">
-        <div className="gothic-eyebrow th-eyebrow">{plan?.name ?? "Session"} · {prettyDate(date)}</div>
+        <span className="gothic-eyebrow th-eyebrow">{plan?.name ?? "Session"} · {prettyDate(date)}</span>
         <h1>{w.day.name}</h1>
         <dl className="th-stats">
+          <div><dt>Sets</dt><dd>{w.doneSets}<small>/ {w.totalSets}</small></dd></div>
           <div><dt>Moved</dt><dd>{w.volume.toLocaleString()}<small>kg</small></dd></div>
-          {w.sets.length > 0
+          {w.finished
             ? <div><dt>Time</dt><dd>{min}<small>min</small></dd></div>
-            : <div><dt>Exercises</dt><dd>{w.slots.size}</dd></div>}
-          {!w.finished && <div><dt>Left</dt><dd>~{w.minutesLeft}<small>min</small></dd></div>}
+            : <div><dt>Left</dt><dd>~{w.minutesLeft}<small>min</small></dd></div>}
         </dl>
         <div className="th-chips">
           {w.block && (
@@ -101,15 +106,12 @@ function Head({ w, date, menu, onFocus }: { w: LoadedWorkout; date: string; menu
           <ReadinessChip date={date} />
         </div>
       </div>
-      <div className="th-side">
-        <Tach done={w.doneSets} total={w.totalSets} size={108} label={`${w.doneSets} of ${w.totalSets} sets done`}>
-          <b>{w.doneSets}</b><span>of {w.totalSets} sets</span>
-        </Tach>
-        <div className="th-tools">
-          {!w.finished && <button type="button" className="z-iconbtn" aria-label="Focus mode: one set at a time" title="Focus mode" onClick={onFocus}><TbFocus2 size={20} /></button>}
-          {menu}
-        </div>
+      <TrainFigure w={w} />
+      <div className="th-tools">
+        {!w.finished && <button type="button" className="z-iconbtn" aria-label="Focus mode: one set at a time" title="Focus mode" onClick={onFocus}><TbFocus2 size={19} /></button>}
+        {menu}
       </div>
+      {w.totalSets > 0 && <div className="th-bar"><SetsBar done={w.doneSets} total={w.totalSets} /></div>}
     </header>
   );
 }
@@ -148,6 +150,7 @@ function PlanRow({ w, item, order, menu, onOpen, done, open, children }: {
 const needsNumber = (s: Slot) => !s.bodyweight && s.target.weightKg <= 0;
 
 function RestDay({ dayPicked }: { dayPicked: boolean }) {
+  const { look, build } = useCharacter();
   const days = useWorkoutDays();
   const schedule = useWeekSchedule();
   const wd = new Date().getDay();
@@ -157,7 +160,7 @@ function RestDay({ dayPicked }: { dayPicked: boolean }) {
   const when = next && (next.weekday === (wd + 1) % 7 ? "Tomorrow" : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][next.weekday]);
   return (
     <section className="rest-day">
-      <TbMoon size={34} />
+      <Character look={look} build={build} pose="peace" mood="calm" crop="half" align="xMidYMax meet" className="rest-day__figure" />
       <h1>Rest day</h1>
       <p>{days.length === 0 ? "No workout days yet. Build your week in the planner and today's session shows up here."
         : dayPicked ? "Nothing to log. Pick a day above whenever you want to train."

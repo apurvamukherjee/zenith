@@ -1,24 +1,64 @@
-.pr { position: fixed; top: calc(15vh + var(--sat)); left: 0; right: 0; z-index: 10000; pointer-events: none; overflow: hidden; padding: 12px 0; }
-.pr-slab { margin: 0 -12px; font-family: var(--font-display); background: #ffb02e; color: #0a0a0b; box-shadow: 0 24px 60px -20px rgba(255, 176, 46, .55); }
-.pr-slab[data-kind="arc"] { background: #ff2a3c; color: #fff; box-shadow: 0 24px 60px -20px rgba(255, 42, 60, .55); }
-.pr-in { max-width: 480px; margin: 0 auto; padding: 14px 32px 12px; display: grid; justify-items: start; }
-.pr-kind { font-size: 13px; font-weight: 900; font-stretch: 85%; letter-spacing: .16em; text-transform: uppercase; }
-.pr-value { font-size: clamp(44px, 14.5vw, 68px); font-weight: 900; font-stretch: 72%; line-height: .95; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+/* ---------- Record: the cut-in ------------------------------------------ */
+.pr { position: fixed; top: calc(9vh + var(--sat)); left: 0; right: 0; z-index: 10000; pointer-events: none; overflow: hidden; padding: 14px 0 20px; }
+.pr-cut { transform: rotate(-3deg); }
+.pr-eyes { position: relative; height: 104px; margin: 0 -20px; overflow: hidden; border-block: 4px solid #06030f; background: linear-gradient(180deg, #3b2b82, #e0304a); }
+.pr-eyes .chr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pr-slab { position: relative; margin: -2px -20px 0; border-bottom: 4px solid #06030f; background: repeating-linear-gradient(112deg, #ffcb2e 0 26px, #ffc01c 26px 52px); color: #17122b; }
+.pr-in { max-width: 480px; margin: 0 auto; padding: 12px 38px 11px; display: grid; justify-items: start; }
+.pr .pr-kind { background: #17122b; color: #fff; font-size: 13px; }
+.pr-value { font-family: var(--font-display); font-size: clamp(44px, 14vw, 66px); font-weight: 900; font-stretch: 72%; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .pr-value--text { font-size: 32px; line-height: 1.05; }
-.pr-title { font-size: 17px; font-weight: 800; font-stretch: 88%; margin-top: 3px; }
-.pr-detail { font-size: 14px; font-weight: 700; font-stretch: 92%; opacity: .75; }
-.pr-quote { background: #0a0a0b; color: #ffb02e; font-size: 14px; font-weight: 700; font-stretch: 92%; padding: 8px 32px; }
-.pr-quote { text-align: center; }
+.pr-title { font-size: 15.5px; font-weight: 800; }
+.pr-title small { font-size: 13.5px; font-weight: 700; }
+.pr-sfx { position: absolute; right: max(34px, calc(50% - 220px)); top: -34px; font-size: 62px; color: #ff4a5d; --sfx-line: #06030f; animation: pr-sfx .42s .16s cubic-bezier(.2, 1.7, .4, 1) backwards; }
+.pr-sfx::after { content: attr(data-t); position: absolute; inset: 0; z-index: -1; -webkit-text-stroke: .36em #fff; color: #fff; z-index: -2; }
+@keyframes pr-sfx { from { opacity: 0; transform: rotate(-24deg) scale(2.6); } }
+.pr-quote { margin: 0 -20px; padding: 7px 40px 8px; background: #17122b; color: #fff; font-size: 13.5px; font-weight: 700; text-align: center; border-bottom: 4px solid #06030f; }
 
-/* Level up */
+/* ---------- Level up ----------------------------------------------------- */
 .lu {
-  position: fixed; inset: 0; z-index: 9999; border: 0; padding: 24px; width: 100%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  background: radial-gradient(circle at 50% 38%, #2a0409 0, #050506 62%); color: #f6f6f7; font-family: var(--font-display); text-align: center; cursor: pointer;
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; color: #fff;
+  background: radial-gradient(circle at 50% 34%, #ffb02e 0, #ff5a3c 26%, #c11a4a 56%, #3a0f4e 100%);
 }
-.lu .z-tach { --surface-3: #232329; margin-bottom: 6px; }
-.lu-num { font-size: 104px; font-weight: 900; font-stretch: 70%; line-height: .85; letter-spacing: -.03em; }
-.lu-kind { font-size: 13px; font-weight: 800; font-stretch: 80%; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: #9a9aa4; }
-.lu-name { font-size: 40px; font-weight: 900; font-stretch: 84%; line-height: 1; transform: skewX(-6deg); text-transform: uppercase; }
-.lu-line { max-width: 300px; margin: 10px 0 0; font-size: 17px; font-weight: 600; font-stretch: 95%; line-height: 1.35; }
-.lu-foot { position: absolute; bottom: calc(36px + var(--sab)); font-size: 13px; font-weight: 600; color: #9a9aa4; }
+.lu-burst { position: absolute; inset: -20%; bottom: 6%; z-index: -3; }
+.lu-figure { position: absolute; z-index: -2; left: 50%; bottom: 25vh; width: min(150vw, 72vh); height: 66vh; transform: translateX(-50%); }
+.lu-figure .chr { width: 100%; height: 100%; }
+.lu-text {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 90px 20px calc(18px + var(--sab)); text-align: center;
+  background: linear-gradient(180deg, transparent 0, rgba(20, 5, 40, .78) 34%, #14052a 74%);
+}
+.lu .lu-kind { background: #fff; color: #17122b; font-size: 13px; }
+.lu-num, .lu-name, .lu-sfx { --o: #06030f; }
+.lu-num {
+  font-family: var(--font-title); font-weight: 400; font-size: clamp(104px, 32vw, 150px); line-height: .98; color: #ffcb2e;
+  text-shadow: 4px 4px 0 var(--o), -4px 4px 0 var(--o), 4px -4px 0 var(--o), -4px -4px 0 var(--o), 0 5px 0 var(--o), 5px 0 0 var(--o), -5px 0 0 var(--o), 0 -5px 0 var(--o), 6px 9px 0 var(--o);
+}
+.lu-name { font-family: var(--font-title); font-size: 30px; line-height: 1.1; text-shadow: 2px 2px 0 var(--o), -2px 2px 0 var(--o), 2px -2px 0 var(--o), -2px -2px 0 var(--o), 0 3px 0 var(--o); }
+.lu-line { max-width: 320px; margin: 6px 0 0; font-size: 15.5px; font-weight: 700; line-height: 1.4; }
+.lu-open { width: 100%; max-width: 380px; margin-top: 12px; padding: 11px 12px 13px; border: 3px solid #06030f; border-radius: 17px 11px 18px 10px; background: #fff; color: #17122b; cursor: default; }
+.lu-open > span { font-size: 12.5px; font-weight: 700; color: #575072; }
+.lu-open ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 5px 0 11px; padding: 0; list-style: none; }
+.lu-open li { padding: 3px 10px 4px; border: 2px solid #06030f; border-radius: 9px 6px 10px 6px; background: #ffe9a8; font-size: 13px; }
+.lu-open li b { font-weight: 900; }
+.lu-foot { margin-top: 11px; font-size: 12.5px; font-weight: 600; color: #e6d8f5; }
+.lu-sfx { position: absolute; z-index: -1; top: calc(16px + var(--sat)); left: max(10px, calc(50% - 250px)); writing-mode: vertical-rl; font-size: clamp(38px, 6.4vh, 60px); transform: rotate(4deg); color: #fff; }
+
+/* The impact frame: everything goes to pure black and white, flips once, and
+   lands. Six drawings long, on twos, the way it's done on paper. */
+.lu:not(.is-still) > .lu-burst, .lu:not(.is-still) > .lu-figure { animation: lu-ink .5s steps(1) both; }
+@keyframes lu-ink { 0% { filter: grayscale(1) contrast(12) invert(1); } 34% { filter: grayscale(1) contrast(12); } 67% { filter: grayscale(1) contrast(12) invert(1); } 100% { filter: none; } }
+.lu-impact { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; background: #fff; }
+.lu:not(.is-still) .lu-impact { animation: lu-flash .75s ease-out; }
+@keyframes lu-flash { 0%, 62% { opacity: 0; } 66% { opacity: 1; } 100% { opacity: 0; } }
+.lu:not(.is-still) .lu-figure .chr { animation: lu-rise 1s cubic-bezier(.2, 1.3, .4, 1) both; transform-origin: 50% 100%; }
+@keyframes lu-rise { 0%, 50% { transform: scale(1.2); } 72% { transform: scale(.97); } 100% { transform: none; } }
+.lu:not(.is-still) .lu-burst .speed { animation: lu-spin 14s linear infinite; }
+@keyframes lu-spin { to { transform: rotate(18deg) scale(1.08); } }
+.lu:not(.is-still) .lu-sfx { animation: lu-sfx .4s .5s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+@keyframes lu-sfx { from { opacity: 0; transform: rotate(4deg) translateY(-60px) scale(1.5); } }
+@media (min-width: 900px) and (max-height: 900px) {
+  .lu-figure { height: 78vh; bottom: 12vh; left: 34%; }
+  .lu-text { align-self: flex-end; width: 46%; margin: auto 5% auto 0; padding: 24px; background: none; }
+  .lu-line { text-shadow: 1px 1px 0 #06030f, -1px 1px 0 #06030f, 1px -1px 0 #06030f, -1px -1px 0 #06030f; }
+}
+@media (prefers-reduced-motion: reduce) { .lu, .lu *, .pr-sfx { animation: none !important; } }

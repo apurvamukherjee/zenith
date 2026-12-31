@@ -1,11 +1,14 @@
-import { useEffect, type ReactNode } from "react";
-import { App, Avatar } from "antd";
-import { TbSparkles, TbPalette, TbUserCircle, TbCrown, TbCheck, TbLock } from "react-icons/tb";
+import { useEffect, type CSSProperties, type ReactNode } from "react";
+import { App } from "antd";
+import { TbPalette, TbUserCircle, TbCrown, TbCheck, TbLock } from "react-icons/tb";
 import { PageTransition } from "../../components/PageTransition";
 import { SectionTitle } from "../../components/SectionTitle";
 import { Hero } from "../../components/ui/Hero";
 import "./vault.css";
 import { AvatarFrame } from "../../components/AvatarFrame";
+import { PlayerFace } from "../character/PlayerFace";
+import { Character } from "../character/Character";
+import { useCharacter } from "../character/useCharacter";
 import { useSetting, setSetting } from "../../hooks/useSettings";
 import { useXP } from "../../hooks/useXP";
 import { hapticLight } from "../../lib/haptics";
@@ -19,8 +22,8 @@ import { pressable } from "../../lib/a11y";
 function LockDot() {
   return (
     <div style={{
-      position: "absolute", top: -4, right: -4, width: 18, height: 18, borderRadius: 9,
-      background: "var(--surface)", border: "1px solid var(--border)",
+      position: "absolute", top: -7, right: -7, width: 22, height: 22, borderRadius: 9,
+      background: "var(--surface-3)", border: "var(--panel)",
       display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ink-soft)",
     }}>
       <TbLock size={10} />
@@ -31,9 +34,9 @@ function LockDot() {
 function CheckDot() {
   return (
     <div style={{
-      position: "absolute", top: -4, right: -4, width: 18, height: 18, borderRadius: 9,
+      position: "absolute", top: -7, right: -7, width: 22, height: 22, borderRadius: 9, border: "2px solid var(--line)",
       background: "var(--accent)", display: "flex", alignItems: "center", justifyContent: "center",
-      color: "#fff", boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
+      color: "#fff",
     }}>
       <TbCheck size={11} />
     </div>
@@ -54,12 +57,7 @@ function AccentCard({ def, unlocked, equipped, mode, onEquip }: {
       style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, minWidth: 0, cursor: unlocked ? "pointer" : "default" }}
     >
       <div style={{ position: "relative" }}>
-        <div style={{
-          width: 46, height: 46, borderRadius: "50%", background: hex,
-          boxShadow: equipped ? `0 0 0 2px var(--bg), 0 0 0 4px ${hex}` : "none",
-          filter: unlocked ? "none" : "grayscale(0.65)",
-          opacity: unlocked ? 1 : 0.5,
-        }} />
+        <div className={`vt-swatch${equipped ? " is-on" : ""}${unlocked ? "" : " is-locked"}`} style={{ "--sw": hex } as CSSProperties} />
         {equipped ? <CheckDot /> : !unlocked && <LockDot />}
       </div>
       <div style={{ fontSize: 12, fontWeight: 700, textAlign: "center", opacity: unlocked ? 1 : 0.75 }}>{def.label}</div>
@@ -71,6 +69,7 @@ function AccentCard({ def, unlocked, equipped, mode, onEquip }: {
 function FrameCard({ def, unlocked, equipped, onEquip }: {
   def: FrameDef; unlocked: boolean; equipped: boolean; onEquip: () => void;
 }) {
+  const me = useCharacter();
   return (
     <div
       {...(unlocked ? pressable(onEquip) : {})} aria-pressed={unlocked ? equipped : undefined}
@@ -79,13 +78,10 @@ function FrameCard({ def, unlocked, equipped, onEquip }: {
       <div style={{ position: "relative" }}>
         {unlocked ? (
           <AvatarFrame frameId={def.id}>
-            <Avatar size={44} style={{ background: "var(--border)" }} />
+            <span className="vt-frame"><Character look={me.look} crop="face" aura={false} still /></span>
           </AvatarFrame>
         ) : (
-          <div style={{
-            width: 50, height: 50, borderRadius: "50%", background: "var(--bg)",
-            border: "1px dashed var(--border)",
-          }} />
+          <div className="vt-frame vt-frame--locked" />
         )}
         {equipped && <CheckDot />}
         {!unlocked && <LockDot />}
@@ -98,15 +94,7 @@ function FrameCard({ def, unlocked, equipped, onEquip }: {
 
 function TitleChip({ name, equipped, onEquip }: { name: string; equipped: boolean; onEquip: () => void }) {
   return (
-    <div {...pressable(onEquip)} style={{
-      padding: "6px 14px", borderRadius: 999, cursor: "pointer",
-      background: equipped ? "color-mix(in srgb, var(--accent) 86%, #000)" : "var(--surface)",
-      color: equipped ? "#fff" : "var(--ink)",
-      border: `1px solid ${equipped ? "var(--accent)" : "var(--border)"}`,
-      fontSize: 12.5, fontWeight: 700,
-    }}>
-      {name}
-    </div>
+    <div {...pressable(onEquip)} aria-pressed={equipped} className="vt-title">{name}</div>
   );
 }
 
@@ -142,9 +130,7 @@ export function VaultPage() {
       <SectionTitle eyebrow="Cosmetics" title="Reward Vault" />
       <Hero tone="ember" eyebrow="Equipped" className="vt-hero">
         <div className="vt-hero__row">
-          <AvatarFrame frameId={equippedFrame}>
-            <Avatar size={58} style={{ background: "rgba(255,255,255,0.16)" }} icon={<TbSparkles />} />
-          </AvatarFrame>
+          <PlayerFace size={66} mood="grin" />
           <div style={{ minWidth: 0 }}>
             <div className="z-hero__title">{equippedTitle}</div>
             <div className="z-hero__sub">Lv.{level.level} · purely cosmetic, zero effect on your stats</div>

@@ -4,9 +4,9 @@ An offline tracker for lifters and students that logs workouts, meals, sleep, wa
 git clone https://github.com/apurvamukherjee/Zenith-Own-the-peak && cd Zenith-Own-the-peak && npm i && npm run dev
 ```
 
-[![Zenith: cinematic walkthrough](docs/cinematic-preview.gif)](docs/cinematic.mp4)
+[![Zenith: the opening, the character maker and a level-up](docs/anime-preview.gif)](docs/anime-tour.mp4)
 
-▶ **[Watch the cinematic](docs/cinematic.mp4)** · **[Download MP4](https://github.com/apurvamukherjee/Zenith-Own-the-peak/raw/main/docs/cinematic.mp4)** (52 s, 1080p, original soundtrack). It's recorded from the live app by [`scripts/cinematic`](scripts/cinematic/).
+▶ **[Watch the 20 second tour](docs/anime-tour.mp4)**: the loading runner, the opening, the character maker, a record and a level-up, all recorded from the app.
 
 **Try it without installing:** [zenith-own-the-peak.vercel.app](https://zenith-own-the-peak.vercel.app) · [Android APK](https://github.com/apurvamukherjee/Zenith-Own-the-peak/releases/latest)
 
@@ -16,7 +16,7 @@ git clone https://github.com/apurvamukherjee/Zenith-Own-the-peak && cd Zenith-Ow
 
 ### *Own the peak.*
 
-A local-first personal tracker for **training, nutrition, sleep, water, study, spending, bike fuel and a full calendar**, in one gothic, offline dashboard. No account and no server: your data never leaves your device unless you turn on sync.
+A local-first personal tracker for **training, nutrition, sleep, water, study, spending, bike fuel and a full calendar**, drawn like an anime, with a character you make who levels up as you train. No account and no server: your data never leaves your device unless you turn on sync.
 
 [![CI](https://github.com/apurvamukherjee/Zenith-Own-the-peak/actions/workflows/ci.yml/badge.svg)](https://github.com/apurvamukherjee/Zenith-Own-the-peak/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
@@ -63,27 +63,27 @@ A local-first personal tracker for **training, nutrition, sleep, water, study, s
 </tr>
 <tr>
 <td width="25%"><img src="assets/screenshots/calendar.png" alt="Calendar" /></td>
-<td width="25%"><img src="assets/screenshots/winter-arc.png" alt="Winter Arc" /></td>
+<td width="25%"><img src="assets/screenshots/character.png" alt="Your character" /></td>
 <td width="25%"><img src="assets/screenshots/stats.png" alt="Stats" /></td>
 <td width="25%"><img src="assets/screenshots/hall.png" alt="Hall of Frame" /></td>
 </tr>
 <tr>
 <td align="center"><sub><b>Calendar</b>: discipline, day by day</sub></td>
-<td align="center"><sub><b>Winter Arc</b>: the final 61</sub></td>
+<td align="center"><sub><b>Your character</b>: made by you, built by training</sub></td>
 <td align="center"><sub><b>Stats</b>: insights that matter</sub></td>
-<td align="center"><sub><b>Hall of Frame</b>: 100 badges to earn</sub></td>
+<td align="center"><sub><b>Hall of Frame</b>: 83 badges to earn</sub></td>
 </tr>
 <tr>
 <td width="25%"><img src="assets/screenshots/water.png" alt="Water" /></td>
 <td width="25%"><img src="assets/screenshots/sleep.png" alt="Sleep" /></td>
 <td width="25%"><img src="assets/screenshots/vault.png" alt="Reward Vault" /></td>
-<td width="25%"></td>
+<td width="25%"><img src="assets/screenshots/level-up.png" alt="Level up" /></td>
 </tr>
 <tr>
 <td align="center"><sub><b>Water</b>: pace-aware hydration</sub></td>
 <td align="center"><sub><b>Sleep</b>: bed, wake, quality, debt</sub></td>
 <td align="center"><sub><b>Reward Vault</b>: themes, frames, titles</sub></td>
-<td></td>
+<td align="center"><sub><b>Level up</b>: something new to wear each time</sub></td>
 </tr>
 </table>
 
@@ -102,15 +102,15 @@ A local-first personal tracker for **training, nutrition, sleep, water, study, s
 - 🔒 **Focus Mode.** One set at a time, fullscreen, when you want zero distractions.
 - 📊 **Discipline score.** One number on Home for whether today is on track: water, training, sleep and protein, averaged.
 - 🏆 **PR celebrations and level-ups.** Every PR fires a full-bleed one-liner, and levels get a cinematic screen. PR flags stay correct even when you edit or delete sets.
-- ❄️ **Winter Arc (Nov 1 – Dec 31).** A 61-day event with a seeded daily drill that ramps up and works around muscles you've already trained. A missed day becomes debt you owe back, with reserves to cover it. It adds weekly bosses, Trials, a wager, a frost map of all 61 days, and a Wrapped recap.
+- 🎨 **Your own anime character.** Pick the hair, eyes, face, outfit, gear, aura and place. It stands on Home, lifts beside you on Train, and the muscles you train are the ones that grow on it. Every level opens something new to wear.
 - 📅 **Full Month/Week/Day calendar.** Built on a unified tasks and events system: draw-to-create time blocks, recurring events, all-day and multi-day spans, layers, search, ICS export, and two-way Google Calendar sync.
 - ⚡ **XP and levels.** Every action earns XP, across 21 levels from Unranked to Zenith.
-- 🏆 **100 achievement badges** in 5 tiers (bronze → mythic), 19 of them mystery, all earned by real milestones.
+- 🏆 **83 achievement badges** in 5 tiers (bronze → mythic), 17 of them mystery, all earned by real milestones.
 - 🎁 **Reward Vault.** Unlock accent themes, avatar frames and titles as you level up.
 - 🏅 **Social leaderboard.** Follow friends by share code and compete on weekly discipline, streak and volume.
 - 💸 **Spending.** A war-chest budget by category, with quick logging from anywhere.
 - ⚡ **Quick-log button.** Beside the tabs on every screen: water in one tap, then a meal, sleep, a habit, an expense, a note, a voice entry or search.
-- 🖤 **Redline dark mode** by default (carbon black, hot red, volt for done, gold for records), with a one-tap light toggle.
+- 🖋️ **Drawn, not themed.** Ink lines, cel shading, speed lines and impact frames on every screen, by night or by day, with an anime opening that never keeps you waiting.
 - ☁️ **Optional cloud sync.** Backup with email-code login and auto-push on change, loaded only when you set it up.
 - 🔔 **Smart reminders.** Adaptive copy ("you're 700 ml behind") and native push on mobile.
 - 💾 **You own the data.** One-tap JSON backup and restore, plus an AES-encrypted export.
@@ -129,7 +129,7 @@ Every day ships with hand-picked exercises, sets, rep ranges and rest timers fro
 
 | | Module | What it tracks |
 |---|---|---|
-| 🏠 | **Home** | Discipline score, unified streak, today's training, water, sleep, Winter Arc drill, up-next |
+| 🏠 | **Home** | Discipline score, unified streak, your character, today's training, water, sleep, up-next |
 | ⚡ | **Train** | Session logger: targets, plates, warm-ups, rest timer, supersets, swaps, today-only changes, summary |
 | 🗂️ | **Past workouts** | Every session and its sets: edit, delete with undo, share |
 | 📋 | **Planner** | Build days, pick exercises, weekly schedule, training blocks, weekly muscle volume, switch plans |
@@ -143,9 +143,9 @@ Every day ships with hand-picked exercises, sets, rep ranges and rest timers fro
 | 🔥 | **Habits** | Trigger → action chains you keep unbroken |
 | ✅ | **Tasks** | List and kanban views with natural-language quick-add ("gym tomorrow 7am") |
 | 📅 | **Calendar** | Month/Week/Day views, events, discipline overlay, Google Calendar sync |
-| ❄️ | **Winter Arc** | Daily drill, reserves, bosses, frost map, chapters, badges |
+| 🎨 | **Your character** | The maker, a power chart from your lifetime sets, and what each level opens |
 | 💬 | **Motivation** | Swipeable quote deck by category: add, edit, favorite |
-| 🏆 | **Hall of Frame** | 100 achievements (19 mystery), with live progress on everything still locked |
+| 🏆 | **Hall of Frame** | 83 achievements (17 mystery), with live progress on everything still locked |
 | 🎁 | **Reward Vault** | Accent themes, avatar frames and titles |
 | 🏅 | **Leaderboard** | Friends by share code, weekly discipline and volume |
 | 📊 | **Stats** | Weekly review, year heatmap, photo timeline, efficiency, body composition |
@@ -168,7 +168,7 @@ npm run dev        # prints Local + Network URL
 On your phone (same Wi-Fi), open the **Network** URL.
 
 ```bash
-npm test           # node --test: Winter Arc logic, PR flags, gym grouping, muscle load
+npm test           # node --test: training logic, the character, dates, old databases and backups
 ```
 
 ```bash
@@ -208,7 +208,9 @@ Every write fires a small mutation bus. Auto-backup, the XP engine and the achie
 
 ## 🎬 The cinematic
 
-[`docs/cinematic.mp4`](docs/cinematic.mp4) is generated, not hand-edited. [`scripts/cinematic`](scripts/cinematic/) seeds six weeks of demo history in a throwaway browser and records a scripted walkthrough of the live app. It then synthesizes the soundtrack in code and composites captions and an end card. Re-run it after UI changes to keep the video current.
+[`docs/cinematic.mp4`](docs/cinematic.mp4) is generated, not hand-edited. [`scripts/cinematic`](scripts/cinematic/) seeds six weeks of demo history in a throwaway browser and records a scripted walkthrough of the live app. It then synthesizes the soundtrack in code and composites captions and an end card. This one was recorded before the anime redesign, so it shows the older look and the Winter Arc, which has since been taken out. The capture script still follows those older screens and needs new steps before the next recording.
+
+[![Zenith: cinematic walkthrough](docs/cinematic-preview.gif)](docs/cinematic.mp4)
 
 ## 🔒 Privacy
 

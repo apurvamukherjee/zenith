@@ -1,6 +1,9 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation, Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Bubble } from "./ui/Manga";
+import { Character, Scene } from "../features/character/Character";
+import { useCharacter } from "../features/character/useCharacter";
 import { Loading } from "./ui/Loading";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 
@@ -31,24 +34,22 @@ const ProfilePage = lazy(() => tabs.profile().then((m) => ({ default: m.ProfileP
 const HallOfFrame = lazy(() => import("../features/achievements/HallOfFrame").then((m) => ({ default: m.HallOfFrame })));
 const VaultPage = lazy(() => import("../features/vault/VaultPage").then((m) => ({ default: m.VaultPage })));
 const SettingsPage = lazy(() => import("../features/settings/SettingsPage").then((m) => ({ default: m.SettingsPage })));
+const CharacterPage = lazy(() => import("../features/character/CharacterPage").then((m) => ({ default: m.CharacterPage })));
 const QuickLogPage = lazy(() => import("../features/quick/QuickLogPage").then((m) => ({ default: m.QuickLogPage })));
 const LeaderboardPage = lazy(() => import("../features/leaderboard/LeaderboardPage").then((m) => ({ default: m.LeaderboardPage })));
-const ArcPage = lazy(() => import("../features/winterArc/ArcPage").then((m) => ({ default: m.ArcPage })));
 const TasksPage = lazy(() => import("../features/tasks/TasksPage").then((m) => ({ default: m.TasksPage })));
 
 const Fallback = <div style={{ display: "flex", justifyContent: "center", padding: 48 }}><Loading /></div>;
 
 function NotFound() {
+  const me = useCharacter();
   return (
-    <div className="z-page" style={{ paddingTop: 48 }}>
-      <div className="z-hero" style={{ textAlign: "center", padding: "36px 20px" }}>
-        <div className="z-aura z-aura--a" aria-hidden />
-        <div className="z-aura z-aura--b" aria-hidden />
-        <img src="/logo-mark.png" alt="" width={44} height={44} style={{ objectFit: "contain", marginBottom: 10, filter: "drop-shadow(0 0 14px var(--ember-glow))" }} />
-        <div className="display" style={{ fontSize: 64, fontWeight: 800, color: "var(--accent)", lineHeight: 1, letterSpacing: "-0.04em" }}>404</div>
-        <div style={{ fontSize: 15, color: "var(--ink-soft)", margin: "12px 0 22px" }}>There's no peak here. That path doesn't exist.</div>
-        <Link to="/" className="z-btn z-btn--solid">Back to Home</Link>
-      </div>
+    <div className="z-page z-lost">
+      <Scene id="stars" hour={0} className="z-lost__scene" />
+      <Character look={me.look} build={me.build} pose="crossed" mood="shock" crop="half" align="xMidYMax meet" className="z-lost__who" />
+      <b>404</b>
+      <Bubble>Nothing up here. This path doesn't exist.</Bubble>
+      <Link to="/" className="z-btn z-btn--solid">Back to Home</Link>
     </div>
   );
 }
@@ -86,10 +87,10 @@ export function AnimatedRoutes() {
           <Route path="hall" element={<HallOfFrame />} />
           <Route path="vault" element={<VaultPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="character" element={<CharacterPage />} />
           <Route path="quick" element={<QuickLogPage />} />
           <Route path="leaderboard" element={<LeaderboardPage />} />
           <Route path="tasks" element={<TasksPage />} />
-          <Route path="arc" element={<ArcPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

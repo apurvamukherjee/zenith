@@ -127,7 +127,7 @@ export function HistoryPage() {
           {bars && <Weeks bars={bars} />}
           {months.map(([month, list]) => (
             <section key={month}>
-              <div className="z-list-title"><span>{month}</span><span className="hx-count">{list.length}</span></div>
+              <div className="z-list-title is-spaced"><span>{month}</span><span className="hx-count">{list.length}</span></div>
               <ul className="hx-list">
                 {list.map((w) => (
                   <Workout key={w.session.id} w={w} open={open === w.session.id} onToggle={() => setOpen(open === w.session.id ? null : w.session.id!)}

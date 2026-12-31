@@ -72,7 +72,7 @@ export function QuickLog({ open, onClose }: { open: boolean; onClose: () => void
         </div>
         <div className="ql-grid">
           {ACTIONS.map((a) => (
-            <button key={a.label} type="button" onClick={() => pick(a)} style={{ "--c": a.c } as CSSProperties}><a.icon size={24} />{a.label}</button>
+            <button key={a.label} type="button" className="is-paint" onClick={() => pick(a)} style={{ "--c": a.c } as CSSProperties}><a.icon size={24} />{a.label}</button>
           ))}
         </div>
         <button type="button" className="ql-search" onClick={() => { onClose(); openSearch(); }}><TbSearch size={18} /> Search exercises, foods, pages</button>

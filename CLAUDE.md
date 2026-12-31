@@ -4,7 +4,8 @@
 
 **Zenith — "Own the peak."** A local-first personal tracker for a 22-year-old
 lifter/student in West Bengal. Tracks gym training, nutrition, sleep, water,
-study, and bike fuel in one app. Redline dark (carbon black + red) is the default.
+study, and bike fuel in one app. It's drawn like a Japanese anime: inked panels, cel shading, and a character the
+user makes who trains and levels up with them. Night (indigo) is the default theme.
 Phase 5 adds XP leveling + social leaderboard via Convex (migrated from
 Supabase in Phase 5.1). Phases 6–9 rebuilt the Calendar into a full
 Google-Calendar-style Month/Week/Day surface with a unified Tasks/Events
@@ -65,7 +66,7 @@ debounces a push → XP engine grants XP → achievement engine checks badges.
 | `/quick` | QuickLogPage | no |
 | `/leaderboard` | LeaderboardPage | no |
 | `/tasks` | TasksPage (Phase 6 — standalone task manager, shares tables with Calendar) | marked `tab:true` in `ROUTE_META` but not one of BottomNav's 5 slots |
-| `/arc` | ArcPage (Winter Arc — black-ice event page, see dedicated section) | no; Home shortcut through Jan 2027 |
+| `/character` | CharacterPage (make your character, power chart, unlock ladder) | no |
 
 Plus a `*` catch-all → 404 page (in `AnimatedRoutes.tsx`).
 
@@ -103,7 +104,7 @@ src/
     streak.utils.ts      Unified cross-module day streak
     todayScore.ts        Discipline score (water% + session + sleep + protein)
     dayScore.ts          Per-date + batch-per-month scores, deload detect
-    achievements.ts      69-badge registry + context builder + unlock engine
+    achievements.ts      83-badge registry + context builder + unlock engine
     routes.ts            Route registry + metaFor()
   hooks/
     useSettings.ts       Typed key/value settings + DEFAULTS
@@ -112,7 +113,7 @@ src/
     useBackClose.ts      Back button dismisses an overlay instead of navigating
   components/
     AppShell.tsx, AppBar.tsx, AnimatedRoutes.tsx, BottomNav.tsx
-    SplashScreen.tsx     Start-up sequence: shift lights, ridge trace, wordmark
+    Opening.tsx          The anime opening over the first screen; never waits on anything
     QuickLog.tsx         The sheet behind the dock's bolt button
     BodyMap.tsx          Anatomical front/back body map (heat, glow, entrance + flash animations),
                          MuscleGlyph (cropped single-muscle icon), MusclePicker / ExerciseMusclePicker
@@ -120,6 +121,7 @@ src/
     ColdIcon.tsx         Cold angular achievement glyph set (currentColor SVG)
     CoachMark.tsx        Multi-step tooltip component
     PageTransition.tsx, SectionTitle.tsx, MetricCard.tsx, AnimatedNumber.tsx
+    ui/Manga.tsx         Burst, SpeedLines, Sfx, Bubble, Stamp: the marks everything is dressed with
   features/
     dashboard/           Home: discipline ring, streak, hero card, quick-add
     gym/                 TrainPage (doing) + WorkoutPlanner (planning); see Training below
@@ -134,7 +136,9 @@ src/
     settings/            SettingsPage: profile+targets, appearance, reminders, sync, backup
     achievements/        Hall of Frame page + useAchievements (list + engine + unseen)
     glance/              Screenshot-friendly share card
-    onboarding/          3-screen first-launch flow
+    character/           Character + Scene (render), CharacterPage, Maker, PowerPanel, UnlockLadder,
+                          PlayerFace (avatar), useCharacter (the saved look, place and build)
+    onboarding/          First launch: pick a character, then it asks the questions
     reminders/           App-wide reminder engine (repeating) + per-event reminder sync (Phase 8) + settings card
     sync/                Convex cloud backup card (useSync.ts + SyncCard.tsx)
     review/              useWeeklyReview.ts (hook only, rendered in ProfilePage)
@@ -158,46 +162,65 @@ go looking:
 
 Two layers — both required when adding UI:
 
-1. **CSS variables** (`index.css`): `:root` = light, `[data-theme="dark"]` = Redline dark.
+1. **CSS variables** (`index.css`): `:root` = light, `[data-theme="dark"]` = night.
    Use `var(--accent)`, `var(--border)`, etc. in style props.
 2. **useTokens()** (`theme.ts` → `TOKENS`): concrete hexes for recharts `stroke`/`fill`
    and antd `<Progress strokeColor>`. CSS vars don't resolve in SVG attributes.
 
 Rule: style prop → CSS var. SVG/Progress attribute → `useTokens()`.
 
-### Redline design system (replaces the gothic skin)
+### Ink & sky (the anime look)
 
-- **Palette (dark):** carbon black `--bg #050506`, neutral graphite surfaces
-  (`--surface #101013`, `-2 #17171b`, `-3 #1f1f24`), `--border #232329`.
-  Redline red `--accent #ff2a3c`, ember orange `--teal #ff6a1f` (second stop
-  of heat gradients), `--gold #ffb02e`, and **volt** `--volt`/`--success
-  #c8ff2e` for done / win states. No warm tint on neutrals.
-- **Light theme:** `--accent`, `--gold`, `--teal`, `--volt` are dark enough to be
-  text (4.5:1). Rings, bars and day fills use `--gold-fill`, `--teal-fill` and
-  `--volt-fill` instead, or they go brown.
-- **Smallest text is 11px**, everywhere.
-- **Type:** Inter for body; **Archivo** (variable weight + width, one file in
-  `public/fonts/`) for all display text via `var(--font-display)`. Display
-  text runs condensed (`font-stretch` ~72–86%) and heavy (800–900); page
-  titles, hero titles and eyebrows are uppercase. Never hard-code a font name — use the var.
-- **Shape:** cards/tiles/lists 12px, buttons 9px, inputs 10px, chips/pills
-  6–8px. No new 20px+ radii.
-- **Density (compact):** page gutter 12px (`.z-page`, Home `.hb-page`),
-  8–9px gaps between blocks, tiles/heroes padded 10–13px, list rows 48px,
-  inputs 44px, dock 58px (`--nav-offset` 76px). Tap targets stay ≥36px.
-- **Signature mark:** a short slanted red slab (`skewX`) — on every section
-  eyebrow (`.z-section-title__eyebrow::before`), on the top edge of every
-  `<Hero>` (`.z-hero::before`, takes `--hc`), and as the active-tab bar in the
-  dock. Heroes carry a static diagonal speed-stripe texture.
-- Primary buttons (`.ant-btn-primary`, `.z-btn--solid`) are condensed caps
-  with a chamfered bottom-right corner (`clip-path`).
-- **HUD layer** (end of `ui.css`): neutral-ink corner brackets on tiles,
-  lists, agenda and move cards (`::before`/`::after`, so don't use those
-  pseudos on `.z-tile`/`.hb-tile`/`.z-list` for anything else), racing
-  chevrons top-right of a `<Hero>` with no `right` slot, a red rule under
-  every page title, and a faint drafting grid + red horizon on `.app-root`
-  (static paint; a wallpaper replaces it). Red stays a signal — brackets
-  are ink, not accent.
+Everything is drawn the way a page of manga or a TV anime frame is: a dark ink
+line round every shape, flat paint with one hard shadow, no glow and no blur.
+
+- **Night:** `--bg #181233`, surfaces `#271f4b / #31285c / #3d3370`, ink text
+  `#fbf8ff`, ink lines `--line #06030f`, accent `#ff4a5d`. **Day:** a printed
+  page: `--bg #dbe6fb`, white panels, `--line #17122b`, accent `#d4102c`.
+- **Ink:** `--panel` (2px line) + `--panel-r` (slightly uneven corners) +
+  `--drop` (a hard offset shadow). Heroes and big cards use a 2.5px line. Never
+  `box-shadow` with a blur, never a `drop-shadow` glow.
+- **Paint:** `--cel` is the light top and dark bottom band on anything pressable.
+- **Text or paint?** By day `--gold`, `--teal`, `--success` and `--info` are dark
+  enough to read as words. Where one fills a shape, use its `-fill` version, or
+  put the element in the "Paint" rule at the end of `index.css`, which swaps them
+  for everything inside. Icons on a painted chip are `--on-c`.
+- **Type:** `--font-title` Dela Gothic One (titles only, one weight: never bold
+  it), `--font-display` Archivo condensed for numbers, `--font-body` M PLUS 1.
+  White lettering on a picture or a hero gets an ink outline by text-shadow.
+- **Japanese is decoration, never the message.** Each route has one kanji stamp
+  (`ROUTE_META`), and sound effects (`Sfx`) are `aria-hidden`. The title font is
+  cut down to the characters the app uses: after adding one, run
+  `python3 scripts/subset-display-font.py <DelaGothicOne.ttf>` or it won't draw.
+- **Smallest text is 11px**, everywhere. Tap targets stay ≥36px.
+- **Density:** page gutter 12px, 8 to 10px between blocks, list rows 48px, inputs
+  44px, dock 58px (`--nav-offset` 76px).
+- **Motion:** things land with a snap, then hold still. Loops are transforms on
+  one group. `html[data-motion="reduce"]` and the OS setting stop all of it.
+
+### The character (`src/lib/character/`, `features/character/`)
+
+Original and drawn in code: `drawCharacter(look, { pose, mood, build, crop })`
+returns one SVG string, and `drawScene(id, hour)` the backdrop behind it. Nothing
+here is traced from, or named after, anyone else's character. Keep it that way:
+if a new part would be recognised from a show, change it.
+
+- **`Look` is ids, never markup.** `parseLook()` checks every field against
+  `POOLS`, so a hand-edited backup can't put anything into the SVG. Saved as JSON
+  in the `characterLook` setting (`characterPlace`, `characterLevelSeen` beside it).
+- **`catalog.ts`** lists every hair, outfit, colour and aura with the level that
+  opens it. Add an item there and its shape in `hair/head/body/gear.ts`; the
+  maker, the unlock ladder and the level-up screen pick it up.
+- **`progress.ts`**: lifetime sets per muscle → six body parts, graded E to S.
+  The part you train is the part that grows on the drawing (`buildFrom`).
+- **`lines.ts`**: what it says on Home and how it stands on Train. First person,
+  friendly, never a scolding, and under 64 characters to fit the bubble.
+- **`runner.ts`** is the small one that runs while something loads. The same
+  drawing is written into `index.html` at build time (`bootLoader()` in
+  `vite.config.ts`) so it shows before any script has run, in the character's own
+  colours (`lookCache.ts` keeps them in localStorage; Dexie is still the truth).
+- **`Opening.tsx`** plays over the app, not before it: about 1.2 s once a day,
+  0.4 s after that, a tap skips it. It must never hold the app back.
 
 ## Critical conventions
 
@@ -224,7 +247,8 @@ Rule: style prop → CSS var. SVG/Progress attribute → `useTokens()`.
 - Settings live in Dexie (`db.settings`), never localStorage. **One exception:**
   the resolved theme is mirrored to `localStorage["zenith-theme"]` purely as a
   first-paint cache (read by an inline script in `index.html` to kill the
-  dark→light flash on reload). Dexie remains the source of truth.
+  dark→light flash on reload), and so is the character for the opening
+  (`zenith:look`, `zenith:runner`). Dexie remains the source of truth.
 
 ## Known architectural decisions
 
@@ -255,7 +279,8 @@ Full instructions in `DEPLOYMENT.md`. Short version:
 ## Non-negotiables
 
 - Fully local-first: zero configuration required, cloud sync is additive.
-- Redline dark (carbon black + redline red) is the default and primary identity.
+- The anime look (Ink & sky) at night is the default and primary identity.
+- Every drawing is original. No existing anime, manga or game character, logo or signature look.
 - Brand: **Zenith**, **"Own the peak"**, **"by Apurva"** — keep all in sync.
 - Git: no `Co-Authored-By` or `Claude-Session` trailers in commit messages, and
   no AI attribution lines in PR titles or bodies. Commits are authored by Apurva alone.
@@ -905,38 +930,8 @@ own files.
   custom exercise swaps to `CustomExerciseForm` inside the same sheet — never
   stack a second sheet, the two `useBackClose` history entries unwind each other.
 
-## Winter Arc — Nov 1 → Dec 31 2026 event (schema v16, 2026-10)
+## Winter Arc (removed, 2026-12)
 
-A 61-day event ("the final 61") layered on top of everything else. Design
-rule from `docs/winter-arc/RESEARCH.md`: hardness lives in the work,
-forgiveness in the bookkeeping — first-miss handling, not difficulty, is
-what kills challenges. Dates are pinned to 2026 (`ARC_START`/`ARC_END`,
-`ARC_THEMES`) with `ponytail:` comments; test any of it with the dev-only
-`?now=2026-11-10T08:00` fake clock (`lib/devClock.ts`, `?now=off` clears).
-
-- **Pure logic, all tested** (`node --test src/lib/*.test.ts`):
-  `lib/winterArc.ts` (seeded daily drill that ramps, dodges trained muscles,
-  carries capped debt; phases; `settle()` into repaired/reserve/scar;
-  `formatFor()` EMOM/20-10/ladder rotation), `lib/arcCalendar.ts` (themed
-  Kolkata days, 9 Sunday chapters, Dec 1 Second Wind, Gauntlet, frost
-  states, badge facts), `lib/arcBosses.ts` (weekly bosses, Trials, Wraith,
-  wager, Murph, seeded deck), `lib/arcChecklist.ts`, `lib/arcVoice.ts`
-  (push tiers, comeback mornings, quiet hours, tone ceiling), `lib/arcWrapped.ts`.
-- **Data**: `db.arcDays` (v16) — one row per covered day, kind
-  `done | repaired | reserve | exempt`; a day with no row is owed (inside
-  the open missed streak) or a scar. Everything else is `settings` keys
-  prefixed `arc*` (joined date, reserves, vow, rules, gate later/skip,
-  readiness, exam window, boss/trial scores, wager, Murph).
-- **UI** (`features/winterArc/`): `ArcDrillCard` (Home + /arc, `gate={false}`
-  on the page), `ArcGate` (holds Home until the drill is handled),
-  `ArcChecklist`, `ArcBossPanel`/`ArcBossSheet` (`BossTimer` also drives
-  the drill's EMOM/interval timer), `VowSheet`, `ArcSafety`, `ArcWrapped`,
-  `ArcAfter` (post-arc card through January), `ArcPage` + `arcPage.css`
-  (always black ice: sticky snow/frost sky, frost map, chapters, badges,
-  rule explainer). Pushes run app-wide via `useArcVoice`; kept days sync to
-  Convex `convex/arc.ts` when configured (the social board is parked).
-- **XP**: drill and full checklist at 1.5×, +15 comeback on the first drill
-  after a miss, boss/Trials/wager grants — all through `useXPEngine`.
-- **Gotcha**: a live query keyed on optional data must tell "loading" from
-  "empty" (`?? null`, not `?? ""`) — the rest-day drill card sat on its
-  loading shell because both keyed to `""`.
+The Nov 1 to Dec 31 2026 event is over and out of the app. `db.arcDays` and the
+`arc*` settings stay in the schema and in backups so nobody loses what they
+logged; nothing reads them. Don't drop the table: Dexie would delete the rows.

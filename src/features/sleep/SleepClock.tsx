@@ -44,19 +44,20 @@ export function SleepClock({ sleepAt, wakeAt, reduced, children }: {
             <stop offset="100%" style={{ stopColor: "var(--gold)" }} />
           </linearGradient>
         </defs>
-        <circle cx={c} cy={c} r={r} fill="none" strokeWidth={12} style={{ stroke: "color-mix(in srgb, var(--gold) 10%, transparent)" }} />
+        <circle cx={c} cy={c} r={r} strokeWidth={16} style={{ stroke: "var(--line)", fill: "var(--surface)" }} />
+        <circle cx={c} cy={c} r={r} fill="none" strokeWidth={11} style={{ stroke: "var(--surface-3)" }} />
         {Array.from({ length: 24 }, (_, h) => {
           const [x1, y1] = pt(h * 60, r - 12);
-          const [x2, y2] = pt(h * 60, r - (h % 6 === 0 ? 19 : 15));
+          const [x2, y2] = pt(h * 60, r - (h % 6 === 0 ? 17 : 14));
           return <line key={h} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={h % 6 === 0 ? 1.6 : 1} style={{ stroke: "color-mix(in srgb, var(--ink) 28%, transparent)" }} />;
         })}
         {[0, 6, 12, 18].map((h) => {
-          const [x, y] = pt(h * 60, r - 28);
-          return <text key={h} x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" style={{ fill: "var(--ink-soft)" }}>{h === 0 ? "00" : h}</text>;
+          const [x, y] = pt(h * 60, r - 26);
+          return <text key={h} x={x} y={y + 4} textAnchor="middle" fontSize="10" fontWeight="800" style={{ fill: "var(--ink-soft)" }}>{h === 0 ? "00" : h}</text>;
         })}
         {has && (
-          <motion.path d={arc} fill="none" strokeWidth={12} strokeLinecap="round"
-            style={{ stroke: `url(#${uid}-g)`, filter: "drop-shadow(0 0 5px color-mix(in srgb, var(--gold) 60%, transparent))" }}
+          <motion.path d={arc} fill="none" strokeWidth={11}
+            style={{ stroke: `url(#${uid}-g)` }}
             initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
             transition={{ type: "spring", stiffness: 40, damping: 14, delay: 0.2 }} />
         )}

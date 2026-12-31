@@ -67,27 +67,11 @@ export const DEFAULTS = {
   equippedAccent: "gothic-red", // accent theme id from lib/rewardVault.ts — always unlocked
   equippedFrame: "",            // avatar frame id, "" = no ring
   equippedTitle: "",            // level name, "" = derive from current level
-  arcJoined: "",          // YYYY-MM-DD you joined the Winter Arc, "" = not in
-  arcReserves: 3,         // Emergency Reserves for the whole arc; 0 = Black Ice mode
-  remArc: 1,              // 1 = Winter Arc drill pushes (escalate through the day)
-  arcTone: 3,             // tone ceiling 0 Coach · 1 Nag · 2 Roast · 3 Savage
-  arcProfanity: 0,        // 1 = last push of the day is the unhinged, swearing one
-  arcGateLater: "",       // "YYYY-MM-DD|H" — Arc Gate dismissed with "Later today" at hour H
-  arcSkipped: "",         // YYYY-MM-DD skipped via the gate (still a miss; silences that day's pushes)
-  arcIfThen: "",          // if-then plan typed when skipping, quoted back the next morning
-  arcVow: "",             // JSON Vow (lib/arcChecklist) — goal, when, where, if-then, signedAt
-  arcVowRuleId: 0,        // recurringRules row that blocks the drill on the calendar at the vowed time
-  arcRules: "",           // comma-separated Cold Rule ids (max 3)
-  arcTicks: "",           // JSON { date: ruleId[] } for manual Cold Rules
-  arcExamUntil: "",       // YYYY-MM-DD Exam Mode runs through (armed a week at a time)
-  arcMilestones: "",      // comma-separated kept-day milestones already celebrated
-  arcTrials: "",          // JSON { "1" | "2" | "3": TrialScore } — Day 1 / 31 / 60 battery
-  arcBossScores: "",      // JSON { bossId: score }
-  arcMurph: "",           // Murph tier finished on Dec 31 ("half" | "intermediate" | "full")
-  arcWager: "",           // JSON Wager on the current chapter, "" = none running
-  arcWagerLog: "",        // comma-separated "chapter:won|lost"
-  arcAfter: "",           // Jan 1 handoff: "keep" (5-min drill habit) | "off", "" = not chosen yet
-  arcReadiness: "",       // "YYYY-MM-DD|fine|sore|wrecked" — today's readiness tap
+  // Your character. The look is JSON checked by lib/character/look.ts on every
+  // read; "" = never opened the maker, so Home still offers it.
+  characterLook: "",
+  characterPlace: "sky",        // backdrop id from lib/character/scenes.ts
+  characterLevelSeen: 0,        // unlocks up to this level have been looked at
 };
 export type SettingKey = keyof typeof DEFAULTS;
 

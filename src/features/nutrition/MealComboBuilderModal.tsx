@@ -52,7 +52,7 @@ export function MealComboBuilderModal({ open, onClose }: Props) {
             { label: "Snack", value: "snack" },
           ]} />
 
-        <div style={{ background: "var(--bg)", borderRadius: 12, padding: 10, border: "1px solid var(--border)" }}>
+        <div style={{ background: "var(--bg)", borderRadius: "var(--panel-r)", padding: 10, border: "var(--panel)" }}>
           {items.length === 0 ? (
             <Empty description="No foods yet" styles={{ image: { height: 40 } }} />
           ) : (

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Modal, App } from "antd";
 import { SmartInputNumber } from "../../components/SmartInputNumber";
@@ -35,30 +35,30 @@ export function QuickLogPage() {
 
   const actions: Array<{
     key: string; label: string; hint: string;
-    icon: typeof TbDroplet; grad: string; onClick: () => void;
+    icon: typeof TbDroplet; color: string; onClick: () => void;
   }> = [
     {
       key: "water", label: "Water", hint: `Goal ${(waterGoal / 1000).toFixed(1)}L`,
       icon: TbDroplet,
-      grad: "linear-gradient(135deg,#0f2a34 0%,#1a5e6a 100%)",
+      color: "#6fcbff",
       onClick: () => { hapticLight(); setWaterOpen(true); },
     },
     {
       key: "meal", label: "Meal", hint: "Log food",
       icon: TbMeat,
-      grad: "linear-gradient(135deg,#3a0b12 0%,#8a1c2a 100%)",
+      color: "#ff9550",
       onClick: () => { hapticLight(); navigate("/nutrition"); },
     },
     {
       key: "set", label: "Set", hint: "Log a workout set",
       icon: TbBarbell,
-      grad: "linear-gradient(135deg,#0d0709 0%,#3f0b15 100%)",
+      color: "#ff6b7a",
       onClick: () => { hapticLight(); navigate("/workout"); },
     },
     {
       key: "sleep", label: "Sleep", hint: "Log last night",
       icon: TbMoon,
-      grad: "linear-gradient(135deg,#0c1224 0%,#2a2160 100%)",
+      color: "#ffcb45",
       onClick: () => { hapticLight(); navigate("/sleep"); },
     },
   ];
@@ -81,12 +81,12 @@ export function QuickLogPage() {
             transition={{ delay: i * 0.04 }}
             whileTap={{ scale: 0.96 }}
             className="ql-tile"
-            style={{ background: a.grad }}
+            style={{ "--c": a.color } as CSSProperties}
           >
             <span className="ql-tile__icon"><a.icon size={28} /></span>
             <div style={{ marginTop: "auto" }}>
-              <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 0.3 }}>{a.label}</div>
-              <div style={{ fontSize: 12, opacity: 0.75, fontWeight: 600 }}>{a.hint}</div>
+              <div className="ql-tile__label">{a.label}</div>
+              <div className="ql-tile__hint">{a.hint}</div>
             </div>
           </motion.button>
         ))}

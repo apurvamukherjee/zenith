@@ -18,7 +18,7 @@ export function Skeleton({ height = 16, width = "100%", radius = 6, style }: Pro
         // UI #2 — red-tinted shimmer instead of the old grey. Even loading
         // states match the theme. `var(--ember-inner)` sits between the
         // two surface tones so the wave still reads on both light + dark.
-        background: "linear-gradient(90deg, var(--surface) 0%, var(--ember-inner) 50%, var(--surface) 100%)",
+        background: "linear-gradient(90deg, var(--surface) 0 35%, var(--surface-3) 35% 65%, var(--surface) 65%)",
         backgroundSize: "200% 100%",
         animation: "zenith-shimmer 1.6s linear infinite",
         ...style,

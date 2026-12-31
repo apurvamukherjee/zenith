@@ -3,28 +3,26 @@ import { computeScoresForMonth } from "./dayScore";
 import { computeUnifiedStreak } from "./streak.utils";
 import { volumeLoad } from "./workout.utils";
 import type { GlyphName } from "../components/ColdIcon";
-import { arcBadgeFacts, type ArcBadgeFacts } from "./arcCalendar";
-import { wraithHp, parseJson, type TrialScore } from "./arcBosses";
 
 // ---- Tiers ---------------------------------------------------------------
 export type Tier = "bronze" | "silver" | "gold" | "platinum" | "mythic";
 export const TIER_RANK: Record<Tier, number> = { bronze: 1, silver: 2, gold: 3, platinum: 4, mythic: 5 };
 
 export const TIER_META: Record<Tier, { label: string; grad: string; ring: string; glow: string }> = {
-  bronze:   { label: "Bronze",   grad: "linear-gradient(135deg,#7a5230,#c98a4b)", ring: "#c98a4b", glow: "rgba(201,138,75,0.45)" },
-  silver:   { label: "Silver",   grad: "linear-gradient(135deg,#727d86,#cdd6dd)", ring: "#cdd6dd", glow: "rgba(205,214,221,0.40)" },
-  gold:     { label: "Gold",     grad: "linear-gradient(135deg,#b8860b,#ffd76b)", ring: "#ffd76b", glow: "rgba(255,215,107,0.50)" },
-  platinum: { label: "Iron",     grad: "linear-gradient(135deg,#4a4550,#a8a2b0)", ring: "#a8a2b0", glow: "rgba(168,162,176,0.45)" },
-  mythic:   { label: "Mythic",   grad: "linear-gradient(135deg,#1a0509,#6e0f1c 55%,#ff2740)", ring: "#ff2740", glow: "rgba(216,31,52,0.60)" },
+  bronze:   { label: "Bronze",   grad: "linear-gradient(118deg,#eab878 0 28%,#c98a4b 28% 66%,#8a552a 66%)", ring: "#c98a4b", glow: "rgba(201,138,75,0.45)" },
+  silver:   { label: "Silver",   grad: "linear-gradient(118deg,#ffffff 0 28%,#c3ced9 28% 66%,#8494a6 66%)", ring: "#cdd6dd", glow: "rgba(205,214,221,0.40)" },
+  gold:     { label: "Gold",     grad: "linear-gradient(118deg,#fff3b8 0 28%,#ffcb2e 28% 66%,#d98a10 66%)", ring: "#ffd76b", glow: "rgba(255,215,107,0.50)" },
+  platinum: { label: "Iron",     grad: "linear-gradient(118deg,#c9c2dc 0 28%,#8f86ab 28% 66%,#5c5478 66%)", ring: "#a8a2b0", glow: "rgba(168,162,176,0.45)" },
+  mythic:   { label: "Mythic",   grad: "linear-gradient(118deg,#ff9a8a 0 28%,#ff4a5d 28% 66%,#a8123f 66%)", ring: "#ff4a5d", glow: "rgba(255,74,93,0.60)" },
 };
 
 export type AchGroup =
   | "streak" | "iron" | "discipline" | "water" | "sleep" | "mind"
-  | "road" | "table" | "body" | "winter" | "mystery";
+  | "road" | "table" | "body" | "mystery";
 export const GROUP_LABEL: Record<AchGroup, string> = {
   streak: "The Streak", iron: "Iron", discipline: "Discipline", water: "Water",
   sleep: "Sleep", mind: "The Mind", road: "The Road", table: "The Table",
-  body: "The Body", winter: "Winter Arc", mystery: "Mystery",
+  body: "The Body", mystery: "Mystery",
 };
 
 // ---- Context -------------------------------------------------------------
@@ -71,8 +69,6 @@ export interface AchievementContext {
   bestWaterStreak: number;        // longest consecutive days hitting water goal
   hasSpeedSession: boolean;       // any session: all planned sets done in <30min with ≥12 sets
   reflectiveYears: number;        // count of distinct palindrome years collected
-  arc: ArcBadgeFacts;
-  arcFights: { pushupBest: number; wraithSlain: boolean; murph: string };
 }
 
 // Longest consecutive-day run in a set of YYYY-MM-DD dates.
@@ -109,15 +105,6 @@ export async function buildContext(waterGoal: number, proteinTarget: number): Pr
       db.settings.get("eggReflective"),
     ]);
   const items = await db.studyItems.toArray();
-  const [arcRows, arcJoined, arcReserves, arcTrials, arcBosses, arcMurph] = await Promise.all([
-    db.arcDays.toArray(), db.settings.get("arcJoined"), db.settings.get("arcReserves"),
-    db.settings.get("arcTrials"), db.settings.get("arcBossScores"), db.settings.get("arcMurph"),
-  ]);
-  const arc = arcBadgeFacts(arcRows, String(arcJoined?.value ?? ""), Number(arcReserves?.value ?? 3));
-  const trialScores = Object.values(parseJson<Record<string, TrialScore>>(String(arcTrials?.value ?? ""), {}));
-  const bossScores = parseJson<Record<string, number>>(String(arcBosses?.value ?? ""), {});
-  const murph = String(arcMurph?.value ?? "");
-
   // Union of all active dates → best overall streak + distinct active days.
   const active = new Set<string>();
   for (const s of sets) active.add(s.date);
@@ -237,12 +224,6 @@ export async function buildContext(waterGoal: number, proteinTarget: number): Pr
     bestWaterStreak,
     hasSpeedSession,
     reflectiveYears,
-    arc,
-    arcFights: {
-      pushupBest: Math.max(0, ...trialScores.map((t) => t.pushups), bossScores["pushup-max-2"] ?? 0),
-      wraithSlain: !!arcJoined?.value && wraithHp(arc.kept, Object.keys(bossScores).length + (murph ? 1 : 0), arc.scars) === 0,
-      murph,
-    },
   };
 }
 
@@ -381,32 +362,12 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "time_symmetrist", name: "Time Symmetrist", desc: "Palindrome badges across 3 different years.", hint: "Hidden objective.", teaser: "Collect palindromes across the years.", mystery: true, tier: "platinum", group: "mystery", glyph: "prism", progress: thr((c) => c.reflectiveYears, 3, "years") },
   { id: "the_archivist", name: "The Archivist", desc: "10 cloud backups. Your data outlives your device.", hint: "Back up consistently.", mystery: false, tier: "silver", group: "road", glyph: "monolith", progress: thr((c) => c.backupCount, 10, "") },
 
-  // ---- Winter Arc 2026 (seasonal — outside the Completionist count) ----
-  { id: "arc_first_frost", name: "First Frost", desc: "First Winter Arc drill cleared.", hint: "Clear an arc drill.", tier: "bronze", group: "winter", glyph: "glacier", progress: thr((c) => c.arc.kept, 1) },
-  { id: "arc_got_back_up", name: "Got Back Up", desc: "Missed one. Came back the next time anyway.", hint: "Clear a drill after a miss.", tier: "bronze", group: "winter", glyph: "chain", progress: thr((c) => c.arc.comebacks, 1) },
-  { id: "arc_debt_collector", name: "Debt Collector", desc: "Paid back a two-day debt in one go.", hint: "Clear a drill carrying 2 days of debt.", tier: "silver", group: "winter", glyph: "anvil", progress: flag((c) => c.arc.clearedTwoDayDebt, "Clear a 2-day debt") },
-  { id: "arc_lights_out", name: "Lights Out", desc: "Kali Puja drill, done before the lamps.", hint: "Clear the Nov 8 drill before 6pm.", tier: "silver", group: "winter", glyph: "eclipse", progress: flag((c) => c.arc.lightsOut, "Nov 8, before 6pm") },
-  { id: "arc_gauntlet", name: "Gauntlet Survivor", desc: "Kept the arc through Kali Puja, Bhai Phonta and Jagaddhatri.", hint: "Keep 9 of the 12 days Nov 8–19.", tier: "gold", group: "winter", glyph: "gauntlet", progress: thr((c) => c.arc.gauntlet, 9, "d") },
-  { id: "arc_halfway", name: "Halfway Frozen", desc: "Thirty arc days kept.", hint: "Keep 30 arc days.", tier: "silver", group: "winter", glyph: "glacier", progress: thr((c) => c.arc.kept, 30, "d") },
-  { id: "arc_second_wind", name: "Second Wind", desc: "Opened Phase 2 on Dec 1 with a drill.", hint: "Clear the Dec 1 drill.", tier: "bronze", group: "winter", glyph: "wave", progress: flag((c) => c.arc.secondWind, "Dec 1") },
-  { id: "arc_park_street", name: "Park Street Pump", desc: "Christmas drill, done before going out.", hint: "Clear the Dec 25 drill.", tier: "silver", group: "winter", glyph: "flame", progress: flag((c) => c.arc.parkStreet, "Dec 25") },
-  { id: "arc_frostbite", name: "Frostbite", desc: "All of December — no misses.", hint: "Every December day done or paused.", tier: "gold", group: "winter", glyph: "crosshair", progress: flag((c) => c.arc.decemberClean, "All 31 Dec days") },
-  { id: "arc_close", name: "Close the Arc", desc: "Dec 31 drill done before the year ran out.", hint: "Clear the Dec 31 drill.", tier: "gold", group: "winter", glyph: "peak", progress: flag((c) => c.arc.closed, "Dec 31") },
-  { id: "arc_untouched", name: "Untouched Reserves", desc: "Finished the arc without spending a reserve.", hint: "Finish with all reserves.", tier: "gold", group: "winter", glyph: "diamond", progress: flag((c) => c.arc.closed && !c.arc.blackIce && c.arc.reservesUsed === 0, "Finish with 0 spent") },
-  { id: "arc_whole_winter", name: "Survived the Winter", desc: "All 61 days kept, repaired or paused.", hint: "Cover every day Nov 1 → Dec 31.", tier: "mythic", group: "winter", glyph: "monolith", progress: flag((c) => c.arc.wholeWinter, "61 / 61") },
-  { id: "arc_forty_club", name: "40 Club", desc: "Forty strict push-ups in one set.", hint: "Hit 40 in a Trials or the push-up max boss.", tier: "gold", group: "winter", glyph: "bar", progress: thr((c) => c.arcFights.pushupBest, 40) },
-  { id: "arc_wraith", name: "Wraith Slayer", desc: "Brought the Winter Wraith to zero.", hint: "Keep days and clear bosses until the Wraith falls.", tier: "platinum", group: "winter", glyph: "fang", progress: flag((c) => c.arcFights.wraithSlain, "Wraith at 0 HP") },
-  { id: "arc_murph", name: "Hostel Murph", desc: "Closed the arc with Murph on Dec 31.", hint: "Finish any Murph tier on Dec 31.", tier: "gold", group: "winter", glyph: "monolith", progress: flag((c) => !!c.arcFights.murph, "Dec 31") },
-  { id: "arc_black_ice", name: "Black Ice", desc: "Finished the arc with zero reserves, by choice.", hint: "Hidden objective.", teaser: "Some people turn the safety off.", mystery: true, tier: "mythic", group: "winter", glyph: "prism", progress: flag((c) => c.arc.closed && c.arc.blackIce, "???") },
-  { id: "arc_untouchable", name: "Untouchable", desc: "Finished the arc without a single scar.", hint: "Hidden objective.", teaser: "Leave no marks.", mystery: true, tier: "platinum", group: "winter", glyph: "cracked-crown", progress: flag((c) => c.arc.closed && c.arc.scars === 0, "???") },
-
   { id: "completionist", name: "The Completionist", desc: "Every other badge, claimed.", hint: "Hidden objective.", teaser: "There's always one more.", mystery: true, tier: "mythic", group: "mystery", glyph: "prism", progress: flag(() => false, "???") },
 ];
 
 export const ACHIEVEMENT_COUNT = ACHIEVEMENTS.length;
 export const MYSTERY_COUNT = ACHIEVEMENTS.filter((a) => a.mystery).length;
-// Seasonal badges can't stay winnable forever, so they never gate Completionist.
-const countsForCompletionist = (a: AchievementDef) => !a.mystery && a.group !== "winter";
+const countsForCompletionist = (a: AchievementDef) => !a.mystery;
 const NON_MYSTERY_COUNT = ACHIEVEMENTS.filter(countsForCompletionist).length;
 
 export function defById(id: string): AchievementDef | undefined {

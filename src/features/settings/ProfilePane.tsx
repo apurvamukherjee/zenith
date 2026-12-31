@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import { App, Avatar, Select } from "antd";
+import { App, Select } from "antd";
 import { motion } from "framer-motion";
 import { TbCamera, TbUser, TbCake, TbCrown, TbTrash } from "react-icons/tb";
-import { AvatarFrame } from "../../components/AvatarFrame";
+import { PlayerFace } from "../character/PlayerFace";
 import { Hero } from "../../components/ui/Hero";
 import { ListGroup, ListRow } from "../../components/ui/List";
 import { useSetting, setSetting } from "../../hooks/useSettings";
@@ -20,7 +20,6 @@ export function ProfilePane() {
   const storedName = String(useSetting("name"));
   const [name, setName] = useDraft(storedName);
   const pic = String(useSetting("profilePic"));
-  const frame = String(useSetting("equippedFrame"));
   const birthday = String(useSetting("birthday") ?? "");
   const { level } = useXP();
   const title = useEquippedTitle();
@@ -52,9 +51,7 @@ export function ProfilePane() {
       <Hero className="zs-idhero">
         <motion.button type="button" className="zs-idhero__avatar" data-row="photo" whileTap={{ scale: 0.94 }}
           onClick={() => picRef.current?.click()} aria-label="Change profile picture">
-          <AvatarFrame frameId={frame}>
-            <Avatar size={92} src={pic || undefined} className="avatar-grad">{storedName.charAt(0)}</Avatar>
-          </AvatarFrame>
+          <PlayerFace size={96} mood="grin" />
           <span className="zs-idhero__cam"><TbCamera size={16} /></span>
         </motion.button>
         <div className="zs-idhero__name display">{storedName}</div>

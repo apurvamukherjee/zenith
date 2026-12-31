@@ -1,17 +1,22 @@
 import type { ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import { metaFor } from "../lib/routes";
+import { Stamp } from "./ui/Manga";
 
-// The large page title used across every feature page. The eyebrow is set in
-// condensed Archivo via `.gothic-eyebrow` (Redline type system) — so each page
-// carries the same voice forward. Sticky + glass so it stays as context
-// while the page scrolls under it; AppBar fades in a small copy once it's gone.
+// The page title on every feature page: the page's red seal, a caption, and
+// the name in the poster face.
 export function SectionTitle({ eyebrow, title, right }: {
   eyebrow?: string; title: string; right?: ReactNode;
 }) {
+  const { kanji } = metaFor(useLocation().pathname);
   return (
     <div className="z-section-title">
-      <div style={{ minWidth: 0 }}>
-        {eyebrow && <div className="gothic-eyebrow z-section-title__eyebrow">{eyebrow}</div>}
-        <h2 className="display">{title}</h2>
+      <div className="z-section-title__name">
+        {kanji && <Stamp>{kanji}</Stamp>}
+        <div style={{ minWidth: 0 }}>
+          {eyebrow && <span className="z-section-title__eyebrow">{eyebrow}</span>}
+          <h2>{title}</h2>
+        </div>
       </div>
       {right && <div className="z-section-title__right">{right}</div>}
     </div>

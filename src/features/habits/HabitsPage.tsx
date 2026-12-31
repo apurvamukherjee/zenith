@@ -148,8 +148,8 @@ function AddHabitSheet({ open, onClose }: { open: boolean; onClose: () => void }
                 <button key={name} onClick={() => setIcon(name)} aria-label={name}
                   style={{
                     width: 38, height: 38, borderRadius: 10, cursor: "pointer",
-                    border: `1.5px solid ${active ? "var(--accent)" : "var(--border)"}`,
-                    background: active ? "rgba(255,39,64,0.12)" : "transparent",
+                    border: `1.5px solid ${active ? "var(--accent)" : "var(--line)"}`,
+                    background: active ? "var(--ember-inner)" : "transparent",
                     display: "flex", alignItems: "center", justifyContent: "center",
                   }}>
                   <Icon size={18} style={{ color: active ? "var(--accent)" : "var(--ink-soft)" }} />

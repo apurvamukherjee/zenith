@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
-import { TbArrowsRightLeft, TbCheck, TbFlameFilled, TbLock, TbPlayerPauseFilled, TbPlayerPlayFilled, TbSkull, TbX } from "react-icons/tb";
+import { TbArrowsRightLeft, TbCheck, TbFlameFilled, TbLock, TbPlayerPauseFilled, TbPlayerPlayFilled, TbX } from "react-icons/tb";
 import { useBackClose } from "../../hooks/useBackClose";
 import { useLockScroll } from "../../hooks/useLockScroll";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
@@ -18,6 +18,9 @@ import { MIN_ASSIST, weightUnit } from "./SetSheet";
 import { MoveTag, needsWeight, useSetDraft } from "./Cockpit";
 import { EffortPick } from "./EffortPick";
 import { lastLogged, ShiftLights } from "./RestDock";
+import { SpeedLines } from "../../components/ui/Manga";
+import { Character } from "../character/Character";
+import { useCharacter } from "../character/useCharacter";
 
 // Shown once, full-screen, every time focus mode is entered: a deliberate
 // "sign the contract" tap before anything else is reachable. Random pick per
@@ -61,6 +64,12 @@ function Gate({ icon, eyebrow, quote, note, action, secondary }: {
       {secondary}
     </div>
   );
+}
+
+/** Your character, staring you down. */
+function Eyes() {
+  const { look } = useCharacter();
+  return <div className="fm-eyes" aria-hidden><SpeedLines color="#fff" opacity={0.35} /><Character look={look} crop="eyes" mood="fired" aura={false} align="xMidYMid slice" /></div>;
 }
 
 function SetView({ w, actions }: { w: LoadedWorkout; actions: WorkoutActions & object }) {
@@ -171,7 +180,7 @@ export function FocusMode({ w, actions, onClose }: { w: LoadedWorkout; actions: 
         <button type="button" className="z-iconbtn" onClick={leave} aria-label="Exit focus mode"><TbX size={24} /></button>
       </header>
       {!locked ? (
-        <Gate icon={<TbSkull size={38} />} eyebrow={`Focus mode · ${w.day.name}`} quote={lockInQuote}
+        <Gate icon={<Eyes />} eyebrow={`Focus mode · ${w.day.name}`} quote={lockInQuote}
           action={<button type="button" className="z-go" onClick={() => { setLocked(true); hapticMedium(); }}><TbLock size={19} /> Lock in</button>} />
       ) : quitting ? (
         <Gate eyebrow="Wait." quote={quitQuote} note={`${w.totalSets - w.doneSets} sets left. Still leaving?`}

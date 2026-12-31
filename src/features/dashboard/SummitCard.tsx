@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { TbFlame, TbSnowflake, TbCheck } from "react-icons/tb";
 import { AnimatedNumber } from "../../components/AnimatedNumber";
 import { SisyphusOverlay } from "../../components/SisyphusOverlay";
-import { useXP } from "../../hooks/useXP";
 import { hapticSuccess } from "../../lib/haptics";
 import { playBellDing } from "../../lib/audio";
 import { Hero } from "../../components/ui/Hero";
@@ -19,7 +18,7 @@ export interface Pillar {
 }
 
 const COLOR: Record<Pillar["key"], string> = {
-  water: "var(--info)", protein: "var(--teal-fill)", train: "var(--accent)", sleep: "var(--gold-fill)",
+  water: "var(--info-fill)", protein: "var(--teal-fill)", train: "var(--accent)", sleep: "var(--gold-fill)",
 };
 
 const MILESTONES = [3, 7, 14, 21, 30, 50, 75, 100, 150, 200, 365, 500, 1000];
@@ -28,15 +27,15 @@ const WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 // One ring, four quarter segments — the composite stays legible without
 // four concentric rings fighting for attention.
 const SIZE = 148;
-const STROKE = 11;
+const STROKE = 13;
 const C = SIZE / 2;
-const R = C - 12 - STROKE / 2; // inner room for the tick orbit outside the ring
+const R = C - 7 - STROKE / 2; // room for the hold-to-reveal ring outside
 const SPAN = 78; // degrees per segment; the rest of each quarter is the gap
-const pt = (deg: number) => {
+const pt = (deg: number, r: number) => {
   const t = (deg * Math.PI) / 180;
-  return `${(C + R * Math.sin(t)).toFixed(2)} ${(C - R * Math.cos(t)).toFixed(2)}`;
+  return `${(C + r * Math.sin(t)).toFixed(2)} ${(C - r * Math.cos(t)).toFixed(2)}`;
 };
-const arc = (a0: number) => `M ${pt(a0)} A ${R} ${R} 0 0 1 ${pt(a0 + SPAN)}`;
+const arc = (a0: number, r = R) => `M ${pt(a0, r)} A ${r} ${r} 0 0 1 ${pt(a0 + SPAN, r)}`;
 const draw = (delay: number) => ({ type: "spring" as const, stiffness: 38, damping: 13, delay });
 
 interface Props {
@@ -104,7 +103,7 @@ export function SummitCard({ score, pillars, streak, freezeAvailable, week, urge
   }, [urgent, reduced]);
 
   return (
-    <Hero eyebrow="Today's summit" className={`hb-summit ${tone}`} right={<LevelChip />}>
+    <Hero eyebrow="Today's summit" className={`hb-summit ${tone}`} right={<span className="z-pill hb-status">{status}</span>}>
       <div className="hb-summit__body">
         <div
           className="hb-dial"
@@ -119,9 +118,7 @@ export function SummitCard({ score, pillars, streak, freezeAvailable, week, urge
             animate={reduced ? {} : critical ? { x: [0, -3, 3, -2, 2, 0] } : urgent ? { scale: [1, 1.03, 1] } : {}}
             transition={critical ? { duration: 0.6, repeat: Infinity, repeatDelay: 1.2 } : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           >
-            <div className="hb-dial__glow" aria-hidden />
             <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden className="hb-dial__svg">
-              <circle className="hb-dial__ticks" cx={C} cy={C} r={C - 3} fill="none" strokeWidth="2" strokeDasharray="1.2 6.1" />
               {pressPct > 0 && (
                 <circle cx={C} cy={C} r={C - 3} fill="none" strokeWidth="2.5" className="hb-dial__press"
                   strokeDasharray={2 * Math.PI * (C - 3)} strokeDashoffset={2 * Math.PI * (C - 3) * (1 - pressPct)}
@@ -129,7 +126,7 @@ export function SummitCard({ score, pillars, streak, freezeAvailable, week, urge
               )}
               {pillars.map((p, i) => {
                 const pct = Math.max(0, Math.min(100, p.pct)) / 100;
-                const d = arc(i * 90 + (90 - SPAN) / 2);
+                const a0 = i * 90 + (90 - SPAN) / 2, d = arc(a0);
                 const motionProps = {
                   initial: reduced ? false : { pathLength: 0, opacity: 0 },
                   animate: { pathLength: pct, opacity: pct > 0 ? 1 : 0 },
@@ -137,26 +134,15 @@ export function SummitCard({ score, pillars, streak, freezeAvailable, week, urge
                 };
                 return (
                   <g key={p.key} style={{ "--c": COLOR[p.key] } as CSSProperties} className={pct >= 1 ? "is-done" : undefined}>
+                    {/* Ink first, then the empty channel, then paint with a stroke of gloss along its outer edge. */}
+                    <path d={d} className="hb-dial__ink" fill="none" strokeWidth={STROKE + 5} strokeLinecap="round" />
                     <path d={d} className="hb-dial__track" fill="none" strokeWidth={STROKE} strokeLinecap="round" />
-                    {/* Blurred twin = the glow. A drop-shadow filter mis-tints var() colors and costs more on Android. */}
-                    <motion.path d={d} fill="none" strokeWidth={STROKE + 4} strokeLinecap="round" className="hb-dial__bloom" {...motionProps} />
                     <motion.path d={d} fill="none" strokeWidth={STROKE} strokeLinecap="round" className="hb-dial__seg" {...motionProps} />
+                    <motion.path d={arc(a0, R + 3)} fill="none" strokeWidth={2.4} strokeLinecap="round" className="hb-dial__gloss" {...motionProps} />
                   </g>
                 );
               })}
             </svg>
-            {/* Comet heads ride each segment's leading edge, rotating with the same spring as the stroke. */}
-            {!reduced && pillars.map((p, i) => {
-              const pct = Math.max(0, Math.min(100, p.pct)) / 100;
-              if (pct <= 0 || pct >= 1) return null;
-              const a0 = i * 90 + (90 - SPAN) / 2;
-              return (
-                <motion.div key={p.key} className="hb-dial__comet" aria-hidden style={{ "--c": COLOR[p.key], "--r": `${(R / SIZE) * 100}%` } as CSSProperties}
-                  initial={{ rotate: a0 }} animate={{ rotate: a0 + SPAN * pct }} transition={draw(0.2 + i * 0.14)}>
-                  <i />
-                </motion.div>
-              );
-            })}
             <div className="hb-dial__center">
               <motion.div
                 className="hb-score"
@@ -166,7 +152,6 @@ export function SummitCard({ score, pillars, streak, freezeAvailable, week, urge
                 <AnimatedNumber value={score} /><small>%</small>
               </motion.div>
               <div className="hb-score__label">discipline</div>
-              <div className="hb-score__status">{status}</div>
             </div>
           </motion.div>
           {peak && !reduced && <PeakBurst />}
@@ -285,17 +270,5 @@ function StreakFlame({ streak }: { streak: number }) {
           transition={{ duration: 3, times: [0, 0.15, 0.85, 1] }} />
       )}
     </span>
-  );
-}
-
-function LevelChip() {
-  const { totalXP, level, next, progress } = useXP();
-  if (totalXP === 0) return null;
-  return (
-    <Link to="/hall" className="hb-lv" aria-label={`Level ${level.level} ${level.name}${next ? `, ${Math.round(progress * 100)}% to next` : ""}`}>
-      <b>Lv.{level.level}</b> {level.name}
-      <span className="hb-lv__bar"><motion.i initial={{ scaleX: 0 }} animate={{ scaleX: progress }}
-        transition={{ type: "spring", stiffness: 60, damping: 16, delay: 0.6 }} /></span>
-    </Link>
   );
 }

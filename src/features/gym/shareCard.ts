@@ -1,5 +1,8 @@
-// The picture you share after a workout. Drawn on a canvas so it works offline
-// and never sends anything anywhere.
+import { speedPath } from "../../lib/ink";
+
+// The picture you share after a workout: your character, where they train, and
+// the numbers, laid out like a title card. Drawn on a canvas so it works
+// offline and never sends anything anywhere.
 
 export interface ShareCard {
   title: string;
@@ -9,18 +12,24 @@ export interface ShareCard {
   /** Used when no PR fell: the day's best lifts. */
   tops: { name: string; value: string }[];
   accent: string;
+  /** SVG markup, from lib/character. */
+  figure: string;
+  scene: string;
 }
 
 const W = 1080;
 const H = 1350;
-const M = 76;
-const VOLT = "#c8ff2e";
+const M = 64;
+const INK = "#06030f";
+const TOP = 690; // where the picture ends and the numbers start
 
-const font = (px: number, weight: number, condensed = true) => `${weight} ${condensed ? "condensed " : ""}${px}px Archivo, Inter, sans-serif`;
+const num = (px: number, weight = 900) => `${weight} condensed ${px}px Archivo, "M PLUS 1", sans-serif`;
+const title = (px: number) => `400 ${px}px "Dela Gothic One", Archivo, sans-serif`;
+const body = (px: number, weight = 800) => `${weight} ${px}px "M PLUS 1", sans-serif`;
 
 /** Largest size, up to `max`, that keeps `text` inside `width`. */
-function fit(ctx: CanvasRenderingContext2D, text: string, width: number, max: number, weight: number): number {
-  ctx.font = font(max, weight);
+function fit(ctx: CanvasRenderingContext2D, text: string, width: number, max: number, font: (px: number) => string): number {
+  ctx.font = font(max);
   const w = ctx.measureText(text).width;
   return w <= width ? max : Math.floor((max * width) / w);
 }
@@ -32,67 +41,87 @@ function clip(ctx: CanvasRenderingContext2D, text: string, width: number): strin
   return `${t.trimEnd()}…`;
 }
 
+/** White lettering in its own ink line. */
+function inked(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, line: number, fill = "#fff") {
+  ctx.lineJoin = "round"; ctx.strokeStyle = INK; ctx.lineWidth = line;
+  ctx.strokeText(text, x, y + line * 0.22); ctx.strokeText(text, x, y);
+  ctx.fillStyle = fill; ctx.fillText(text, x, y);
+}
+
+function picture(svg: string, w: number, h: number): Promise<HTMLImageElement> {
+  const sized = svg.startsWith("<svg ") ? svg.replace("<svg ", `<svg width="${w}" height="${h}" `) : `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${svg}</svg>`;
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("This browser can't draw the character"));
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(sized)}`;
+  });
+}
+
 export async function drawShareCard(card: ShareCard): Promise<Blob> {
-  await document.fonts?.load(font(80, 900)).catch(() => undefined);
+  await Promise.all([num(80), title(80), body(40)].map((f) => document.fonts?.load(f))).catch(() => undefined);
+  const [scene, figure] = await Promise.all([picture(card.scene, W, TOP), picture(card.figure, 640, 700)]);
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("This browser can't draw the picture");
 
-  ctx.fillStyle = "#050506"; ctx.fillRect(0, 0, W, H);
-  const glow = ctx.createRadialGradient(W, 0, 0, W, 0, 900);
-  glow.addColorStop(0, `${card.accent}66`); glow.addColorStop(1, `${card.accent}00`);
-  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-  // Speed stripes, cut on the same slant as the app's headers.
-  ctx.save();
-  ctx.beginPath(); ctx.moveTo(W - 330, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 420); ctx.lineTo(W - 520, 420); ctx.closePath(); ctx.clip();
-  ctx.strokeStyle = card.accent; ctx.lineWidth = 12;
-  for (let x = W - 640; x < W + 260; x += 34) { ctx.globalAlpha = Math.max(0, (x - (W - 600)) / 700); ctx.beginPath(); ctx.moveTo(x, 420); ctx.lineTo(x + 190, 0); ctx.stroke(); }
+  // Bottom half first: hero red under speed lines.
+  ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+  const red = ctx.createLinearGradient(0, TOP, 0, H);
+  red.addColorStop(0, card.accent); red.addColorStop(1, "#5a0c3c");
+  ctx.fillStyle = red; ctx.beginPath(); ctx.moveTo(0, TOP); ctx.lineTo(W, TOP - W * 0.025); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  ctx.save(); ctx.translate(0, TOP); ctx.beginPath(); ctx.rect(0, 0, W, H - TOP); ctx.clip();
+  ctx.fillStyle = "rgba(255,255,255,.09)"; ctx.fill(new Path2D(speedPath(W, H - TOP, W * 0.72, -60, 70, 240, 4))); ctx.restore();
+
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, TOP); ctx.clip();
+  ctx.drawImage(scene, 0, 0, W, TOP);
+  ctx.fillStyle = "rgba(255,255,255,.2)"; ctx.fill(new Path2D(speedPath(W, TOP, 770, 330, 60, 330, 7)));
+  ctx.drawImage(figure, 450, TOP - 690, 640, 700);
   ctx.restore();
+  ctx.fillStyle = INK; ctx.save(); ctx.translate(0, TOP); ctx.rotate(-0.025); ctx.fillRect(-20, -8, W + 60, 26); ctx.restore();
 
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = card.accent;
-  ctx.beginPath(); ctx.moveTo(M + 16, M + 6); ctx.lineTo(M + 62, M + 6); ctx.lineTo(M + 46, M + 36); ctx.lineTo(M, M + 36); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = "#f6f6f7"; ctx.font = font(34, 800);
-  ctx.fillText(card.date.toUpperCase(), M + 84, M + 34);
+  ctx.font = body(32); const dw = ctx.measureText(card.date).width;
+  ctx.fillStyle = "#fff"; ctx.fillRect(M, M, dw + 40, 58); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeRect(M, M, dw + 40, 58);
+  ctx.fillStyle = "#17122b"; ctx.fillText(card.date, M + 20, M + 41);
+  const words = card.title.split(" ");
+  const lines = words.length > 1 && card.title.length > 7 ? [words.slice(0, Math.ceil(words.length / 2)).join(" "), words.slice(Math.ceil(words.length / 2)).join(" ")] : [card.title];
+  const size = Math.min(...lines.map((l) => fit(ctx, l, 470, 128, title)));
+  ctx.font = title(size);
+  lines.forEach((l, i) => inked(ctx, l, M - 2, M + 110 + size * (0.95 + i * 1.12), 22));
+  ctx.font = title(46); inked(ctx, "Workout done", M, M + 178 + size * (0.95 + (lines.length - 1) * 1.12), 14, "#ffcb2e");
 
-  const title = card.title.toUpperCase();
-  const size = fit(ctx, title, W - M * 2, 250, 900);
-  ctx.font = font(size, 900); ctx.fillStyle = "#ffffff";
-  const titleY = 300 + size * 0.45;
-  ctx.fillText(title, M - 4, titleY);
-  ctx.fillStyle = VOLT; ctx.font = font(44, 800);
-  ctx.fillText("WORKOUT DONE", M, titleY + 74);
-
-  const y = titleY + 250;
   // Each number takes the room it needs: "13,170" is twice as wide as "17".
-  const px = fit(ctx, card.stats.map((s) => s.value).join("  "), W - M * 2 - 60 * (card.stats.length - 1), 118, 900);
+  const y = TOP + 176;
+  const px = fit(ctx, card.stats.map((s) => s.value).join("  "), W - M * 2 - 60 * (card.stats.length - 1), 132, num);
   let x = M;
   for (const s of card.stats) {
-    ctx.font = font(px, 900); ctx.fillStyle = "#f6f6f7"; ctx.fillText(s.value, x, y);
+    ctx.font = num(px); inked(ctx, s.value, x, y, 16);
     const vw = ctx.measureText(s.value).width;
-    ctx.font = font(28, 800); ctx.fillStyle = "#9a9aa4"; ctx.fillText(s.label.toUpperCase(), x, y + 46);
-    x += Math.max(vw, ctx.measureText(s.label.toUpperCase()).width) + 84;
+    ctx.font = body(32); ctx.fillStyle = "#fff"; ctx.fillText(s.label, x, y + 52);
+    x += Math.max(vw, ctx.measureText(s.label).width) + 76;
   }
 
-  const rows = (card.prs.length ? card.prs : card.tops).slice(0, 4);
-  let ry = y + 150;
+  const rows = (card.prs.length ? card.prs : card.tops).slice(0, 3);
   if (rows.length) {
-    ctx.fillStyle = card.prs.length ? "#ffb02e" : card.accent; ctx.font = font(34, 900);
-    ctx.fillText(card.prs.length ? (card.prs.length === 1 ? "NEW RECORD" : `${card.prs.length} NEW RECORDS`) : "BEST LIFTS", M, ry);
-    ry += 26;
-  }
-  for (const r of rows) {
-    ctx.fillStyle = "#26262d"; ctx.fillRect(M, ry, W - M * 2, 2);
-    ctx.font = font(50, 900); const vw = ctx.measureText(r.value).width;
-    ctx.fillStyle = "#ffffff"; ctx.fillText(r.value, W - M - vw, ry + 62);
-    ctx.font = font(44, 700); ctx.fillStyle = "#d9d9de"; ctx.fillText(clip(ctx, r.name, W - M * 2 - vw - 36), M, ry + 61);
-    ry += 88;
+    const top = y + 104, h = 78 + rows.length * 74;
+    ctx.fillStyle = INK; ctx.fillRect(M + 8, top + 10, W - M * 2, h);
+    ctx.fillStyle = "#fff"; ctx.fillRect(M, top, W - M * 2, h); ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.strokeRect(M, top, W - M * 2, h);
+    ctx.font = title(34); ctx.fillStyle = card.prs.length ? "#c4102b" : "#17122b";
+    ctx.fillText(card.prs.length ? (card.prs.length === 1 ? "New record" : `${card.prs.length} new records`) : "Best lifts", M + 28, top + 56);
+    rows.forEach((r, i) => {
+      const ry = top + 78 + i * 74;
+      ctx.fillStyle = "#d9def0"; ctx.fillRect(M + 28, ry, W - M * 2 - 56, 3);
+      ctx.fillStyle = "#17122b"; ctx.font = num(48); const vw = ctx.measureText(r.value).width;
+      ctx.fillText(r.value, W - M - 28 - vw, ry + 54);
+      ctx.font = body(34, 700); ctx.fillText(clip(ctx, r.name, W - M * 2 - vw - 90), M + 28, ry + 51);
+    });
   }
 
-  ctx.fillStyle = card.accent; ctx.fillRect(M, H - M - 58, 6, 58);
-  ctx.font = `900 expanded 40px Archivo, Inter, sans-serif`; ctx.fillStyle = "#ffffff"; ctx.fillText("ZENITH", M + 26, H - M - 26);
-  ctx.font = font(26, 700); ctx.fillStyle = "#9a9aa4"; ctx.fillText("OWN THE PEAK", M + 26, H - M + 2);
+  ctx.font = title(38); inked(ctx, "Zenith", M, H - 44, 12);
+  const nw = ctx.measureText("Zenith").width;
+  ctx.font = body(28, 700); ctx.fillStyle = "#ffd9de"; ctx.fillText("Own the peak", M + nw + 24, H - 46);
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("This browser can't save the picture"))), "image/png"));
 }

@@ -4,8 +4,9 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useSetting, setSetting } from "../hooks/useSettings";
 import { lastNDates } from "../lib/date.utils";
 import { computeScoresForMonth } from "../lib/dayScore";
+import { SpeedLines } from "./ui/Manga";
 
-// Egg #10 — the "System overload… user achieving peak…" intro screen.
+// Egg #10 — the "Limit broken" screen.
 // Fires exactly once per lifetime after 7 consecutive perfect (100%) days,
 // gated on `eggDramatic=1`. Rendered above the AppShell root.
 export function DramaticIntro() {
@@ -45,35 +46,35 @@ export function DramaticIntro() {
           transition={{ duration: 0.3 }}
           style={{
             position: "fixed", inset: 0, zIndex: 400,
-            background: "linear-gradient(135deg,#08080a 0%,#3f0b15 100%)",
+            background: "#06030f",
             display: "flex", flexDirection: "column", alignItems: "center",
             justifyContent: "center", color: "var(--accent)",
-            fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
           }}
           aria-live="polite"
         >
+          <SpeedLines color="#fff" opacity={0.3} />
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: [0, 1, 1, 0] }}
             transition={{ duration: 3.8, times: [0, 0.15, 0.85, 1] }}
-            style={{ fontSize: 14, letterSpacing: 2, textTransform: "uppercase", marginBottom: 16 }}
+            style={{ fontSize: 16, fontWeight: 800, color: "#ffcb2e", marginBottom: 12 }}
           >
-            SYSTEM OVERLOAD
+            Seven perfect days
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: [0, 1, 1, 0], y: 0 }}
             transition={{ duration: 3.8, delay: 0.2, times: [0, 0.2, 0.85, 1] }}
             className="display"
-            style={{ fontSize: 26, fontWeight: 800, color: "#fff", letterSpacing: 1 }}
+            style={{ fontSize: 40, color: "#fff", rotate: "-4deg" }}
           >
-            user achieving peak…
+            Limit broken
           </motion.div>
           <motion.div
             initial={{ scaleX: 0 }} animate={{ scaleX: 1 }}
             transition={{ duration: 3.2, delay: 0.4, ease: "linear" }}
             style={{
-              width: 180, height: 2, background: "var(--accent)",
+              width: 200, height: 8, background: "var(--accent)",
               transformOrigin: "left center", marginTop: 22,
             }}
           />

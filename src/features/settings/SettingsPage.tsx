@@ -1,15 +1,15 @@
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { Navigate, useSearchParams } from "react-router-dom";
-import { Avatar, Input, Switch } from "antd";
+import { Input, Switch } from "antd";
 import { AnimatePresence, motion } from "framer-motion";
 import { useConvexAuth } from "convex/react";
 import {
   TbUser, TbTarget, TbPalette, TbAccessible, TbBell, TbCloud, TbDatabase, TbCode, TbSearch,
-  TbSparkles, TbAward, TbQuote, TbUsersGroup, TbShare2, TbChevronRight, TbContrast2, TbRun, TbBarbell,
+  TbSparkles, TbHanger, TbAward, TbQuote, TbUsersGroup, TbShare2, TbChevronRight, TbContrast2, TbRun, TbBarbell,
 } from "react-icons/tb";
 import { SectionTitle } from "../../components/SectionTitle";
 import { MountainGrows } from "../../components/MountainGrows";
-import { AvatarFrame } from "../../components/AvatarFrame";
+import { PlayerFace } from "../character/PlayerFace";
 import { Hero } from "../../components/ui/Hero";
 import { ListGroup, ListRow } from "../../components/ui/List";
 import { useSetting, setSetting } from "../../hooks/useSettings";
@@ -176,17 +176,13 @@ function Highlight({ text, q }: { text: string; q: string }) {
 
 function ProfileCard({ onOpen }: { onOpen: () => void }) {
   const name = String(useSetting("name"));
-  const pic = String(useSetting("profilePic"));
-  const frame = String(useSetting("equippedFrame"));
   const { level, next, progress, totalXP } = useXP();
   const title = useEquippedTitle();
   return (
     <motion.button type="button" className="zs-profile" onClick={onOpen} whileTap={{ scale: 0.98 }}>
       <Hero className="zs-profile__hero">
         <div className="zs-profile__row">
-          <AvatarFrame frameId={frame}>
-            <Avatar size={60} src={pic || undefined} className="avatar-grad">{name.charAt(0)}</Avatar>
-          </AvatarFrame>
+          <PlayerFace size={64} mood="grin" />
           <div className="zs-profile__text">
             <div className="zs-profile__name display">{name}</div>
             <div className="zs-profile__meta">Lv.{level.level} · {title}</div>
@@ -246,6 +242,7 @@ function OverviewGroups({ open }: { open: (id: PaneId, f?: string) => void }) {
       </ListGroup>
 
       <ListGroup title="More">
+        <ListRow icon={<TbHanger size={16} />} color="var(--sakura)" label="Your character" to="/character" />
         <ListRow icon={<TbSparkles size={16} />} color="var(--gold)" label="Reward Vault" to="/vault" />
         <ListRow icon={<TbAward size={16} />} color="var(--gold)" label="Hall of Frame" to="/hall" />
         <ListRow icon={<TbUsersGroup size={16} />} color="var(--info)" label="Leaderboard" to="/leaderboard" />

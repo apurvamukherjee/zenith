@@ -7,8 +7,9 @@
 .sl-clock__pin {
   position: absolute; width: max(18px, 13.5cqw); height: max(18px, 13.5cqw); transform: translate(-50%, -50%);
   border-radius: 50%; display: grid; place-items: center; font-size: max(10px, 7.5cqw);
-  background: var(--surface); box-shadow: 0 0 0 2px currentColor, 0 4px 10px -4px currentColor;
+  background: currentColor; box-shadow: 0 0 0 2px var(--line);
 }
+.sl-clock__pin svg { color: #17122b; }
 /* The 6 and 18 hour labels sit on the dial's horizontal midline; the middle
    row reserves that band so the duration stays above it and the range below. */
 .sl-clock__center {
@@ -17,16 +18,16 @@
 .sl-clock__center > :first-child { grid-row: 1; align-self: end; }
 .sl-clock__center > :nth-child(2) { grid-row: 3; align-self: start; }
 .sl-hero__dur { font-size: 12cqw; font-weight: 800; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; }
-.sl-hero__range { font-size: 6.4cqw; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sl-hero__range { font-size: max(11px, 6.4cqw); font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .sl-facts { flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .sl-facts li { display: flex; align-items: center; gap: 9px; }
 .sl-facts small { display: block; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
 .sl-facts b { display: block; font-family: var(--font-display); font-stretch: 80%; font-size: 15px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sl-hero__plan {
-  display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; border-radius: 14px;
+  display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; border-radius: 13px 9px 14px 8px;
   font-size: 12.5px; line-height: 1.4; color: var(--ink);
-  background: color-mix(in srgb, var(--danger) 10%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 22%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent); border: 1.5px solid var(--line);
 }
 .sl-hero__plan svg { flex-shrink: 0; color: var(--danger); }
 

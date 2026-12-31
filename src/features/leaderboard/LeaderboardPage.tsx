@@ -15,7 +15,6 @@ import { api } from "../../../convex/_generated/api";
 import { weekKey } from "../../lib/date.utils";
 import { LEVELS } from "../../lib/xp";
 import { hapticLight, hapticSuccess } from "../../lib/haptics";
-import { ArcBoard } from "../winterArc/ArcSocial";
 
 // Convex hooks require a ConvexAuthProvider in the tree, which main.tsx only
 // mounts when configured — so useSync()/useQuery() must not run otherwise.
@@ -105,8 +104,8 @@ function LeaderboardPageInner() {
       {shareCode && (
         <div style={{
           display: "flex", alignItems: "center", gap: 8,
-          background: "var(--surface)", borderRadius: 12, padding: "8px 14px",
-          marginBottom: 12, border: "1px solid var(--border)",
+          background: "var(--surface)", borderRadius: "var(--panel-r)", padding: "8px 14px",
+          marginBottom: 12, border: "var(--panel)",
         }}>
           <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>Your code:</span>
           <span className="gothic" style={{ fontSize: 16, fontWeight: 800, letterSpacing: "0.08em", color: "var(--accent)" }}>
@@ -132,8 +131,6 @@ function LeaderboardPageInner() {
         </motion.div>
       )}
 
-      {sync.session && <ArcBoard />}
-
       {/* Week label */}
       <div style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 10, letterSpacing: "0.1em" }}>
         {thisWeek} · Mon–Sun
@@ -155,7 +152,7 @@ function LeaderboardPageInner() {
         const rank = i + 1;
         const levelDef = LEVELS.find((l) => l.level === e.level) ?? LEVELS[0];
         const TIER_COLOR: Record<string, string> = {
-          mythic: "#ff2740", platinum: "#a8a2b0", gold: "#f6b93b", silver: "#c0c0c0", bronze: "#cd7f32",
+          mythic: "#ff4a5d", platinum: "#8f86ab", gold: "#ffcb2e", silver: "#c3ced9", bronze: "#c98a4b",
         };
         return (
           <motion.div key={e.userId}
@@ -220,7 +217,7 @@ function LeaderboardPageInner() {
                     borderRadius: 6, letterSpacing: "0.03em",
                     background: `${TIER_COLOR[b.tier] ?? "var(--border)"}20`,
                     color: TIER_COLOR[b.tier] ?? "var(--ink-soft)",
-                    border: `1px solid ${TIER_COLOR[b.tier] ?? "var(--border)"}40`,
+                    border: `1px solid ${TIER_COLOR[b.tier] ?? "var(--line)"}40`,
                   }}>
                     {b.name}
                   </span>

@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button, Tag, App, Select } from "antd";
 import { motion, AnimatePresence } from "framer-motion";
@@ -102,17 +102,17 @@ function TaskHub() {
       {/* Quick-add bar — always visible, zero-field entry */}
       <div style={{
         display: "flex", gap: 8, marginBottom: 16,
-        background: "var(--surface)", borderRadius: 14,
-        padding: "10px 12px", border: "1px solid var(--border)",
+        background: "var(--surface)", borderRadius: "var(--panel-r)",
+        padding: "10px 12px", border: "var(--panel)",
       }}>
         <input
           ref={inputRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleQuickAdd()}
-          placeholder='Type "gym tomorrow 7am" or just a task name'
+          placeholder='Try "gym tomorrow 7am"'
           style={{
-            flex: 1, background: "transparent", border: "none", outline: "none",
+            flex: 1, minWidth: 0, background: "transparent", border: "none", outline: "none",
             color: "var(--ink)", fontSize: 14, fontFamily: "inherit",
           }}
         />
@@ -150,7 +150,7 @@ function TaskHub() {
       {/* Today's tasks */}
       <div style={{ marginBottom: 20 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-          <span className="gothic-eyebrow">TODAY ({todayTasks.filter((t) => t.status !== "done").length})</span>
+          <span className="gothic-eyebrow">Today ({todayTasks.filter((t) => t.status !== "done").length})</span>
         </div>
         {todayTasks.length === 0 && (
           <EmptyState icon={<ColdIcon glyph="spark" size={60} />} title="Nothing for today" hint="Add a task above to get started" />
@@ -165,7 +165,7 @@ function TaskHub() {
 
       {/* List cards grid — frosted glass with icon glow */}
       <div style={{ marginBottom: 20 }}>
-        <span className="gothic-eyebrow" style={{ display: "block", marginBottom: 10 }}>LISTS</span>
+        <span className="gothic-eyebrow" style={{ display: "table", marginBottom: 10 }}>Lists</span>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
           {lists.map((l) => {
             const Icon = ICON_MAP[l.icon] ?? TbFlag;
@@ -173,27 +173,7 @@ function TaskHub() {
             return (
               <Link key={l.id} to={`/tasks?list=${l.id}`} style={{ textDecoration: "none" }}>
                 <div className="glass-card" style={{ padding: "16px 14px", display: "flex", alignItems: "center", gap: 12 }}>
-                  {/* Icon with colored glow behind it */}
-                  <div style={{
-                    position: "relative", width: 44, height: 44, flexShrink: 0,
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                  }}>
-                    {/* Glow */}
-                    <div style={{
-                      position: "absolute", inset: -4,
-                      background: `radial-gradient(circle, ${l.color}40 0%, transparent 70%)`,
-                      borderRadius: "50%", filter: "blur(4px)",
-                    }} />
-                    {/* Icon ring */}
-                    <div style={{
-                      position: "relative", width: 44, height: 44, borderRadius: 12,
-                      background: `${l.color}18`,
-                      border: `1px solid ${l.color}30`,
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                    }}>
-                      <Icon size={22} style={{ color: l.color }} />
-                    </div>
-                  </div>
+                  <span className="tk-chip" style={{ "--c": l.color } as CSSProperties}><Icon size={22} /></span>
 
                   {/* Text */}
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -206,17 +186,7 @@ function TaskHub() {
                     </div>
                   </div>
 
-                  {/* Count badge */}
-                  {count > 0 && (
-                    <div style={{
-                      width: 28, height: 28, borderRadius: 8,
-                      background: `${l.color}20`, color: l.color,
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      fontWeight: 800, fontSize: 14, flexShrink: 0,
-                    }}>
-                      {count}
-                    </div>
-                  )}
+                  {count > 0 && <b className="tk-count">{count}</b>}
                 </div>
               </Link>
             );
@@ -227,8 +197,8 @@ function TaskHub() {
       {/* Upcoming */}
       {upcoming.length > 0 && (
         <div style={{ marginBottom: 20 }}>
-          <span className="gothic-eyebrow" style={{ display: "block", marginBottom: 8 }}>
-            UPCOMING ({upcoming.length})
+          <span className="gothic-eyebrow" style={{ display: "table", marginBottom: 8 }}>
+            Upcoming ({upcoming.length})
           </span>
           {upcoming.slice(0, 10).map((t) => (
             <TaskRow key={t.id} task={t} lists={lists} onComplete={meal.tryComplete}
@@ -264,8 +234,8 @@ function TaskRow({ task, lists, onComplete, onTap, showDate }: {
       style={{
         display: "flex", alignItems: "center", gap: 10,
         padding: "10px 12px", marginBottom: 4,
-        background: "var(--surface)", borderRadius: 10,
-        border: "1px solid var(--border)",
+        background: "var(--surface)", borderRadius: "var(--panel-r)",
+        border: "var(--panel)",
         borderLeft: `3px solid ${list?.color ?? "var(--border)"}`,
         opacity: done ? 0.5 : 1,
       }}

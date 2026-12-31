@@ -2,14 +2,14 @@
 .st-hero__row .z-hero__big { font-size: 36px; }
 .st-bars { display: flex; align-items: flex-end; gap: 5px; height: 78px; flex-shrink: 0; }
 .st-bars__col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; width: 14px; height: 100%; }
-.st-bars__col i { display: block; width: 100%; border-radius: 5px; background: linear-gradient(180deg, var(--success), color-mix(in srgb, var(--success) 45%, transparent)); box-shadow: 0 0 10px -2px color-mix(in srgb, var(--success) 60%, transparent); }
+.st-bars__col i { display: block; width: 100%; border-radius: 5px; background: linear-gradient(180deg, var(--success), color-mix(in srgb, var(--success) 45%, transparent)); }
 .st-bars__col i.is-zero { background: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: none; }
 .st-bars__col span { font-size: 11px; font-weight: 800; color: var(--ink-soft); }
 .st-bars__col.is-today span { color: var(--success); }
 .st-bars__col > i { flex: 0 0 auto; max-height: calc(100% - 16px); }
 
 .st-paths { display: flex; flex-direction: column; gap: 12px; }
-.st-path { padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 12px 26px -22px rgba(0, 0, 0, 0.7); }
+.st-path { padding: 14px; border-radius: var(--panel-r); background: var(--surface); border: var(--panel); box-shadow: var(--drop); }
 .st-path__head { display: flex; align-items: center; gap: 12px; }
 .st-path__pct { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .st-path__text { flex: 1; min-width: 0; }
@@ -18,7 +18,7 @@
 .st-path__src a { color: var(--success); }
 .st-next {
   display: flex; align-items: center; gap: 6px; margin-top: 12px; padding: 9px 12px; border-radius: 13px; font-size: 13px;
-  background: color-mix(in srgb, var(--success) 10%, transparent); border: 1px solid color-mix(in srgb, var(--success) 20%, transparent);
+  background: color-mix(in srgb, var(--success) 10%, transparent); border: 1.5px solid var(--line);
 }
 .st-next svg { color: var(--success); flex-shrink: 0; }
 .st-next b { color: var(--success); font-weight: 800; margin-right: 2px; }
