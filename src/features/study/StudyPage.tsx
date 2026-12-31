@@ -147,7 +147,7 @@ function PathCard({ path }: { path: StudyPathDto }) {
               ))}
               <div className="st-add">
                 <Input placeholder="Add a topic" value={newTopic} onChange={(e) => setNewTopic(e.target.value)} onPressEnter={add} />
-                <button type="button" className="z-btn z-btn--solid" style={{ "--c": "var(--success)" } as CSSProperties} onClick={add} aria-label="Add topic" disabled={!newTopic.trim()}><TbPlus size={16} /></button>
+                <button type="button" className="z-btn z-btn--solid z-btn--tint" style={{ "--c": "var(--success)" } as CSSProperties} onClick={add} aria-label="Add topic" disabled={!newTopic.trim()}><TbPlus size={16} /></button>
               </div>
             </div>
           </motion.div>

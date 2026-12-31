@@ -1,10 +1,10 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { App, Avatar, Modal } from "antd";
+import { App, Modal } from "antd";
 import { motion } from "framer-motion";
 import {
   TbBolt, TbBook2, TbBulb, TbClipboardList, TbDroplet, TbBarbell, TbChartLine, TbChevronRight, TbPlus,
-  TbFlame, TbGasStation, TbMoon, TbTrendingUp, TbTrendingDown, TbTrophy, TbSparkles,
+  TbFlame, TbGasStation, TbMoon, TbTrendingUp, TbTrendingDown, TbTrophy, TbHanger, TbSparkles,
 } from "react-icons/tb";
 import { LineChart, Line, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Tooltip } from "recharts";
 import { PageTransition } from "../../components/PageTransition";
@@ -28,7 +28,8 @@ import { useWeeklyReview } from "../review/useWeeklyReview";
 import { CompassCard } from "./CompassCard";
 import { useTokens } from "../../hooks/useTokens";
 import { useAchievements, useUnseenAchievements } from "../achievements/useAchievements";
-import { AvatarFrame } from "../../components/AvatarFrame";
+import { PlayerFace } from "../character/PlayerFace";
+import { useNewUnlocks } from "../character/useCharacter";
 import { useEquippedTitle, useUnseenCosmetics } from "../vault/useRewardVault";
 import "./profile.css";
 
@@ -41,11 +42,10 @@ export function ProfilePage() {
   const { unlockedCount, total } = useAchievements();
   const unseen = useUnseenAchievements();
   const name = String(useSetting("name"));
-  const profilePic = String(useSetting("profilePic"));
-  const equippedFrame = String(useSetting("equippedFrame"));
   const equippedTitle = useEquippedTitle();
   const unseenCosmetics = useUnseenCosmetics();
   const { level, next, progress, totalXP } = useXP();
+  const freshLooks = useNewUnlocks(level.level);
   const [bwOpen, setBwOpen] = useState(false);
   const [bwVal, setBwVal] = useState<number | null>(null);
 
@@ -59,9 +59,7 @@ export function ProfilePage() {
       <Hero className="pf-hero" right={<span className="z-pill" style={{ "--c": "var(--gold)" } as CSSProperties}><TbTrophy size={12} /> {unlockedCount}/{total}</span>}
         eyebrow="Own the peak">
         <div className="pf-id">
-          <AvatarFrame frameId={equippedFrame}>
-            <Avatar size={64} src={profilePic || undefined} className="avatar-grad" style={{ fontWeight: 800, fontSize: 26 }}>{name.charAt(0)}</Avatar>
-          </AvatarFrame>
+          <Link to="/character" aria-label="Your character"><PlayerFace size={72} mood="grin" /></Link>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div className="pf-id__name display">{name}</div>
             <div className="pf-id__title">Lv.{level.level} · {equippedTitle}</div>
@@ -81,6 +79,9 @@ export function ProfilePage() {
       </Hero>
 
       <ListGroup title="Rewards & tools">
+        <ListRow icon={<TbHanger size={16} />} color="var(--sakura)" label="Your character" to="/character"
+          hint={freshLooks > 0 ? `${freshLooks} new to wear` : "Hair, kit, moves and where they stand"}
+          value={freshLooks > 0 ? <span className="z-pill" style={{ "--c": "var(--accent)" } as CSSProperties}>{freshLooks} new</span> : undefined} />
         <ListRow icon={<TbSparkles size={16} />} color="var(--gold)" label="Reward Vault" to="/vault"
           hint={unseenCosmetics > 0 ? `${unseenCosmetics} new to claim` : "Accent themes, frames & titles"}
           value={unseenCosmetics > 0 ? <span className="z-pill" style={{ "--c": "var(--accent)" } as CSSProperties}>{unseenCosmetics} new</span> : undefined} />

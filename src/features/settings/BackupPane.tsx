@@ -161,7 +161,7 @@ export function BackupPane() {
           <div><b>{usage !== null ? fmtBytes(usage) : "—"}</b><span>on device</span></div>
           <div><b>{persisted ? "On" : "Off"}</b><span>protection</span></div>
         </div>
-        <button type="button" className="z-btn z-btn--solid z-btn--block zs-backup__cta" style={{ "--c": tone } as React.CSSProperties}
+        <button type="button" className="z-btn z-btn--solid z-btn--tint z-btn--block zs-backup__cta" style={{ "--c": tone } as React.CSSProperties}
           onClick={exportPlain} disabled={busy}>
           <TbDownload size={18} /> Back up now
         </button>

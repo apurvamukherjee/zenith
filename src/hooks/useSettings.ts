@@ -67,6 +67,11 @@ export const DEFAULTS = {
   equippedAccent: "gothic-red", // accent theme id from lib/rewardVault.ts — always unlocked
   equippedFrame: "",            // avatar frame id, "" = no ring
   equippedTitle: "",            // level name, "" = derive from current level
+  // Your character. The look is JSON checked by lib/character/look.ts on every
+  // read; "" = never opened the maker, so Home still offers it.
+  characterLook: "",
+  characterPlace: "sky",        // backdrop id from lib/character/scenes.ts
+  characterLevelSeen: 0,        // unlocks up to this level have been looked at
 };
 export type SettingKey = keyof typeof DEFAULTS;
 

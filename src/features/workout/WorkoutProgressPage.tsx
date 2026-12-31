@@ -49,7 +49,7 @@ export function WorkoutProgressPage() {
   const gain = first ? Math.round(((latest - first) / first) * 100) : 0;
   const unit = timed ? "sec" : loaded ? "kg max" : "reps";
   const axis = { tick: { fontSize: 11, fill: t.ink }, axisLine: false, tickLine: false } as const;
-  const tip = { background: "var(--surface-3)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--ink)", fontSize: 12 };
+  const tip = { background: "var(--surface-3)", border: "var(--panel)", borderRadius: 8, color: "var(--ink)", fontSize: 12 };
 
   return (
     <PageTransition>

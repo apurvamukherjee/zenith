@@ -6,6 +6,8 @@ import { completeTask } from "../features/tasks/useTasks";
 import type { TaskDto } from "../db/types";
 import { hapticSuccess } from "../lib/haptics";
 import { useLockScroll } from "../hooks/useLockScroll";
+import { Character, Scene } from "../features/character/Character";
+import { useCharacter } from "../features/character/useCharacter";
 
 // Focus mode — fullscreen countdown for a time-block task.
 // Links to Session Logger for gym blocks, Study for study blocks.
@@ -14,6 +16,7 @@ interface Props { task: TaskDto | null; onClose: () => void; }
 
 export function FocusMode({ task, onClose }: Props) {
   const nav = useNavigate();
+  const me = useCharacter();
   const [elapsed, setElapsed] = useState(0);
 
   const taskId = task?.id;
@@ -54,103 +57,23 @@ export function FocusMode({ task, onClose }: Props) {
 
   return (
     <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        style={{
-          position: "fixed", inset: 0, zIndex: 9998,
-          background: "radial-gradient(circle at 50% 35%, #1a0509 0%, #08060a 70%)",
-          display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-          color: "#f3eef2", padding: 24,
-        }}
-      >
-        {/* Close */}
-        <button aria-label="Close focus mode" onClick={onClose} style={{
-          position: "absolute", top: "calc(16px + var(--sat))", right: 16,
-          background: "transparent", border: "none", color: "var(--ink-soft)", cursor: "pointer",
-        }}>
-          <TbX size={24} />
-        </button>
-
-        {/* Task title */}
-        <div style={{
-          fontFamily: "var(--font-display)", fontWeight: 700,
-          fontSize: 14, letterSpacing: "0.2em", textTransform: "uppercase",
-          color: "var(--ink-soft)", marginBottom: 24,
-        }}>
-          {task.title}
-        </div>
-
-        {/* Circular progress ring */}
-        <div style={{ position: "relative", width: 200, height: 200, marginBottom: 24 }}>
-          <svg viewBox="0 0 200 200" width="200" height="200">
-            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="6" />
-            <circle cx="100" cy="100" r="90" fill="none"
-              stroke="#ff2a3c" strokeWidth="6" strokeLinecap="round"
-              strokeDasharray={2 * Math.PI * 90}
-              strokeDashoffset={2 * Math.PI * 90 * (1 - pct / 100)}
-              transform="rotate(-90 100 100)"
-              style={{ transition: "stroke-dashoffset 1s linear" }}
-            />
-          </svg>
-          <div style={{
-            position: "absolute", inset: 0, display: "flex", flexDirection: "column",
-            alignItems: "center", justifyContent: "center",
-          }}>
-            <div className="display" style={{
-              fontSize: 42, fontWeight: 800, lineHeight: 1,
-              fontVariantNumeric: "tabular-nums",
-            }}>
-              {remH > 0 && `${remH}:`}{String(remM).padStart(2, "0")}:{String(remS).padStart(2, "0")}
-            </div>
-            <div style={{ fontSize: 12, color: "var(--ink-soft)", marginTop: 4 }}>remaining</div>
+      <motion.div className="fm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <Scene id={me.place} hour={new Date().getHours()} className="fm__scene" />
+        <button type="button" className="fm__close" aria-label="Close focus mode" onClick={onClose}><TbX size={22} /></button>
+        <Character look={me.look} build={me.build} pose={remaining === 0 ? "victory" : isGym ? "guard" : "crossed"} mood={remaining === 0 ? "grin" : "focus"} crop="half" align="xMidYMax meet" className="fm__who" />
+        <div className="fm__panel">
+          <h2 className="fm__title">{task.title}</h2>
+          <div className="fm__clock">
+            {remH > 0 && `${remH}:`}{String(remM).padStart(2, "0")}:{String(remS).padStart(2, "0")}
+          </div>
+          <div className="z-xp" role="progressbar" aria-label="Time used" aria-valuenow={Math.round(pct)}><i style={{ width: `${pct}%` }} /></div>
+          <p className="fm__note">{remaining === 0 ? "Time's up. Mark it done?" : task.description || "Eyes on this one thing."}</p>
+          <div className="fm__acts">
+            {isGym && <button type="button" className="z-btn z-btn--solid" onClick={() => { onClose(); nav("/workout"); }}><TbBarbell size={16} /> Start workout</button>}
+            {isStudy && <button type="button" className="z-btn z-btn--solid" onClick={() => { onClose(); nav("/study"); }}><TbBook2 size={16} /> Start studying</button>}
+            <button type="button" className={`z-btn${remaining === 0 ? " z-btn--solid" : ""}`} onClick={handleDoneEarly}><TbCheck size={16} /> {remaining === 0 ? "Done" : "Done early"}</button>
           </div>
         </div>
-
-        {/* Description */}
-        {task.description && (
-          <div style={{
-            fontSize: 13, color: "var(--ink-soft)", maxWidth: 300, textAlign: "center",
-            marginBottom: 20, lineHeight: 1.5,
-          }}>
-            {task.description}
-          </div>
-        )}
-
-        {/* Action buttons */}
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-          {isGym && (
-            <button onClick={() => { onClose(); nav("/workout"); }} style={{
-              background: "var(--accent)", color: "#fff", border: "none", borderRadius: 12,
-              padding: "10px 20px", fontWeight: 700, fontSize: 14, cursor: "pointer",
-              display: "flex", alignItems: "center", gap: 6,
-            }}>
-              <TbBarbell size={16} /> Start workout
-            </button>
-          )}
-          {isStudy && (
-            <button onClick={() => { onClose(); nav("/study"); }} style={{
-              background: "var(--accent)", color: "#fff", border: "none", borderRadius: 12,
-              padding: "10px 20px", fontWeight: 700, fontSize: 14, cursor: "pointer",
-              display: "flex", alignItems: "center", gap: 6,
-            }}>
-              <TbBook2 size={16} /> Start studying
-            </button>
-          )}
-          <button onClick={handleDoneEarly} style={{
-            background: "rgba(255,255,255,0.1)", color: "#f3eef2", border: "1px solid rgba(255,255,255,0.2)",
-            borderRadius: 12, padding: "10px 20px", fontWeight: 700, fontSize: 14, cursor: "pointer",
-            display: "flex", alignItems: "center", gap: 6,
-          }}>
-            <TbCheck size={16} /> Done early
-          </button>
-        </div>
-
-        {remaining === 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            style={{ marginTop: 24, fontWeight: 700, color: "var(--accent)", fontSize: 16 }}>
-            Time's up — mark as done?
-          </motion.div>
-        )}
       </motion.div>
     </AnimatePresence>
   );

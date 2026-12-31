@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { subscribeCelebrate, type CelebrationPayload } from "../lib/celebrate";
+import { useReducedMotion } from "../hooks/useReducedMotion";
+import { Character } from "../features/character/Character";
+import { useCharacter } from "../features/character/useCharacter";
+import { Sfx, SpeedLines } from "./ui/Manga";
 import "./celebration.css";
 
-const SHOW_MS = 2600;
+const SHOW_MS = 2800;
 
 const PR_QUOTES = [
   "You just broke something. Good.",
@@ -16,10 +20,11 @@ const PR_QUOTES = [
   "Somewhere, your excuses just got quieter.",
 ];
 
-// A slab across the top third, clear of the log button. It takes no taps, so
-// the next set never waits for it.
+// A cut-in: your character's eyes across the top of the screen, then the
+// number. It takes no taps, so the next set never waits for it.
 export function PRCelebration() {
   const [now, setNow] = useState<(CelebrationPayload & { quote: string }) | null>(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => subscribeCelebrate((p) => setNow({ ...p, quote: PR_QUOTES[Math.floor(Math.random() * PR_QUOTES.length)] })), []);
   // Keyed on the payload, so a second record gets its own full showing.
@@ -29,23 +34,36 @@ export function PRCelebration() {
     return () => window.clearTimeout(t);
   }, [now]);
 
+  const slide = (from: number, delay: number) => reduced
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
+    : { initial: { x: `${from}%` }, animate: { x: 0, transition: { type: "spring" as const, stiffness: 420, damping: 34, delay } }, exit: { x: `${-from}%`, transition: { duration: 0.2, ease: "easeIn" as const } } };
+
   return (
     <div className="pr" role="status">
       <AnimatePresence>
         {now && (
-          <motion.div key={`${now.title}${now.value}`} className="pr-slab"
-            initial={{ x: "-105%", skewX: -14 }} animate={{ x: 0, skewX: -5 }} exit={{ x: "105%", skewX: -14 }}
-            transition={{ type: "spring", stiffness: 380, damping: 32 }}>
-            <div className="pr-in">
-              <span className="pr-kind">New record</span>
-              {now.value && <strong className="pr-value">{now.value}</strong>}
-              <span className={now.value ? "pr-title" : "pr-value pr-value--text"}>{now.title}</span>
-              {now.detail && <span className="pr-detail">{now.detail}</span>}
-            </div>
-            <div className="pr-quote">{now.quote}</div>
-          </motion.div>
+          <div key={`${now.title}${now.value}`} className="pr-cut">
+            <motion.div className="pr-eyes" {...slide(-110, 0)}>
+              <SpeedLines color="#fff" opacity={0.4} />
+              <Eyes />
+            </motion.div>
+            <motion.div className="pr-slab" {...slide(110, 0.09)}>
+              <div className="pr-in">
+                <span className="gothic-eyebrow pr-kind">New record</span>
+                {now.value && <strong className="pr-value">{now.value}</strong>}
+                <span className={now.value ? "pr-title" : "pr-value pr-value--text"}>{now.title}{now.detail && <small> · {now.detail}</small>}</span>
+              </div>
+              <Sfx className="pr-sfx">ドン!</Sfx>
+            </motion.div>
+            <motion.div className="pr-quote" {...slide(-110, 0.18)}>{now.quote}</motion.div>
+          </div>
         )}
       </AnimatePresence>
     </div>
   );
+}
+
+function Eyes() {
+  const { look } = useCharacter();
+  return <Character look={look} crop="eyes" mood="fired" aura={false} align="xMidYMid slice" />;
 }

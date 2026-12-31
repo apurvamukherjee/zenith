@@ -1,20 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { Avatar } from "antd";
 import { motion, useScroll, useTransform, type MotionProps } from "framer-motion";
 import {
-  TbFlame, TbSettings, TbShare2, TbTrophy, TbSun, TbSunrise, TbSunset, TbMoon, TbMoonStars, TbCoffee,
-  TbCalendar, TbChartLine, TbGasStation, TbWallet, TbAward, TbSparkles, TbQuote,
+  TbFlame, TbCalendar, TbChartLine, TbGasStation, TbWallet, TbAward, TbSparkles, TbQuote, TbHanger,
 } from "react-icons/tb";
 import type { IconType } from "react-icons";
 import { HomeQuoteCard } from "../../components/HomeQuoteCard";
-import { AvatarFrame } from "../../components/AvatarFrame";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useSetting, setSetting } from "../../hooks/useSettings";
 import { useTodayWater, computeStatus } from "../water/useWater";
 import { useHabitsToday } from "../habits/useHabits";
 import { fmtDuration, todayKey } from "../../lib/date.utils";
 import { isDevilsHour, isZenithHour, isPalindromeDate, isHardcoreActive, isSabbathActive } from "../../lib/easterEggs";
+import { HomeScene } from "./HomeScene";
 import { SummitCard, type Pillar } from "./SummitCard";
 import { NextMoveDeck } from "./NextMoveDeck";
 import { TrainingCard } from "./TrainingCard";
@@ -28,29 +26,31 @@ import {
 } from "./useHomeData";
 import "./home.css";
 
-interface Greeting { text: string; icon: IconType; tagline: string }
+/** `egg`: the character says the tagline instead of a line of its own. */
+interface Greeting { text: string; tagline: string; egg?: boolean }
 
 // `overrides` lets easter eggs replace the base greeting: 3:33 AM → devil's
 // hour, noon → zenith hour, palindrome dates → symmetry note, plus the
 // Hardcore/Sabbath modes.
 function greeting(h: number, o: { devilsHour: boolean; zenithHour: boolean; palindrome: boolean; hardcore: boolean; sabbath: boolean }): Greeting {
-  if (o.devilsHour) return { text: "Devil's hour", icon: TbMoonStars, tagline: "What are you doing awake?" };
-  if (o.zenithHour) return { text: "Zenith hour", icon: TbSun, tagline: "The sun is at its peak. So are you." };
+  if (o.devilsHour) return { text: "Devil's hour", tagline: "What are you doing awake?", egg: true };
+  if (o.zenithHour) return { text: "Zenith hour", tagline: "The sun is at its peak. So are you.", egg: true };
   const base: Greeting =
-    h >= 5 && h < 8 ? { text: "Rise & shine", icon: TbSunrise, tagline: "Fresh day, fresh peak" }
-    : h >= 8 && h < 12 ? { text: "Good morning", icon: TbCoffee, tagline: "Fuel up, own the day" }
-    : h >= 12 && h < 15 ? { text: "Good afternoon", icon: TbSun, tagline: "Push through the middle" }
-    : h >= 15 && h < 18 ? { text: "Steady on", icon: TbSun, tagline: "Second wind time" }
-    : h >= 18 && h < 21 ? { text: "Good evening", icon: TbSunset, tagline: "Finish strong" }
-    : h >= 21 ? { text: "Wind down", icon: TbMoon, tagline: "Recovery is where growth happens" }
-    : { text: "Late night", icon: TbMoonStars, tagline: "Sleep is your edge" };
-  if (o.hardcore) return { ...base, text: base.text.toUpperCase() + " — TRAIN", tagline: "GRIND ENGAGED" };
-  if (o.sabbath) return { ...base, tagline: "Rest is a discipline too" };
-  if (o.palindrome) return { ...base, tagline: `${base.tagline} · Palindrome day, fittingly symmetric` };
+    h >= 5 && h < 8 ? { text: "Rise & shine", tagline: "Fresh day, fresh peak" }
+    : h >= 8 && h < 12 ? { text: "Good morning", tagline: "Fuel up, own the day" }
+    : h >= 12 && h < 15 ? { text: "Good afternoon", tagline: "Push through the middle" }
+    : h >= 15 && h < 18 ? { text: "Steady on", tagline: "Second wind time" }
+    : h >= 18 && h < 21 ? { text: "Good evening", tagline: "Finish strong" }
+    : h >= 21 ? { text: "Wind down", tagline: "Recovery is where growth happens" }
+    : { text: "Late night", tagline: "Sleep is your edge" };
+  if (o.hardcore) return { ...base, text: base.text.toUpperCase(), tagline: "Hardcore mode. We train!", egg: true };
+  if (o.sabbath) return { ...base, tagline: "Rest is a discipline too.", egg: true };
+  if (o.palindrome) return { ...base, tagline: "Read today's date backwards. Go on.", egg: true };
   return base;
 }
 
 const SHORTCUTS: { to: string; label: string; icon: IconType; c: string }[] = [
+  { to: "/character", label: "Character", icon: TbHanger, c: "var(--sakura)" },
   { to: "/calendar", label: "Calendar", icon: TbCalendar, c: "var(--accent)" },
   { to: "/progress", label: "Progress", icon: TbChartLine, c: "var(--teal)" },
   { to: "/fuel", label: "Fuel", icon: TbGasStation, c: "var(--gold)" },
@@ -66,8 +66,6 @@ export function DashboardPage() {
   const hour = now.getHours();
 
   const name = String(useSetting("name"));
-  const profilePic = String(useSetting("profilePic"));
-  const equippedFrame = String(useSetting("equippedFrame"));
   const waterGoal = Number(useSetting("waterGoalMl"));
   const proteinTarget = Number(useSetting("proteinTargetG"));
   const carbTarget = Number(useSetting("carbTargetG"));
@@ -108,7 +106,6 @@ export function DashboardPage() {
     devilsHour: isDevilsHour(now), zenithHour: isZenithHour(now), palindrome: isPalindromeDate(now),
     hardcore: isHardcoreActive(hardcoreUntil), sabbath: isSabbathActive(sabbathUntil),
   });
-  const GIcon = g.icon;
 
   const hasAnyWriteToday = score.waterPct > 0 || score.sessionDone || score.sleepLogged || score.proteinPct > 0;
   // "Rage meter": late in the day with a low score, the ring turns alarm.
@@ -129,9 +126,10 @@ export function DashboardPage() {
     { key: "sleep", label: "Sleep", pct: score.sleepLogged ? 100 : 0, to: "/sleep", value: sleptToday && lastSleep ? fmtDuration(lastSleep.durationMin) : "Not logged" },
   ];
 
+  const daySeed = todayKey(now).split("-").reduce((s, n) => s + Number(n), 0);
   const sevenDaysOld = firstSeenAt > 0 && Date.now() - firstSeenAt >= 7 * 86_400_000;
   const moves = buildMoves({
-    hour, daySeed: todayKey(now).split("-").reduce((s, n) => s + Number(n), 0),
+    hour, daySeed,
     score: score.score, streak, hasAnyWriteToday,
     trainedToday: score.sessionDone,
     waterMl, waterGoal, waterExpected: pace.expected,
@@ -146,11 +144,9 @@ export function DashboardPage() {
   const mainRef = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => { mainRef.current = document.querySelector("main"); }, []);
   const { scrollY } = useScroll({ container: mainRef });
-  const headerY = useTransform(scrollY, [0, 200], [0, reduced ? 0 : 40], { clamp: true });
-  const headerFade = useTransform(scrollY, [0, 140], [1, 0.2], { clamp: true });
-  const compactOpacity = useTransform(scrollY, [190, 250], [0, 1], { clamp: true });
-  const compactY = useTransform(scrollY, [190, 250], [-14, 0], { clamp: true });
-  const compactEvents = useTransform(scrollY, (y) => (y > 220 ? "auto" : "none"));
+  const compactOpacity = useTransform(scrollY, [280, 340], [0, 1], { clamp: true });
+  const compactY = useTransform(scrollY, [280, 340], [-14, 0], { clamp: true });
+  const compactEvents = useTransform(scrollY, (y) => (y > 310 ? "auto" : "none"));
 
   const rise = (i: number): MotionProps => reduced ? {} : {
     initial: { opacity: 0, y: 18 },
@@ -171,28 +167,14 @@ export function DashboardPage() {
         </motion.div>
       </div>
 
-      <motion.header className="hb-header home-full" style={{ y: headerY, opacity: headerFade }}>
-        <Link to="/settings" className="hb-avatar" aria-label="Profile and settings">
-          <AvatarFrame frameId={equippedFrame}>
-            <Avatar size={46} src={profilePic || undefined} className="avatar-grad">{name.charAt(0)}</Avatar>
-          </AvatarFrame>
-        </Link>
-        <div className="hb-header__text">
-          <motion.div key={g.text} className="hb-greet"
-            initial={reduced ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }}>
-            <GIcon size={13} /> <span>{g.text}</span>
-          </motion.div>
-          <h1 className="display">{name}</h1>
-          <div className="hb-tagline">
-            <b>{now.toLocaleDateString(undefined, { day: "numeric", month: "short" })}</b> · {g.tagline}
-          </div>
-        </div>
-        <nav className="hb-header__actions" aria-label="Shortcuts">
-          <Link to="/leaderboard" className="hb-iconbtn" aria-label="Leaderboard"><TbTrophy size={19} /></Link>
-          <Link to="/glance" className="hb-iconbtn" aria-label="Share card"><TbShare2 size={19} /></Link>
-          <Link to="/settings" className="hb-iconbtn hb-iconbtn--spin" aria-label="Settings"><TbSettings size={19} /></Link>
-        </nav>
-      </motion.header>
+      <HomeScene name={name} greeting={g.text} egg={g.egg ? g.tagline : undefined} reduced={reduced} known={scoreQuery !== undefined && week.length > 0 && training !== undefined}
+        date={now.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}
+        moment={{
+          hour, streak, score: score.score, logged: hasAnyWriteToday, seed: daySeed,
+          day: training === undefined ? undefined : training.day?.name ?? null,
+          doneSets: training?.doneSets ?? 0, totalSets: training?.totalSets ?? 0, finished: Boolean(training?.finished),
+          waterBehind: pace.status === "way-behind",
+        }} />
 
       <div className="home-col">
         <motion.div {...rise(1)}>

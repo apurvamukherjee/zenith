@@ -203,7 +203,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
               return (
                 <button key={p.listId} onClick={() => setListId(p.listId)} style={{
                   display: "flex", alignItems: "center", gap: 5, padding: "8px 12px", borderRadius: 999,
-                  border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
+                  border: `1px solid ${active ? "var(--accent)" : "var(--line)"}`,
                   background: active ? "var(--ember-inner)" : "var(--surface)",
                   color: active ? "var(--accent)" : "var(--ink)",
                   fontSize: 12, fontWeight: 700, cursor: "pointer",
@@ -236,7 +236,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
         {/* Date + time */}
         <div>
           <input type="date" value={date} onChange={(e) => setDate(e.target.value)}
-            style={{ padding: 8, borderRadius: 8, border: "1px solid var(--border)", background: "var(--bg)", color: "var(--ink)", width: "100%" }} />
+            style={{ padding: 8, borderRadius: 8, border: "var(--panel)", background: "var(--bg)", color: "var(--ink)", width: "100%" }} />
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <span style={{ fontSize: 13, fontWeight: 600 }}>All-day</span>
@@ -252,7 +252,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
               <div>
                 <div style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 4 }}>Until</div>
                 <input type="date" value={spanEnd} min={date} onChange={(e) => setSpanEnd(e.target.value)}
-                  style={{ padding: 8, borderRadius: 8, border: "1px solid var(--border)", background: "var(--bg)", color: "var(--ink)", width: "100%" }} />
+                  style={{ padding: 8, borderRadius: 8, border: "var(--panel)", background: "var(--bg)", color: "var(--ink)", width: "100%" }} />
               </div>
             )}
           </>
@@ -305,7 +305,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
               {(["none", "daily", "weekly", "monthly"] as Recurrence[]).map((r) => (
                 <button key={r} onClick={() => setRecurrence(r)} style={{
                   flex: 1, padding: "10px 0", borderRadius: 12, fontSize: 12, fontWeight: 700, textTransform: "capitalize",
-                  border: `1px solid ${recurrence === r ? "var(--accent)" : "var(--border)"}`,
+                  border: `1px solid ${recurrence === r ? "var(--accent)" : "var(--line)"}`,
                   background: recurrence === r ? "var(--ember-inner)" : "var(--surface)",
                   color: recurrence === r ? "var(--accent)" : "var(--ink)", cursor: "pointer",
                 }}>
@@ -318,7 +318,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
                 {WEEKDAYS.map((label, i) => (
                   <button key={i} onClick={() => toggleWeekday(i)} style={{
                     width: 38, height: 38, borderRadius: "50%", fontSize: 12, fontWeight: 700,
-                    border: `1px solid ${weekdays.includes(i) ? "var(--accent)" : "var(--border)"}`,
+                    border: `1px solid ${weekdays.includes(i) ? "var(--accent)" : "var(--line)"}`,
                     background: weekdays.includes(i) ? "var(--accent)" : "transparent",
                     color: weekdays.includes(i) ? "#fff" : "var(--ink)", cursor: "pointer",
                   }}>
@@ -344,7 +344,7 @@ export function EventEditorSheet({ open, onClose, task, defaultDate, defaultTime
           {PRIORITIES.map((p) => (
             <button key={p.value} onClick={() => setPriority(p.value)} style={{
               flex: 1, padding: "10px 0", borderRadius: 12, fontSize: 12, fontWeight: 700,
-              border: `1px solid ${priority === p.value ? p.color : "var(--border)"}`,
+              border: `1px solid ${priority === p.value ? p.color : "var(--line)"}`,
               background: priority === p.value ? `color-mix(in srgb, ${p.color} 14%, transparent)` : "var(--surface)",
               color: priority === p.value ? p.color : "var(--ink)", cursor: "pointer",
             }}>

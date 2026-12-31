@@ -102,8 +102,8 @@ export function DayTimeline({ date, onFocus, onGymTap, onTapTask, onToggleDone, 
       {/* Scrollable timeline */}
       <div ref={scrollRef} style={{
         position: "relative", height: "max(360px, calc(100dvh - 384px))", overflowY: "auto",
-        background: "var(--surface)", borderRadius: 12,
-        border: "1px solid var(--border)",
+        background: "var(--surface)", borderRadius: "var(--panel-r)",
+        border: "var(--panel)",
       }}>
         <TimeGridColumn date={date} onCreateAt={onCreateAt} style={{ height: TOTAL_H }}>
           <HourGridLines />
@@ -130,8 +130,8 @@ export function DayTimeline({ date, onFocus, onGymTap, onTapTask, onToggleDone, 
             return (
               <div key={task.id} {...pressable(() => onTapTask?.(task))} style={{
                 display: "flex", alignItems: "center", gap: 10, padding: "10px 12px",
-                marginBottom: 6, borderRadius: 12, background: "var(--surface)", cursor: "pointer",
-                border: "1px solid var(--border)", borderLeft: `3px solid ${list?.color ?? "var(--border)"}`,
+                marginBottom: 6, borderRadius: "var(--panel-r)", background: "var(--surface)", cursor: "pointer",
+                border: "var(--panel)", borderLeft: `3px solid ${list?.color ?? "var(--border)"}`,
               }}>
                 <button aria-label={`Complete ${task.title}`} onClick={(e) => { e.stopPropagation(); onToggleDone?.(task); }}
                   style={{

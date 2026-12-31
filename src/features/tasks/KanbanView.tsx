@@ -29,8 +29,8 @@ export function KanbanView({ tasks, list }: Props) {
       {columns.map((col) => (
         <div key={col.key} style={{
           flex: "0 0 auto", width: "calc(33.33% - 6px)", minWidth: 140,
-          background: "var(--surface)", borderRadius: 12, padding: "8px 6px",
-          border: "1px solid var(--border)",
+          background: "var(--surface)", borderRadius: "var(--panel-r)", padding: "8px 6px",
+          border: "var(--panel)",
         }}>
           <div style={{
             fontSize: 12, fontWeight: 700, letterSpacing: "0.08em",
@@ -72,7 +72,7 @@ function KanbanCard({ task, list, columns, currentCol, onMove }: {
       animate={{ opacity: 1, scale: 1 }}
       style={{
         padding: "8px 8px", marginBottom: 4, borderRadius: 8,
-        background: "var(--bg)", border: "1px solid var(--border)",
+        background: "var(--bg)", border: "var(--panel)",
         borderLeft: `3px solid ${list.color}`,
         opacity: task.status === "done" ? 0.55 : 1,
       }}
@@ -96,7 +96,7 @@ function KanbanCard({ task, list, columns, currentCol, onMove }: {
       <div style={{ display: "flex", gap: 4, marginTop: 4 }}>
         {prevCol && (
           <button onClick={() => task.id && onMove(task.id, prevCol)}
-            style={{ fontSize: 12, padding: "1px 6px", borderRadius: 4, border: "1px solid var(--border)", background: "transparent", color: "var(--ink-soft)", cursor: "pointer" }}>
+            style={{ fontSize: 12, padding: "1px 6px", borderRadius: 4, border: "var(--panel)", background: "transparent", color: "var(--ink-soft)", cursor: "pointer" }}>
             ← Back
           </button>
         )}

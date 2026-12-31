@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { RUNNER_CSS, RUNNER_SVG } from "./src/lib/character/runner";
 
 const { version } = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8")) as { version: string };
 
@@ -34,8 +35,18 @@ function offline(): Plugin {
   };
 }
 
+// The loader has to show before any file of ours has arrived, so it's written
+// into the page itself. It waits a moment: a warm start never sees it.
+function bootLoader(): Plugin {
+  const css = `${RUNNER_CSS}.boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;font:800 14px system-ui,sans-serif;animation:boot-in .15s .2s both}.boot .run{width:132px}html[data-theme=light] .boot{color:#17122b}@keyframes boot-in{from{opacity:0}}`;
+  return {
+    name: "zenith-boot-loader",
+    transformIndexHtml: (html) => html.replace("</style>", `</style><style>${css}</style>`).replace("<!--boot-->", `<div class="boot" role="status">${RUNNER_SVG}<span>Now loading</span></div>`),
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), offline()],
+  plugins: [react(), bootLoader(), offline()],
   define: { __APP_VERSION__: JSON.stringify(version) },
   // Expose dev server on the LAN so you can open it on your phone.
   server: { host: true, port: 5173 },

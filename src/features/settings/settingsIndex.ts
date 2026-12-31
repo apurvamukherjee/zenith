@@ -27,7 +27,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { pane: "targets", key: "calories", label: "Calorie target", terms: "kcal energy nutrition macro" },
   { pane: "targets", key: "sleep", label: "Sleep target", terms: "hours bed rest duration" },
   { pane: "targets", key: "wake", label: "Wake-up time", terms: "morning hour alarm pace" },
-  { pane: "appearance", key: "theme", label: "Theme", terms: "dark light mode gothic" },
+  { pane: "appearance", key: "theme", label: "Theme", terms: "dark light mode night day gothic" },
   { pane: "appearance", key: "accent", label: "Accent color", terms: "colour theme vault red gold violet bronze" },
   { pane: "appearance", key: "wallpaper", label: "Wallpaper", terms: "background image blur dim photo" },
   { pane: "accessibility", key: "contrast", label: "High contrast", terms: "a11y vision readability" },

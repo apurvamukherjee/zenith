@@ -24,7 +24,7 @@ function Pips({ rank, on }: { rank: number; on: boolean }) {
       {Array.from({ length: rank }).map((_, i) => (
         <span key={i} style={{
           width: 3, height: 3, borderRadius: 1,
-          background: on ? "rgba(255,255,255,0.9)" : "var(--ink-soft)",
+          background: on ? "#17122b" : "var(--ink-soft)",
           opacity: on ? 0.9 : 0.5,
         }} />
       ))}
@@ -47,20 +47,19 @@ function BadgeCard({ v, index }: { v: AchievementView; index: number }) {
       transition={{ delay: Math.min(index * 0.025, 0.35), type: "spring", stiffness: 260, damping: 24 }}
       whileTap={{ scale: 0.97 }}
       style={{
-        position: "relative", borderRadius: 12, padding: 14, overflow: "hidden",
+        position: "relative", borderRadius: "var(--panel-r)", padding: 14, overflow: "hidden",
         background: "var(--surface)",
-        border: `1px solid ${unlocked ? tier.ring : "var(--border)"}`,
-        boxShadow: unlocked ? `0 6px 26px ${tier.glow}` : "none",
+        border: "var(--panel)", boxShadow: unlocked ? "var(--drop)" : "none",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
         <div style={{ position: "relative", flexShrink: 0 }}>
           <div aria-hidden style={{
-            width: 52, height: 52, borderRadius: 15,
+            width: 54, height: 54, borderRadius: "18px 13px 19px 12px",
             display: "flex", alignItems: "center", justifyContent: "center",
             background: unlocked ? tier.grad : "var(--bg)",
-            border: unlocked ? "none" : "1px dashed var(--border)",
-            color: unlocked ? "#fff" : "var(--ink-soft)",
+            border: unlocked ? "2.5px solid var(--line)" : "2px dashed var(--ink-soft)",
+            color: unlocked ? "#17122b" : "var(--ink-soft)",
             filter: unlocked ? "none" : "grayscale(1)",
             opacity: unlocked ? 1 : 0.55,   // disabled-but-visible
           }}>
@@ -69,8 +68,8 @@ function BadgeCard({ v, index }: { v: AchievementView; index: number }) {
           <Pips rank={TIER_RANK[def.tier]} on={unlocked} />
         </div>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div className="display" style={{
-            fontSize: 15, fontWeight: 800, lineHeight: 1.15,
+          <div style={{
+            fontSize: 14, fontWeight: 800, lineHeight: 1.25, overflowWrap: "anywhere",
             color: unlocked ? "var(--ink)" : "var(--ink-soft)",
             letterSpacing: hidden ? 2 : 0,
           }}>
@@ -85,7 +84,7 @@ function BadgeCard({ v, index }: { v: AchievementView; index: number }) {
       <div style={{ marginTop: 12 }}>
         {unlocked ? (
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, fontWeight: 700 }}>
-            <span style={{ textTransform: "uppercase", letterSpacing: 1, color: `color-mix(in srgb, ${tier.ring} 65%, var(--ink))`, textShadow: `0 0 12px ${tier.glow}` }}>
+            <span className="hf-tier" style={{ background: tier.ring }}>
               {tier.label}
             </span>
             <span style={{ color: "var(--ink-soft)" }}>
@@ -93,7 +92,7 @@ function BadgeCard({ v, index }: { v: AchievementView; index: number }) {
             </span>
           </div>
         ) : hidden ? (
-          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "var(--ink-soft)", opacity: 0.7 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "var(--ink-soft)" }}>
             Locked · Mystery
           </div>
         ) : (
@@ -121,7 +120,7 @@ export function HallOfFrame() {
       <SectionTitle eyebrow="Achievements" title="Hall of Frame" />
       <Hero tone="ember" className="hf-hero" eyebrow="Conquered" right={<span className="hf-pill">{MYSTERY_COUNT} hidden</span>}>
         <div className="hf-hero__row">
-          <Rings size={104} stroke={10} reduced={reduced} rings={[{ key: "a", pct, color: ["#ffffff", "#ffd76b"] }]}>
+          <Rings size={104} stroke={10} reduced={reduced} rings={[{ key: "a", pct, color: ["#fff3b8", "#ffcb2e"] }]}>
             <span className="hf-hero__pct display">{pct}%</span>
           </Rings>
           <div>
@@ -152,7 +151,7 @@ export function HallOfFrame() {
         const won = inGroup.filter((v) => v.unlocked).length;
         return (
           <div key={group}>
-            <div className="z-list-title"><span>{GROUP_LABEL[group]}</span><span>{won}/{inGroup.length}</span></div>
+            <div className="z-list-title is-spaced"><span>{GROUP_LABEL[group]}</span><span>{won}/{inGroup.length}</span></div>
             <div className="hf-grid">
               {inGroup.map((v, i) => <BadgeCard key={v.def.id} v={v} index={i} />)}
             </div>

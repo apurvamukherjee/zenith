@@ -1,0 +1,50 @@
+/* The opening. Transform and opacity only, so it runs on the compositor while
+   the app loads underneath. Always the same colours, whatever the theme. */
+.op { position: fixed; inset: 0; z-index: 2000; overflow: hidden; background: #06030f; color: #fff; touch-action: manipulation; }
+/* The turned page has a torn, slanted lower edge. */
+.op::after { content: ""; position: absolute; left: -5%; right: -5%; bottom: -5vh; height: 9vh; background: #06030f; transform: rotate(-3deg); }
+.op-art, .op-art > svg { display: block; width: 100%; height: 100%; }
+
+.op-cut { position: absolute; left: -4%; right: -4%; overflow: hidden; display: grid; will-change: transform; }
+.op-cut .op-art { position: absolute; inset: 0; z-index: 1; }
+.op-cut--1 { top: -1%; height: 33%; background: linear-gradient(90deg, #2b3bb8, #8a3fc9); clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); animation: op-l .17s cubic-bezier(.2, .9, .3, 1) both; }
+.op-cut--2 { top: 28.5%; height: 39%; background: linear-gradient(90deg, #ff9a2e, #ff4a3c); clip-path: polygon(0 19%, 100% 0, 100% 83%, 0 100%); animation: op-r .17s .15s cubic-bezier(.2, .9, .3, 1) both; }
+.op-cut--3 { top: 63%; height: 39%; background: linear-gradient(90deg, #d4204a, #6d1a7e); clip-path: polygon(0 19%, 100% 0, 100% 100%, 0 100%); animation: op-l .17s .3s cubic-bezier(.2, .9, .3, 1) both; }
+.op-cut--1 .op-art { height: 110%; }
+@keyframes op-l { from { transform: translateX(-108%); } }
+@keyframes op-r { from { transform: translateX(108%); } }
+
+.op-card { position: absolute; inset: 0; z-index: 2; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: calc(9vh + var(--sab)); text-align: center; }
+.op-sky { position: absolute; inset: 0; z-index: -3; }
+.op-rays { position: absolute; z-index: -2; inset: -30%; background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(255, 240, 190, .24) 0 5deg, transparent 5deg 14deg); }
+.op-hero { position: absolute; z-index: -1; left: 50%; bottom: 14%; height: min(66vh, 118vw); aspect-ratio: .8; transform: translateX(-50%); }
+.op-kana { font-family: var(--font-title); font-size: clamp(26px, 7.4vw, 38px); line-height: 1; letter-spacing: .42em; text-indent: .42em; color: #ffcb2e; text-shadow: 2px 2px 0 #06030f, -2px 2px 0 #06030f, 2px -2px 0 #06030f, -2px -2px 0 #06030f, 0 3px 0 #06030f; }
+.op-name {
+  margin: 2px 0 0; font-size: clamp(66px, 22vw, 132px); line-height: 1; transform: rotate(-4deg) skewX(-6deg);
+  text-shadow: 4px 4px 0 #06030f, -4px 4px 0 #06030f, 4px -4px 0 #06030f, -4px -4px 0 #06030f, 0 5px 0 #06030f, 5px 0 0 #06030f, -5px 0 0 #06030f, 0 -5px 0 #06030f, 6px 8px 0 #e0263a, 9px 12px 0 #06030f;
+}
+.op-motto { margin: 12px 0 0; padding: 3px 16px 5px; border: 3px solid #06030f; border-radius: 9px 6px 10px 6px; background: #ffcb2e; color: #17122b; font-size: 16px; font-weight: 900; transform: rotate(-4deg); }
+.op-by { margin: 14px 0 0; font-size: 12.5px; font-weight: 700; text-shadow: 1px 1px 0 #06030f, -1px 1px 0 #06030f, 1px -1px 0 #06030f, -1px -1px 0 #06030f; }
+.op-flash { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; pointer-events: none; }
+
+/* --t0: when the title lands. */
+.op { --t0: 0s; } .op--full { --t0: .56s; }
+.op--full .op-card { animation: op-show 0s var(--t0) both; }
+@keyframes op-show { from { visibility: hidden; } }
+.op--full .op-flash { animation: op-flash .3s calc(var(--t0) - .05s) both; }
+@keyframes op-flash { 0% { opacity: 0; } 16% { opacity: 1; } 100% { opacity: 0; } }
+.op-hero { animation: op-hero .5s var(--t0) cubic-bezier(.15, 1, .3, 1) both; }
+@keyframes op-hero { from { transform: translateX(-50%) translateY(9%) scale(1.12); } }
+.op-name { animation: op-name .26s calc(var(--t0) + .04s) cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes op-name { from { opacity: 0; transform: rotate(-10deg) skewX(-6deg) scale(2.1); } }
+.op-kana, .op-motto, .op-by { animation: op-in .2s calc(var(--t0) + .16s) both; }
+@keyframes op-in { from { opacity: 0; } }
+.op-rays { animation: op-turn 9s linear infinite; }
+@keyframes op-turn { to { transform: rotate(30deg); } }
+.op-wait { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(12px + var(--sab)); display: grid; justify-items: center; }
+.op-wait .z-loading { padding: 4px 16px 8px; border: 2.5px solid #06030f; border-radius: 14px 9px 15px 8px; background: #fff; color: #17122b; }
+@media (min-width: 900px) { .op-hero { height: 78vh; bottom: 6%; } .op-card { padding-bottom: 6vh; } }
+
+/* No show: the finished title, and only for as long as loading takes. */
+.op--still *, .op--still::after { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .op * { animation: none !important; } }

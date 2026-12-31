@@ -45,8 +45,8 @@ export function PwaInstallPrompt() {
       {show && onHome && (
         <motion.div initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 100, opacity: 0 }}
           style={{ position: "fixed", bottom: "calc(var(--nav-offset) + 8px)", left: 0, right: 0, margin: "0 auto", width: "min(calc(100% - 32px), 448px)", zIndex: 40,
-            background: "var(--surface)", borderRadius: 14, padding: "12px 14px",
-            border: "1px solid var(--border)", boxShadow: "0 8px 30px rgba(0,0,0,0.25)",
+            background: "var(--surface)", borderRadius: "var(--panel-r)", padding: "12px 14px",
+            border: "var(--panel)", boxShadow: "var(--drop)",
             display: "flex", alignItems: "center", gap: 12 }}>
           <TbDeviceMobile size={22} style={{ color: "var(--accent)" }} />
           <div style={{ flex: 1 }}>

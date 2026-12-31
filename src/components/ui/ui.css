@@ -1,133 +1,97 @@
-/* Zenith UI kit — the surface language Home introduced, shared by every page.
-   Animations are transform/opacity only; ambient glows are radial gradients,
-   never filter:blur, so long sessions on low-end Android WebViews stay cool. */
+/* Zenith UI kit — "Ink & sky". Everything is a drawn panel: black pen line,
+   flat paint, one hard shadow edge. Nothing glows, nothing blurs. Animations
+   are transform/opacity only, so long sessions on low-end Android WebViews
+   stay cool. */
 
 /* ---------- Icon chip --------------------------------------------------- */
 /* Tint comes from an inherited/inline --c so a parent card can theme it. */
 .z-ico {
-  width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
-  display: inline-grid; place-items: center; color: var(--c, var(--accent));
-  background: color-mix(in srgb, var(--c, var(--accent)) 15%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 28%, transparent);
+  width: 28px; height: 28px; border-radius: 9px 7px 10px 6px; flex-shrink: 0;
+  display: inline-grid; place-items: center; color: var(--on-c);
+  background: var(--c, var(--accent)); border: 1.5px solid var(--line);
 }
-.z-ico--sm { width: 24px; height: 24px; border-radius: 6px; }
-.z-ico--lg { width: 38px; height: 38px; border-radius: 9px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, var(--accent)) 32%, transparent), 0 8px 20px -10px var(--c, var(--accent)); }
-.z-ico--solid { color: #fff; background: var(--c, var(--accent)); box-shadow: 0 6px 14px -8px var(--c, var(--accent)); }
+.z-ico--sm { width: 25px; height: 25px; }
+.z-ico--lg { width: 40px; height: 40px; border-width: 2px; border-radius: 13px 9px 14px 8px; }
 
 /* ---------- Buttons ----------------------------------------------------- */
 .z-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px;
-  border-radius: 9px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; color: var(--ink);
-  background: color-mix(in srgb, var(--ink) 7%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
-  transition: transform 0.14s cubic-bezier(.22, 1, .36, 1), background 0.15s, opacity 0.15s;
+  border-radius: 10px 7px 11px 6px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; color: var(--ink);
+  background: var(--surface-2); border: 2px solid var(--line);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, opacity 0.15s;
   -webkit-tap-highlight-color: transparent; text-decoration: none; white-space: nowrap;
 }
-.z-btn:active { transform: scale(0.95); }
+.z-btn:hover { color: var(--ink); }
+.z-btn:active { transform: translate(1px, 2px); }
 .z-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-/* --bg as label color reads on every tone in both themes: near-black on the
-   bright dark-mode tones, near-white on the deeper light-mode ones. */
+/* Painted: darker band along the bottom, a highlight along the top, and it
+   goes down when you press it. White lettering sits inside its own ink line,
+   so it reads on every colour. */
 .z-btn--solid {
-  background: var(--c, var(--accent)); color: var(--bg); border-color: transparent; box-shadow: 0 10px 20px -12px var(--c, var(--accent));
-  font-family: var(--font-display); font-stretch: 82%; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--c, var(--accent)); color: #fff; box-shadow: var(--cel), var(--drop);
+  text-shadow: 1px 1px 0 var(--line), -1px 1px 0 var(--line), 1px -1px 0 var(--line), -1px -1px 0 var(--line), 0 1.5px 0 var(--line), 1.5px 0 0 var(--line), -1.5px 0 0 var(--line), 0 -1.5px 0 var(--line);
 }
+.z-btn--solid svg { filter: drop-shadow(1px 1px 0 var(--line)); }
+/* On a bright colour of its own (gold, green, blue), ink reads better than outlined white. */
+.z-btn--tint, .z-btn--tint:hover { color: var(--on-c); text-shadow: none; }
+.z-btn--tint svg { filter: none; }
+.z-btn--solid:hover { color: #fff; }
+.z-btn--solid:active { box-shadow: var(--cel); }
 .z-btn--ghost { background: transparent; border-color: transparent; }
 .z-btn--block { width: 100%; }
-.z-btn--danger { --c: var(--danger); color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); border-color: color-mix(in srgb, var(--danger) 25%, transparent); }
+.z-btn--danger { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--surface)); }
+.z-btn--danger:hover { color: var(--danger); }
 
-/* ---------- Hero card --------------------------------------------------- */
+/* ---------- Hero panel -------------------------------------------------- */
+/* The big panel at the top of a page: flat paint in the page's colour, with
+   speed lines closing in on its top right corner. */
 .z-hero {
   position: relative; overflow: hidden; isolation: isolate;
-  border-radius: 12px; padding: 12px 13px;
-  /* Redline hero: graphite slab, a hard diagonal speed-stripe texture and a
-     heat bloom from the top-left. Stripes are a static gradient (no paint
-     cost while idle). */
+  border-radius: 17px 11px 18px 10px / 11px 17px 10px 18px; padding: 12px 13px;
+  border: 2.5px solid var(--line); box-shadow: 2px 3px 0 var(--line);
   background:
-    repeating-linear-gradient(118deg, transparent 0 18px, color-mix(in srgb, var(--ink) 2.6%, transparent) 18px 19px),
-    radial-gradient(130% 100% at 0% 0%, color-mix(in srgb, var(--hc, var(--accent)) 16%, transparent) 0%, transparent 55%),
-    linear-gradient(180deg, var(--surface-2), var(--surface));
-  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent),
-    0 28px 54px -32px rgba(0, 0, 0, 0.8),
-    0 6px 22px -14px var(--ember-glow);
+    repeating-conic-gradient(from 8deg at 88% -12%, color-mix(in srgb, var(--hc, var(--accent)) 19%, transparent) 0 1.1deg, transparent 1.1deg 4.6deg, color-mix(in srgb, var(--hc, var(--accent)) 13%, transparent) 4.6deg 6.8deg, transparent 6.8deg 11deg),
+    linear-gradient(180deg, color-mix(in srgb, var(--hc, var(--accent)) 14%, var(--surface)), var(--surface) 88%);
 }
-/* The red training-card variant: brand gradient, white ink in both themes. */
 .z-hero--ember {
   color: #fff;
   background:
-    repeating-linear-gradient(118deg, transparent 0 16px, rgba(255, 255, 255, 0.06) 16px 17px),
-    linear-gradient(118deg, transparent 58%, rgba(0, 0, 0, 0.32) 58%),
+    repeating-conic-gradient(from 8deg at 88% -12%, rgba(255, 255, 255, 0.16) 0 1.1deg, transparent 1.1deg 4.6deg, rgba(255, 255, 255, 0.1) 4.6deg 6.8deg, transparent 6.8deg 11deg),
     var(--hero);
-  border-color: transparent;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 24px 48px -24px rgba(0, 0, 0, 0.75), 0 6px 20px -10px var(--ember-glow);
 }
-.z-hero--ember .z-hero__sub, .z-hero--ember .gothic-eyebrow { color: rgba(255, 255, 255, 0.75); }
-.z-hero__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.z-hero__title { font-family: var(--font-display); font-stretch: 76%; font-size: 28px; font-weight: 900; line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase; margin: 4px 0 0; }
-.z-hero__sub { font-size: 12px; color: var(--ink-soft); line-height: 1.4; margin-top: 3px; }
+.z-hero--ember .z-hero__sub { color: rgba(255, 255, 255, 0.88); }
+.z-hero--ember .gothic-eyebrow { background: #17122b; color: #fff; }
+.z-hero__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.z-hero__title { font-family: var(--font-title); font-weight: 400; font-size: 20px; line-height: 1.12; margin: 4px 0 0; }
+.z-hero__sub { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; margin-top: 3px; }
 .z-hero__big { font-family: var(--font-display); font-stretch: 75%; font-weight: 900; font-size: 42px; line-height: 0.9; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .z-hero__big small { font-size: 14px; font-weight: 700; letter-spacing: 0; color: var(--ink-soft); margin-left: 3px; }
-.z-hero--ember .z-hero__big small { color: rgba(255, 255, 255, 0.72); }
-
-.z-aura { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform; }
-.z-aura--a {
-  width: 280px; height: 280px; left: -110px; top: -130px; opacity: 0.32;
-  background: radial-gradient(circle, var(--hc, var(--accent)) 0%, transparent 65%);
-  animation: z-drift-a 16s ease-in-out infinite alternate;
-}
-.z-aura--b {
-  width: 240px; height: 240px; right: -90px; bottom: -120px; opacity: 0.16;
-  background: radial-gradient(circle, var(--hc2, var(--gold)) 0%, transparent 65%);
-  animation: z-drift-b 21s ease-in-out infinite alternate;
-}
-.z-hero--ember .z-aura--a { opacity: 0.22; background: radial-gradient(circle, #ff6b3d 0%, transparent 65%); }
-:root:not([data-theme="dark"]) .z-hero:not(.z-hero--ember) .z-aura--a { opacity: 0.14; }
-:root:not([data-theme="dark"]) .z-hero:not(.z-hero--ember) .z-aura--b { opacity: 0.1; }
-@keyframes z-drift-a { to { transform: translate(70px, 40px) scale(1.15); } }
-@keyframes z-drift-b { to { transform: translate(-60px, -30px) scale(1.2); } }
-
-.z-embers { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.z-embers span {
-  position: absolute; bottom: -6px; border-radius: 50%; opacity: 0;
-  background: var(--hc, var(--accent)); box-shadow: 0 0 6px 1px var(--ember-glow);
-  animation: z-rise-ember linear infinite;
-}
-.z-hero--ember .z-embers span { background: #fff; box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.6); }
-:root:not([data-theme="dark"]) .z-hero:not(.z-hero--ember) .z-embers span { box-shadow: none; }
-@keyframes z-rise-ember {
-  0% { transform: translate(0, 0); opacity: 0; }
-  12% { opacity: 0.85; }
-  70% { opacity: 0.4; }
-  100% { transform: translate(16px, -300px); opacity: 0; }
-}
+.z-hero--ember .z-hero__big small { color: rgba(255, 255, 255, 0.85); }
 
 /* ---------- Bento tile -------------------------------------------------- */
 .z-tile {
   position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; min-width: 0;
-  padding: 10px 11px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: inherit;
-  box-shadow: 0 12px 26px -22px rgba(0, 0, 0, 0.7);
+  padding: 10px 11px; border-radius: var(--panel-r); background: var(--surface); border: var(--panel); color: inherit; box-shadow: var(--drop);
 }
-.z-tile--press { cursor: pointer; transition: transform 0.16s cubic-bezier(.22, 1, .36, 1); }
-.z-tile--press:active { transform: scale(0.97); }
-.z-tile__head { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.z-tile:hover { color: inherit; }
+.z-tile--press { cursor: pointer; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+.z-tile--press:active { transform: translate(1px, 2px); box-shadow: 0 0 0 var(--line); }
+.z-tile__head { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
 .z-tile__big { margin-top: auto; padding-top: 6px; display: flex; align-items: baseline; gap: 4px; min-width: 0; }
 .z-tile__big b { font-family: var(--font-display); font-stretch: 74%; font-size: 28px; font-weight: 900; letter-spacing: -0.01em; line-height: 0.95; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .z-tile__big small { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .z-tile__foot { display: flex; align-items: center; gap: 4px; margin-top: 5px; font-size: 11px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.z-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.z-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 .z-bento--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ---------- Grouped list (settings-style) ------------------------------- */
 .z-list-title {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin: 14px 4px 6px; font-family: var(--font-display); font-stretch: 78%; font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft);
+  margin: 16px 4px 7px; font-family: var(--font-title); font-weight: 400; font-size: 13.5px; color: var(--ink);
 }
 .z-list-title:first-child { margin-top: 4px; }
-.z-list {
-  border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--border);
-  box-shadow: 0 12px 26px -24px rgba(0, 0, 0, 0.7);
-}
+section:not(:first-child) > .z-list-title:first-child, .z-list-title.is-spaced:first-child { margin-top: 18px; }
+.z-list { border-radius: var(--panel-r); overflow: hidden; background: var(--surface); border: var(--panel); box-shadow: var(--drop); }
 .z-list-foot { margin: 5px 6px 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-soft); }
 .z-row {
   position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 7px 12px;
@@ -146,15 +110,19 @@ a.z-row:active, button.z-row:active, .z-row[role="button"]:active { background: 
 .z-row__value { max-width: 48%; font-size: 13px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
 .z-row__chev { flex-shrink: 0; color: var(--ink-soft); opacity: 0.5; }
 .z-row--danger .z-row__label { color: var(--danger); }
-[data-row].is-flash { animation: z-flash 1.8s ease-out; border-radius: 14px; }
+[data-row].is-flash { animation: z-flash 1.8s ease-out; }
 @keyframes z-flash { 0%, 35% { background: color-mix(in srgb, var(--accent) 20%, transparent); } 100% { background: transparent; } }
 .z-row__body { padding: 0 12px 11px 50px; }
+
+/* ---------- XP bar ------------------------------------------------------- */
+.z-xp { height: 8px; border-radius: 5px 3px 5px 3px; overflow: hidden; background: var(--surface-3); box-shadow: 0 0 0 1.5px var(--line); }
+.z-xp i { display: block; height: 100%; transform-origin: 0 50%; background: linear-gradient(180deg, #fff3b8 0 30%, #ffcb2e 30% 70%, #e08a1a 70%); transition: transform 0.8s cubic-bezier(.22, 1, .36, 1); }
 
 /* ---------- Pills & stat chips ------------------------------------------ */
 .z-pill {
   --c: var(--ink-soft);
-  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; white-space: nowrap;
-  font-size: 11px; font-weight: 700; color: color-mix(in srgb, var(--c) 86%, var(--ink)); background: color-mix(in srgb, var(--c) 14%, transparent);
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 3px; border-radius: 6px 4px 7px 4px; white-space: nowrap;
+  font-size: 11px; font-weight: 800; color: var(--ink); background: color-mix(in srgb, var(--c) 34%, var(--surface)); border: 1.5px solid var(--line);
 }
 
 /* ---------- Page entrance ----------------------------------------------- */
@@ -175,24 +143,20 @@ a.z-row:active, button.z-row:active, .z-row[role="button"]:active { background: 
   position: absolute; inset: 0; pointer-events: none; text-align: center;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.z-ring-done { animation: z-breathe 2.6s ease-in-out infinite; }
-@keyframes z-breathe { 50% { opacity: 0.6; } }
 
 /* ---------- Liquid ------------------------------------------------------ */
-.z-liquid {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: -1;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--liq) 40%, transparent), color-mix(in srgb, var(--liq) 18%, transparent));
-  transition: height 1.2s cubic-bezier(.22, 1, .36, 1);
-}
+.z-liquid { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; background: var(--liq-fill); transition: height 1.2s cubic-bezier(.22, 1, .36, 1); --liq-fill: color-mix(in srgb, var(--liq) 62%, var(--surface)); }
+/* Painted water: a flat fill under one ink line, with a lighter band behind. */
 .z-wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 14px; animation: z-wave 6s linear infinite; }
-.z-wave path { fill: color-mix(in srgb, var(--liq) 40%, transparent); }
-.z-wave--back { height: 18px; opacity: 0.5; animation-duration: 9.5s; animation-direction: reverse; }
+.z-wave path { fill: var(--liq-fill); stroke: var(--line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.z-wave--back { height: 20px; animation-duration: 9.5s; animation-direction: reverse; }
+.z-wave--back path { fill: color-mix(in srgb, var(--liq) 26%, var(--surface)); stroke: none; }
 .z-wave.is-still { animation: none; }
 @keyframes z-wave { to { transform: translateX(-50%); } }
 .z-bubbles { position: absolute; inset: 0; overflow: hidden; }
 .z-bubbles i {
   position: absolute; bottom: 4px; width: 6px; height: 6px; border-radius: 50%; opacity: 0;
-  border: 1px solid color-mix(in srgb, #fff 60%, transparent); animation: z-bubble 4.5s ease-in infinite;
+  border: 1.5px solid color-mix(in srgb, #fff 80%, transparent); animation: z-bubble 4.5s ease-in infinite;
 }
 .z-bubbles i:nth-child(1) { left: 18%; }
 .z-bubbles i:nth-child(2) { left: 42%; width: 4px; height: 4px; animation-delay: 1.4s; }
@@ -202,50 +166,51 @@ a.z-row:active, button.z-row:active, .z-row[role="button"]:active { background: 
 
 /* ---------- Motion preferences ------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  .z-aura, .z-embers span, .z-ring-done, .z-stagger > *, .z-wave, .z-bubbles i { animation: none !important; }
+  .z-stagger > *, .z-wave, .z-bubbles i { animation: none !important; }
 }
-html[data-motion="reduce"] .z-aura, html[data-motion="reduce"] .z-embers, html[data-motion="reduce"] .z-wave,
-html[data-motion="reduce"] .z-bubbles, html[data-motion="reduce"] .z-ring-done, html[data-motion="reduce"] .z-stagger > * { animation: none !important; }
-html[data-motion="reduce"] .z-embers { display: none; }
+html[data-motion="reduce"] .z-wave, html[data-motion="reduce"] .z-bubbles, html[data-motion="reduce"] .z-stagger > * { animation: none !important; }
 
 /* ---------- Page chrome ------------------------------------------------- */
 .z-page { padding: 2px 12px 20px; }
 .z-section-title {
   position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 8px; padding: 4px 0 8px;
 }
-/* Redline page title: big condensed caps, tight leading. The eyebrow gets a
-   slanted red slab (parallelogram) — the signature mark of the system. */
-.z-section-title h2 { margin: 3px 0 0; font-size: 30px; font-weight: 900; font-stretch: 74%; line-height: 0.98; letter-spacing: -0.005em; text-transform: uppercase; overflow-wrap: anywhere; }
-.z-section-title__eyebrow { display: flex; align-items: center; gap: 8px; }
-.z-section-title__eyebrow::before { content: ""; width: 14px; height: 9px; background: var(--accent); transform: skewX(-24deg); box-shadow: 0 0 10px var(--ember-glow); }
+/* Page title: a red seal with the page's kanji, a caption, and the name in the
+   poster face over a brush underline. */
+.z-section-title__name { min-width: 0; display: flex; align-items: flex-start; gap: 10px; }
+.z-section-title__name .stamp { width: 44px; height: 44px; margin-top: 2px; font-size: 27px; }
+.z-section-title h2 { display: inline; margin: 0; font-size: 23px; line-height: 1.22; overflow-wrap: anywhere;
+  background: linear-gradient(transparent 68%, color-mix(in srgb, var(--accent) 42%, transparent) 68% 90%, transparent 90%); }
+.z-section-title__eyebrow { display: block; margin-bottom: 1px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .z-section-title__right { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
 
-.z-appbar { display: flex; align-items: center; gap: 8px; height: 46px; padding-left: 12px; background: var(--nav-bg); }
+.z-appbar { display: flex; align-items: center; gap: 8px; height: 48px; padding-left: 12px; }
 .z-appbar__back {
-  flex: none; width: 38px; height: 34px; border-radius: 8px; display: grid; place-items: center; cursor: pointer; padding: 0;
-  color: var(--ink); background: var(--surface-2); border: 1px solid var(--border); transition: transform 0.14s;
+  flex: none; width: 40px; height: 34px; border-radius: 10px 7px 11px 6px; display: grid; place-items: center; cursor: pointer; padding: 0;
+  color: var(--ink); background: var(--surface); border: 2px solid var(--line); box-shadow: var(--drop); transition: transform 0.09s, box-shadow 0.09s;
 }
-.z-appbar__back:active { transform: scale(0.9); }
+.z-appbar__back:active { transform: translate(1px, 2px); box-shadow: none; }
 .z-navstrip { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 6px 12px 6px 0; }
 .z-navstrip::-webkit-scrollbar { display: none; }
 .z-navstrip__chip {
   flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px 0 9px;
-  border-radius: 8px; font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--ink-soft);
-  background: var(--surface); border: 1px solid var(--border); transition: transform 0.14s;
+  border-radius: 9px 6px 10px 6px; font-size: 12.5px; font-weight: 700; white-space: nowrap; color: var(--ink-soft);
+  background: var(--surface); border: 1.5px solid var(--line); transition: transform 0.14s;
 }
 .z-navstrip__chip svg { color: var(--c); }
-.z-navstrip__chip:hover, .z-navstrip__chip.active { color: var(--ink); }
-.z-navstrip__chip.active { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--surface)); }
+.z-navstrip__chip:hover { color: var(--ink); }
+.z-navstrip__chip.active, .z-navstrip__chip.active:hover { color: var(--bg); background: var(--ink); }
+.z-navstrip__chip.active svg { color: inherit; }
 .z-navstrip__chip:active { transform: scale(0.94); }
 
 .z-empty { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 22px 14px; text-align: center; color: var(--ink-soft); }
-.z-empty__icon {
-  width: 68px; height: 68px; margin-bottom: 4px; border-radius: 12px; display: grid; place-items: center; color: var(--accent);
-  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 16px 34px -18px var(--ember-glow);
-}
-.z-empty__icon svg { max-width: 44px; max-height: 44px; }
-.z-empty__title { font-family: var(--font-display); font-stretch: 80%; font-size: 17px; font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
+.z-empty__face { width: 92px; height: 92px; margin-bottom: 2px; border-radius: 50% 46% 52% 48%; overflow: hidden; border: 2.5px solid var(--line); background: repeating-conic-gradient(from 4deg at 50% 60%, color-mix(in srgb, var(--accent) 30%, var(--surface)) 0 6deg, var(--surface-2) 6deg 15deg); }
+.z-empty__who { position: relative; margin-bottom: 4px; }
+.z-empty__face { display: block; }
+.z-empty__face .chr { width: 100%; height: 100%; }
+.z-empty__icon { position: absolute; right: -14px; bottom: -4px; width: 42px; height: 42px; border-radius: 14px 10px 15px 9px; display: grid; place-items: center; color: #17122b; background: #fff; border: 2.5px solid var(--line); }
+.z-empty__icon svg { width: 24px; height: 24px; }
+.z-empty__title { font-family: var(--font-title); font-size: 15px; line-height: 1.3; color: var(--ink); }
 .z-empty__hint { max-width: 290px; font-size: 12.5px; line-height: 1.45; }
 
 .z-pill.is-good { --c: var(--success); }
@@ -253,13 +218,12 @@ html[data-motion="reduce"] .z-embers { display: none; }
 .z-stat { min-height: 88px; }
 
 .z-coach {
-  position: relative; display: flex; align-items: flex-start; gap: 9px; margin: 0 0 10px; padding: 8px 6px 8px 11px;
-  border-radius: 12px; color: var(--ink); background: var(--surface);
-  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  position: relative; display: flex; align-items: flex-start; gap: 9px; margin: 0 0 12px; padding: 9px 6px 9px 12px;
+  border-radius: 20px 16px 22px 14px / 16px 20px 14px 22px; color: var(--ink); background: var(--surface); border: 2.5px solid var(--line);
 }
 .z-coach__ico { flex: none; margin-top: 1px; color: var(--accent); display: grid; place-items: center; }
 .z-coach__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.z-coach__title { font-family: var(--font-display); font-stretch: 80%; font-size: 13px; font-weight: 800; }
+.z-coach__title { font-family: var(--font-title); font-size: 13px; line-height: 1.3; }
 .z-coach__body { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
 .z-coach__foot { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
 .z-coach__next { min-height: 32px; padding: 0 2px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
@@ -270,205 +234,114 @@ html[data-motion="reduce"] .z-embers { display: none; }
 
 /* ---------- antd surfaces, reskinned ------------------------------------ */
 /* Doubled class beats antd's :where()-scoped single class without
-   !important, so per-instance inline styles (hero gradients) still win. */
-.ant-card.ant-card {
-  border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
-  box-shadow: 0 12px 26px -22px rgba(0, 0, 0, 0.7);
-}
-.ant-card.ant-card > .ant-card-head { min-height: 42px; border-bottom: 1px solid var(--border); padding: 0 13px; }
-.ant-card.ant-card > .ant-card-head .ant-card-head-title {
-  display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-stretch: 80%; font-weight: 900; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase;
-}
+   !important, so per-instance inline styles still win. */
+.ant-card.ant-card { border-radius: var(--panel-r); border: var(--panel); background: var(--surface); box-shadow: var(--drop); }
+.ant-card.ant-card > .ant-card-head { min-height: 42px; border-bottom: 1.5px solid var(--border); padding: 0 13px; }
+.ant-card.ant-card > .ant-card-head .ant-card-head-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-title); font-weight: 400; font-size: 13.5px; }
 .ant-card.ant-card > .ant-card-head .ant-card-head-title svg { color: var(--accent); flex-shrink: 0; }
 .ant-card.ant-card > .ant-card-body { padding: 11px 13px; }
 .ant-card-small.ant-card > .ant-card-body { padding: 9px 11px; }
 
-/* ---------- Redline signature marks ------------------------------------- */
-/* A short slanted slab on the top edge of every hero — the same mark as the
-   section-title eyebrow, so every screen carries one recognisable glyph. It
-   takes the hero's own tint (--hc), white on the red ember variant. */
-.z-hero::before {
-  content: ""; position: absolute; z-index: 3; top: 0; left: 18px; width: 54px; height: 3px;
-  background: var(--hc, var(--accent)); transform: skewX(-32deg);
-  box-shadow: 0 0 14px var(--hc, var(--accent)); pointer-events: none;
-}
-.z-hero--ember::before { background: #fff; box-shadow: 0 0 14px rgba(255, 255, 255, 0.7); }
-.z-hero .gothic-eyebrow { font-size: 11px; }
-/* Red on a green or gold glow is hard to read: there the label takes the hero's own colour. */
-.z-hero[style*="--hc"]:not(.z-hero--ember) .gothic-eyebrow { color: color-mix(in srgb, var(--hc) 78%, var(--ink)); }
-
-/* Tiles and list rows press with a quick hard scale + red edge flash. */
-.z-tile--press:active, .z-card--press:active { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
-
-/* Pills and chips: squared, condensed caps — no soft capsules. */
-.z-pill, .z-chip { font-family: var(--font-display); font-stretch: 82%; letter-spacing: 0.05em; text-transform: uppercase; }
-
-/* ---------- Redline compact: HUD layer ---------------------------------- */
-/* Denser screens need structure the eye can find fast, so every surface
-   gets the same instrument-panel cues: lit corner brackets, a racing
-   chevron on heroes, a red rule under page titles, chamfered primaries.
-   All static paint — no animation, no filter, nothing on the compositor. */
-
-/* App backdrop: a faint drafting grid fading out under a red horizon at the
-   top of the screen. Painted once on .app-root (no fixed attachment, which
-   repaints on scroll in Android WebViews). Wallpapers replace it. */
+/* ---------- The page behind the panels ---------------------------------- */
+/* Screentone: rows of dots, heavier towards the top, on flat paper. Painted
+   once on .app-root (no fixed attachment, which repaints on scroll in Android
+   WebViews). Wallpapers replace it. */
 .app-root:not([data-wallpaper]) {
   background:
-    radial-gradient(120% 42% at 50% -8%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--ink) 3.2%, transparent) 1px, transparent 1px) 0 0 / 100% 28px,
-    linear-gradient(90deg, color-mix(in srgb, var(--ink) 3.2%, transparent) 1px, transparent 1px) 0 0 / 28px 100%,
+    linear-gradient(180deg, transparent 0, var(--bg) 62%),
+    radial-gradient(circle, var(--dots) 1.15px, transparent 1.6px) 0 0 / 7px 7px,
+    radial-gradient(circle, var(--dots) 1.15px, transparent 1.6px) 3.5px 3.5px / 7px 7px,
     var(--bg) !important;
 }
-:root:not([data-theme="dark"]) .app-root:not([data-wallpaper]) {
-  background:
-    radial-gradient(120% 42% at 50% -8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px) 0 0 / 100% 28px,
-    linear-gradient(90deg, color-mix(in srgb, var(--ink) 4%, transparent) 1px, transparent 1px) 0 0 / 28px 100%,
-    var(--bg) !important;
-}
-
-/* Corner brackets: top-left and bottom-right corners lit in a thin ink line,
-   like the frame marks on a camera viewfinder. Neutral ink, so red stays a
-   signal. Follows the card's own radius. */
-.z-tile, .hb-tile, .z-list, .hb-agenda, .hb-move, .z-card { position: relative; }
-.z-tile::before, .hb-tile::before, .z-list::before, .hb-agenda::before, .hb-move::before, .z-card::before,
-.z-tile::after, .hb-tile::after, .z-list::after, .hb-agenda::after, .hb-move::after, .z-card::after {
-  content: ""; position: absolute; z-index: 2; width: 14px; height: 14px; pointer-events: none;
-  border: 0 solid color-mix(in srgb, var(--ink) 34%, transparent);
-}
-.z-tile::before, .hb-tile::before, .z-list::before, .hb-agenda::before, .hb-move::before, .z-card::before {
-  top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 11px;
-}
-.z-tile::after, .hb-tile::after, .z-list::after, .hb-agenda::after, .hb-move::after, .z-card::after {
-  right: 0; bottom: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 11px;
-}
-/* Move cards carry their own tint; their brackets take it. */
-.hb-move::before, .hb-move::after { border-color: color-mix(in srgb, var(--c) 70%, transparent); }
-/* Pressed: brackets flare red with the edge ring. */
-.z-tile--press:active::before, .z-tile--press:active::after,
-.hb-tile:active::before, .hb-tile:active::after { border-color: var(--accent); }
-
-/* Racing chevrons in the top-right of every hero, in its own tint. */
-.z-hero {
-  background-image:
-    repeating-linear-gradient(118deg, color-mix(in srgb, var(--hc, var(--accent)) 60%, transparent) 0 3px, transparent 3px 7px),
-    repeating-linear-gradient(118deg, transparent 0 18px, color-mix(in srgb, var(--ink) 2.6%, transparent) 18px 19px),
-    radial-gradient(130% 100% at 0% 0%, color-mix(in srgb, var(--hc, var(--accent)) 16%, transparent) 0%, transparent 55%),
-    linear-gradient(180deg, var(--surface-2), var(--surface));
-  background-size: 36px 8px, auto, auto, auto;
-  background-position: right 13px top 13px, 0 0, 0 0, 0 0;
-  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
-}
-.z-hero--ember {
-  background-image:
-    repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.7) 0 3px, transparent 3px 7px),
-    repeating-linear-gradient(118deg, transparent 0 16px, rgba(255, 255, 255, 0.06) 16px 17px),
-    linear-gradient(118deg, transparent 58%, rgba(0, 0, 0, 0.32) 58%),
-    var(--hero);
-  background-size: 36px 8px, auto, auto, auto;
-  background-position: right 13px top 13px, 0 0, 0 0, 0 0;
-  background-repeat: no-repeat, repeat, no-repeat, no-repeat;
-}
-/* Heroes whose head row has controls on the right hide the chevrons. */
-.z-hero:has(.z-hero__head > :nth-child(2)) { background-size: 0 0, auto, auto, auto; }
-
-/* Page titles: a red rule that runs out from under the title and fades. */
-.z-section-title > :first-child { position: relative; padding-bottom: 6px; }
-.z-section-title > :first-child::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: min(160px, 70%); height: 2px;
-  background: linear-gradient(90deg, var(--accent) 0 22px, color-mix(in srgb, var(--accent) 35%, transparent) 22px, transparent);
-}
-
-/* Primary buttons: a chamfered bottom-right corner — the cut that makes them
-   read as hardware, not a web button. clip-path drops the outer glow, so
-   the glow moves inside as a top highlight. */
-.z-btn--solid, .ant-btn.ant-btn-primary:not(.ant-btn-circle):not(.ant-btn-icon-only) {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
-}
+@media (prefers-contrast: more) { .app-root:not([data-wallpaper]) { background: var(--bg) !important; } }
 
 /* Big numerals: a hair of extra condensing at the largest sizes so more
    digits fit in a compact tile without wrapping. */
 .z-hero__big, .z-tile__big b, .hb-tile__big .display { font-feature-settings: "tnum" 1, "ss01" 1; }
 
 /* List rows press into a red left edge — quick, readable feedback. */
-a.z-row:active, button.z-row:active, .z-row[role="button"]:active {
-  box-shadow: inset 2px 0 0 var(--accent);
-}
-
-@media (prefers-contrast: more) {
-  .app-root:not([data-wallpaper]) { background: var(--bg) !important; }
-}
+a.z-row:active, button.z-row:active, .z-row[role="button"]:active { box-shadow: inset 4px 0 0 var(--accent); }
 
 /* ---------- Tach (rev-counter progress) --------------------------------- */
 .z-tach { position: relative; flex-shrink: 0; }
 .z-tach svg { display: block; overflow: visible; }
-.z-tach__seg { stroke: color-mix(in srgb, var(--ink) 13%, transparent); transition: stroke 0.3s; }
-.z-tach__seg.is-on { stroke: var(--ink); }
+.z-tach__ink { stroke: var(--line); }
+.z-tach__seg { stroke: var(--surface-3); transition: stroke 0.3s; }
+.z-tach__seg.is-on { stroke: var(--gold-fill); }
 .z-tach__seg.is-on.is-hot { stroke: var(--accent); }
-.z-tach__seg.is-tip { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 80%, transparent)); }
-.z-tach__red { stroke: var(--accent); opacity: 0.75; }
-.z-tach.is-full .z-tach__seg.is-on { stroke: var(--volt); }
-.z-tach.is-full .z-tach__red { stroke: var(--volt); }
+.z-tach.is-full .z-tach__seg.is-on { stroke: var(--volt-fill); }
 .z-tach__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
 .z-tach__center b { font-family: var(--font-display); font-stretch: 70%; font-size: 30px; font-weight: 900; line-height: 0.9; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.z-tach__center span { margin-top: 3px; font-family: var(--font-display); font-stretch: 78%; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.z-tach__center span { margin-top: 3px; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
 
 /* ---------- Stepper ------------------------------------------------------ */
-.z-step { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: stretch; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); overflow: hidden; }
-.z-step:focus-within { border-color: var(--accent); }
+.z-step { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: stretch; border: 2px solid var(--line); border-radius: 12px 8px 13px 7px; background: var(--surface-2); overflow: hidden; }
+.z-step:focus-within { box-shadow: 0 0 0 2px var(--accent); }
 .z-step__btn { min-height: 48px; display: grid; place-items: center; border: 0; background: none; color: var(--ink); cursor: pointer; touch-action: manipulation; }
 .z-step__btn:active { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .z-step__btn:focus-visible { outline-offset: -3px; }
-.z-step__mid { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 0 6px; border-inline: 1px solid var(--border); }
+.z-step__mid { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px 0 6px; border-inline: 1.5px solid var(--line); background: var(--surface); }
 .z-step__mid .ant-input-number.ant-input-number { width: 100%; min-height: 0; border: 0 !important; background: none !important; box-shadow: none !important; }
 .z-step__mid .ant-input-number-input.ant-input-number-input { height: 26px; padding: 0; text-align: center; font-family: var(--font-display); font-stretch: 74%; font-size: 24px !important; font-weight: 900; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--ink); }
 .z-step--big .z-step__mid .ant-input-number-input.ant-input-number-input { height: 46px; font-stretch: 68%; font-size: 48px !important; line-height: 46px; }
-.z-step__unit { font-family: var(--font-display); font-stretch: 78%; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+.z-step__unit { font-size: 11px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 
 /* ---------- Primary action ----------------------------------------------- */
-/* The one big button on a screen: hard red slab, chamfered like a pit board. */
+/* The one big button on a screen: white lettering in its own ink line on a
+   painted slab with a gloss stroke, the way a title card is lettered. */
 .z-go {
-  width: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 0; cursor: pointer;
-  font-family: var(--font-display); font-stretch: 78%; font-size: 18px; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: #fff;
-  background: repeating-linear-gradient(118deg, transparent 0 14px, rgba(255, 255, 255, 0.07) 14px 15px), var(--accent);
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-  transition: transform 0.12s cubic-bezier(.22, 1, .36, 1), filter 0.15s; -webkit-tap-highlight-color: transparent;
+  position: relative; width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0 18px 3px; cursor: pointer;
+  border: 2.5px solid var(--line); border-radius: 17px 12px 18px 11px / 12px 17px 11px 18px; overflow: hidden;
+  font-family: var(--font-title); font-weight: 400; font-size: 17px; color: #fff; background: var(--accent);
+  box-shadow: inset 0 -6px 0 rgba(20, 4, 40, 0.3), inset 0 2.5px 0 rgba(255, 255, 255, 0.4), 2px 3px 0 var(--line);
+  text-shadow: 1.5px 1.5px 0 var(--line), -1.5px 1.5px 0 var(--line), 1.5px -1.5px 0 var(--line), -1.5px -1.5px 0 var(--line), 0 2px 0 var(--line), 2px 0 0 var(--line), -2px 0 0 var(--line), 0 -2px 0 var(--line);
+  transition: transform 0.09s ease, box-shadow 0.09s ease; -webkit-tap-highlight-color: transparent;
 }
-.z-go:active { transform: scale(0.98); filter: brightness(1.12); }
+.z-go::before { content: ""; position: absolute; top: 5px; left: 14px; width: 30px; height: 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.75); transform: skewX(-30deg); box-shadow: 26px 0 0 -0.5px rgba(255, 255, 255, 0.75); clip-path: inset(-1px -40px -1px 0); }
+.z-go svg { flex-shrink: 0; filter: drop-shadow(1.2px 1.2px 0 var(--line)) drop-shadow(-0.8px -0.8px 0 var(--line)); }
+.z-go:active { transform: translate(1px, 3px); box-shadow: inset 0 -3px 0 rgba(20, 4, 40, 0.3), inset 0 2.5px 0 rgba(255, 255, 255, 0.4), 0 0 0 var(--line); }
 .z-go:disabled { opacity: 0.4; cursor: default; transform: none; }
-.z-go:focus-visible { outline-offset: -5px; outline-color: #fff; }
-.z-go--ink { color: var(--bg); background: var(--ink); }
-.z-go--volt { color: #0b0f00; background: var(--volt); }
-:root:not([data-theme="dark"]) .z-go--volt { color: #fff; }
+.z-go:focus-visible { outline-offset: 3px; }
+.z-go--ink { background: #5a4fa0; }
+.z-go--volt { background: var(--volt-fill); }
 
 /* ---------- Small-choice row (one of a few) ------------------------------ */
 .z-pick { display: flex; gap: 6px; }
 .z-pick button {
-  flex: 1; min-width: 0; min-height: 40px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--ink-soft);
+  flex: 1; min-width: 0; min-height: 40px; padding: 0 8px; border: 1.5px solid var(--line); border-radius: 9px 7px 10px 6px; background: var(--surface-2); color: var(--ink-soft);
   font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: background 0.15s, color 0.15s;
 }
 .z-pick button:active { transform: scale(0.97); }
 .z-pick button[aria-pressed="true"], .z-pick button[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 
 /* ---------- New version bar ---------------------------------------------- */
-.up { position: fixed; z-index: 44; bottom: calc(var(--nav-offset) + 8px); left: max(12px, calc(50vw - var(--col-half) + 12px)); right: max(12px, calc(50vw - var(--col-half) + 12px)); display: flex; align-items: center; gap: 9px; min-height: 56px; padding: 0 10px 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6); font-size: 13.5px; font-weight: 600; }
+.up { position: fixed; z-index: 44; bottom: calc(var(--nav-offset) + 8px); left: max(12px, calc(50vw - var(--col-half) + 12px)); right: max(12px, calc(50vw - var(--col-half) + 12px)); display: flex; align-items: center; gap: 9px; min-height: 56px; padding: 0 10px 0 14px; border: var(--panel); border-radius: var(--panel-r); background: var(--surface-2); box-shadow: var(--drop); font-size: 13.5px; font-weight: 600; }
 .up svg { flex-shrink: 0; color: var(--accent); }
 .up span { flex: 1; min-width: 0; }
 .z-pick--wrap { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 /* ---------- Loading ------------------------------------------------------ */
-.z-loading { display: inline-flex; gap: 5px; padding: 8px; animation: z-loading-in .2s .25s both; }
-.z-loading i { width: 9px; height: 15px; border-radius: 2px; transform: skewX(-12deg); background: var(--surface-3); animation: z-loading .9s ease-in-out infinite; }
-@keyframes z-loading { 0%, 60%, 100% { background: var(--surface-3); } 25% { background: var(--accent); box-shadow: 0 0 10px var(--ember-glow); } }
+/* The runner's own rules come with the page: see bootLoader in vite.config.ts. */
+.z-loading { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; font-weight: 800; animation: z-loading-in .2s .25s both; }
+.z-loading .run { width: 84px; }
+.z-loading i { display: inline-block; width: 4px; height: 4px; margin-left: 3px; border-radius: 50%; background: currentColor; animation: z-loading .78s steps(1) infinite; }
+.z-loading i:nth-child(2) { animation-delay: .13s; } .z-loading i:nth-child(3) { animation-delay: .26s; }
+@keyframes z-loading { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 @keyframes z-loading-in { from { opacity: 0; } }
 
 /* ---------- Quick log ---------------------------------------------------- */
 .ql-water { display: grid; grid-template-columns: 28px repeat(3, 1fr); align-items: center; gap: 8px; margin: 4px 0 10px; color: var(--info); }
-.ql-water button { height: 52px; border: 1px solid color-mix(in srgb, var(--info) 35%, var(--border)); border-radius: 10px; background: color-mix(in srgb, var(--info) 12%, var(--surface-2)); color: var(--ink); font: 900 21px var(--font-display); font-stretch: 78%; cursor: pointer; }
+.ql-water button { height: 52px; border: 2px solid var(--line); border-radius: 13px 9px 14px 8px; background: color-mix(in srgb, var(--info) 40%, var(--surface)); box-shadow: var(--drop); color: var(--ink); font: 900 21px var(--font-display); font-stretch: 78%; cursor: pointer; }
 .ql-water small { margin-left: 2px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .ql-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.ql-grid button { display: grid; justify-items: center; align-content: center; gap: 6px; height: 78px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: 800 14px var(--font-display); font-stretch: 85%; cursor: pointer; }
+.ql-grid button { display: grid; justify-items: center; align-content: center; gap: 6px; height: 80px; border: 2px solid var(--line); border-radius: 13px 9px 14px 8px; background: color-mix(in srgb, var(--c) 22%, var(--surface)); color: var(--ink); font: 700 13px var(--font-body); cursor: pointer; }
 .ql-grid svg { color: var(--c); }
 .ql-water button:active, .ql-grid button:active { transform: scale(.95); }
-.ql-search { display: flex; align-items: center; gap: 9px; width: 100%; height: 48px; margin-top: 10px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-3); color: var(--ink-soft); font: 600 15px Inter, sans-serif; cursor: pointer; }
+.ql-search { display: flex; align-items: center; gap: 9px; width: 100%; height: 48px; margin-top: 10px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-3); color: var(--ink-soft); font: 600 15px var(--font-body); cursor: pointer; }
+
+.z-page.z-lost { position: relative; width: calc(100% - 24px); margin-inline: auto; overflow: hidden; isolation: isolate; min-height: 560px; margin-block: 8px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; border: 2.5px solid var(--line); border-radius: 22px 15px 24px 13px; box-shadow: 2px 3px 0 var(--line); }
+.z-lost__scene { position: absolute; inset: 0; z-index: -2; }
+.z-lost__who { position: absolute; z-index: -1; right: -8%; bottom: -3%; width: 82%; height: 74%; }
+.z-lost > b { font-family: var(--font-title); font-weight: 400; font-size: 82px; line-height: 1; color: #ffcb2e; text-shadow: 3px 3px 0 #06030f, -3px 3px 0 #06030f, 3px -3px 0 #06030f, -3px -3px 0 #06030f, 0 5px 0 #06030f; }
+.z-lost .bubble { max-width: 210px; }
+.z-lost > .z-btn { margin-top: auto; }

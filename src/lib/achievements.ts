@@ -9,11 +9,11 @@ export type Tier = "bronze" | "silver" | "gold" | "platinum" | "mythic";
 export const TIER_RANK: Record<Tier, number> = { bronze: 1, silver: 2, gold: 3, platinum: 4, mythic: 5 };
 
 export const TIER_META: Record<Tier, { label: string; grad: string; ring: string; glow: string }> = {
-  bronze:   { label: "Bronze",   grad: "linear-gradient(135deg,#7a5230,#c98a4b)", ring: "#c98a4b", glow: "rgba(201,138,75,0.45)" },
-  silver:   { label: "Silver",   grad: "linear-gradient(135deg,#727d86,#cdd6dd)", ring: "#cdd6dd", glow: "rgba(205,214,221,0.40)" },
-  gold:     { label: "Gold",     grad: "linear-gradient(135deg,#b8860b,#ffd76b)", ring: "#ffd76b", glow: "rgba(255,215,107,0.50)" },
-  platinum: { label: "Iron",     grad: "linear-gradient(135deg,#4a4550,#a8a2b0)", ring: "#a8a2b0", glow: "rgba(168,162,176,0.45)" },
-  mythic:   { label: "Mythic",   grad: "linear-gradient(135deg,#1a0509,#6e0f1c 55%,#ff2740)", ring: "#ff2740", glow: "rgba(216,31,52,0.60)" },
+  bronze:   { label: "Bronze",   grad: "linear-gradient(118deg,#eab878 0 28%,#c98a4b 28% 66%,#8a552a 66%)", ring: "#c98a4b", glow: "rgba(201,138,75,0.45)" },
+  silver:   { label: "Silver",   grad: "linear-gradient(118deg,#ffffff 0 28%,#c3ced9 28% 66%,#8494a6 66%)", ring: "#cdd6dd", glow: "rgba(205,214,221,0.40)" },
+  gold:     { label: "Gold",     grad: "linear-gradient(118deg,#fff3b8 0 28%,#ffcb2e 28% 66%,#d98a10 66%)", ring: "#ffd76b", glow: "rgba(255,215,107,0.50)" },
+  platinum: { label: "Iron",     grad: "linear-gradient(118deg,#c9c2dc 0 28%,#8f86ab 28% 66%,#5c5478 66%)", ring: "#a8a2b0", glow: "rgba(168,162,176,0.45)" },
+  mythic:   { label: "Mythic",   grad: "linear-gradient(118deg,#ff9a8a 0 28%,#ff4a5d 28% 66%,#a8123f 66%)", ring: "#ff4a5d", glow: "rgba(255,74,93,0.60)" },
 };
 
 export type AchGroup =

@@ -14,10 +14,10 @@ import { useDraft } from "./useDraft";
 // it stays honest if the palette changes.
 function ThemePreview({ mode }: { mode: "dark" | "light" }) {
   const dark = mode === "dark";
-  const bg = dark ? "#050506" : "#f3f3f4";
-  const surface = dark ? "#101013" : "#ffffff";
-  const ink = dark ? "#f6f6f7" : "#0b0b0d";
-  const accent = dark ? "#ff2a3c" : "#d40d26";
+  const bg = dark ? "#181233" : "#dbe6fb";
+  const surface = dark ? "#271f4b" : "#ffffff";
+  const ink = dark ? "#fbf8ff" : "#17122b";
+  const accent = dark ? "#ff4a5d" : "#d4102c";
   return (
     <div className="zs-preview" style={{ background: bg }}>
       <div className="zs-preview__card" style={{ background: surface }}>
@@ -31,7 +31,7 @@ function ThemePreview({ mode }: { mode: "dark" | "light" }) {
           <i style={{ background: ink, width: "45%", opacity: 0.35 }} />
         </div>
       </div>
-      <div className="zs-preview__hero" style={{ background: `linear-gradient(135deg, #1a0509, #6e0f1c 55%, ${accent})` }} />
+      <div className="zs-preview__hero" style={{ background: `repeating-conic-gradient(from 4deg at 110% 100%, ${accent} 0 4deg, color-mix(in srgb, ${accent} 70%, #fff) 4deg 9deg)` }} />
       <div className="zs-preview__row">
         <span style={{ background: surface }} /><span style={{ background: surface }} />
       </div>
@@ -69,7 +69,7 @@ export function AppearancePane() {
             <ThemePreview mode={m} />
             <span className="zs-theme__label">
               {m === "dark" ? <TbMoonStars size={15} /> : <TbSun size={15} />}
-              {m === "dark" ? "Gothic dark" : "Light"}
+              {m === "dark" ? "Night" : "Day"}
               {mode === m && (
                 <motion.span layoutId="zs-theme-check" className="zs-theme__check" transition={{ type: "spring", stiffness: 500, damping: 32 }}>
                   <TbCheck size={12} />

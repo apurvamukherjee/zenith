@@ -177,7 +177,7 @@ export function VoiceLogModal({ open, onClose }: Props) {
               : "Tap to speak"}
           </div>
           {transcript && (
-            <div style={{ background: "var(--bg)", border: "1px solid var(--border)", borderRadius: 10,
+            <div style={{ background: "var(--bg)", border: "var(--panel)", borderRadius: "var(--panel-r)",
               padding: "8px 12px", marginBottom: 10, textAlign: "left" }}>
               <div style={{ fontSize: 12, color: "var(--ink-soft)", fontWeight: 700 }}>You said</div>
               <div style={{ fontSize: 14 }}>{transcript}</div>

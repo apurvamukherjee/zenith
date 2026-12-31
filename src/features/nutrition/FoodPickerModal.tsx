@@ -276,8 +276,8 @@ function FoodDetail({ food, amount, setAmount, mealType, setMealType, hideMealTy
       </div>
 
       {preview && (
-        <div style={{ background: "var(--bg)", borderRadius: 12, padding: "10px 12px", marginBottom: 12,
-          border: "1px solid var(--border)" }}>
+        <div style={{ background: "var(--bg)", borderRadius: "var(--panel-r)", padding: "10px 12px", marginBottom: 12,
+          border: "var(--panel)" }}>
           <div style={{ fontSize: 12, color: "var(--ink-soft)", fontWeight: 700, marginBottom: 4 }}>You'll add</div>
           <div className="display" style={{ fontSize: 20, fontWeight: 800, color: "var(--accent)" }}>
             {preview.kcal} <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>kcal</span>

@@ -54,8 +54,8 @@ export function CalendarSearchSheet({ open, onClose, onJumpTo }: Props) {
             return (
               <button key={t.id} onClick={() => onJumpTo(t)} style={{
                 display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left",
-                padding: "9px 10px", marginBottom: 4, borderRadius: 10,
-                background: "var(--bg)", border: "1px solid var(--border)",
+                padding: "9px 10px", marginBottom: 4, borderRadius: "var(--panel-r)",
+                background: "var(--bg)", border: "var(--panel)",
                 borderLeft: `3px solid ${list?.color ?? "var(--border)"}`, cursor: "pointer",
               }}>
                 <div style={{ flex: 1, minWidth: 0 }}>

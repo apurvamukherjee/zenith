@@ -11,7 +11,7 @@ export function AvatarFrame({ frameId, children }: { frameId?: string; children:
   return (
     <div style={{
       display: "inline-flex", borderRadius: "50%", padding: 3,
-      background: frame.grad, boxShadow: `0 4px 18px ${frame.glow}`,
+      background: frame.grad, boxShadow: "0 0 0 2px var(--line)",
       flexShrink: 0,
     }}>
       <div style={{ borderRadius: "50%", background: "var(--bg)", padding: 2, display: "inline-flex" }}>

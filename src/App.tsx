@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig } from "framer-motion";
 import { getTheme, type Mode } from "./theme";
 import { useSetting } from "./hooks/useSettings";
 import { AppShell } from "./components/AppShell";
-import { SplashScreen } from "./components/SplashScreen";
+import { Opening } from "./components/Opening";
 import { Loading } from "./components/ui/Loading";
 import { OnboardingFlow } from "./features/onboarding/OnboardingFlow";
 import { seedIfEmpty } from "./config/seedProgram";
@@ -14,11 +14,14 @@ import { seedExpenseCategories } from "./config/expenseCategories";
 import { weighOldSets } from "./features/gym/session";
 import { accentById, DEFAULT_ACCENT } from "./lib/rewardVault";
 import { hideNativeSplash } from "./lib/nativeShell";
+import { cacheLook } from "./features/character/lookCache";
+import { parseLook } from "./lib/character/look";
 
 export default function App() {
-  // The splash plays once per app open (sessionStorage dies with the tab or
-  // the app process), never on refresh. It also stays up, on its last frame,
-  // until seeding is done, so a slow phone never drops to a bare loader.
+  // The opening plays once per app open (sessionStorage dies with the tab or
+  // the app process), never on refresh. The app mounts underneath it as soon as
+  // the data is there. If that takes longer than the show, the title stays up,
+  // so a slow phone never drops to a bare loader.
   const [splashTimerDone, setSplashTimerDone] = useState(() => {
     try { return sessionStorage.getItem("zenith:splash-session") === "1"; } catch { return false; }
   });
@@ -41,11 +44,15 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", resolved);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", resolved === "dark" ? "#050506" : "#d40d26");
+    if (meta) meta.setAttribute("content", resolved === "dark" ? "#181233" : "#dbe6fb");
     // Paint-cache only (Dexie stays the source of truth): lets the inline script
     // in index.html set the right theme before React mounts, killing the flash.
     try { localStorage.setItem("zenith-theme", resolved); } catch { /* ignore */ }
   }, [resolved]);
+
+  // The first frame after the next open is drawn before the database is up.
+  const lookJson = String(useSetting("characterLook"));
+  useEffect(() => { if (lookJson) cacheLook(parseLook(lookJson)); }, [lookJson]);
 
   // Reward Vault — equipped accent theme. Only ever touches --accent (never
   // --hero, which stays dark always). Clearing the inline override for
@@ -103,7 +110,7 @@ export default function App() {
     <ConfigProvider theme={getTheme(resolved, accentHex)}>
       <AntApp>
         <AnimatePresence>
-          {!ready && <SplashScreen key="splash" onDone={endSplash} />}
+          {!ready && <Opening key="opening" onDone={endSplash} waiting={splashTimerDone} />}
         </AnimatePresence>
         {showOnboarding && <OnboardingFlow onDone={() => setShowOnboarding(false)} />}
         {/* Gate routing behind seed completion so hooks don't query empty tables */}

@@ -75,7 +75,7 @@ export function GoalDetailSheet({ open, onClose, goal }: Props) {
               <button onClick={() => toggle(m)} aria-label={m.status === "done" ? "Mark not done" : "Mark done"}
                 style={{
                   width: 22, height: 22, borderRadius: 6, flexShrink: 0, cursor: "pointer",
-                  border: `1.5px solid ${m.status === "done" ? "var(--teal)" : "var(--border)"}`,
+                  border: `1.5px solid ${m.status === "done" ? "var(--teal)" : "var(--line)"}`,
                   background: m.status === "done" ? "var(--teal)" : "transparent",
                   display: "flex", alignItems: "center", justifyContent: "center",
                 }}>

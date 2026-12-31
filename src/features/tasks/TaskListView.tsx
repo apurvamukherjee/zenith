@@ -78,13 +78,13 @@ export function TaskListView() {
 
       {/* Tasks tied to a place */}
       {placed.length > 0 && (
-        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-soft)", marginBottom: 10, padding: "6px 10px", background: "var(--surface)", borderRadius: 8, border: "1px solid var(--border)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--ink-soft)", marginBottom: 10, padding: "6px 10px", background: "var(--surface)", borderRadius: 8, border: "var(--panel)" }}>
           <TbMapPin size={13} style={{ flexShrink: 0 }} /> {placed.map((t) => `${t.title} (${t.location})`).join(", ")}
         </div>
       )}
 
       {/* Quick add */}
-      <div style={{ display: "flex", gap: 8, marginBottom: 12, background: "var(--surface)", borderRadius: 12, padding: "8px 10px", border: "1px solid var(--border)" }}>
+      <div style={{ display: "flex", gap: 8, marginBottom: 12, background: "var(--surface)", borderRadius: "var(--panel-r)", padding: "8px 10px", border: "var(--panel)" }}>
         <input value={input} onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleQuickAdd()}
           placeholder={`Add to ${list.name}...`}
@@ -170,7 +170,7 @@ function TaskRowWithDeps({ task, list, allTasks }: { task: TaskDto; list: { colo
       style={{
         display: "flex", alignItems: "center", gap: 8,
         padding: "8px 10px", marginBottom: 3, borderRadius: 8,
-        background: "var(--surface)", border: "1px solid var(--border)",
+        background: "var(--surface)", border: "var(--panel)",
         borderLeft: `3px solid ${list.color}`,
         opacity: isBlocked ? 0.4 : 1,
         pointerEvents: isBlocked ? "none" : "auto",

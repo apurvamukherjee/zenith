@@ -27,9 +27,9 @@ export function FuelHero({ meals, proteinTarget, fatTarget, carbTarget, kcalTarg
     <Hero eyebrow="Today's fuel" color="var(--teal)" className="nu-hero"
       right={<span className="z-pill" style={{ "--c": left ? "var(--ink-soft)" : "var(--success)" } as CSSProperties}>{left ? `${left} kcal to go` : "Surplus hit"}</span>}>
       <div className="nu-hero__body">
-        <Rings size={142} stroke={9.5} gap={3} reduced={reduced}
+        <Rings size={148} stroke={9} gap={2.5} reduced={reduced}
           rings={rows.map((r) => ({ key: r.key, pct: r.t > 0 ? (r.v / r.t) * 100 : 0, color: r.c }))}>
-          <div className="nu-hero__kcal display"><AnimatedNumber value={Math.round(kcal)} /></div>
+          <div className="nu-hero__kcal"><AnimatedNumber value={Math.round(kcal)} /></div>
           <div className="nu-hero__unit">kcal</div>
         </Rings>
         <ul className="nu-legend-rows">

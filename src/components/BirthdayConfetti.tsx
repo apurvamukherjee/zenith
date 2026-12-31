@@ -7,7 +7,7 @@ import { todayKey } from "../lib/date.utils";
 import { todayMonthDay } from "../lib/easterEggs";
 
 // Egg #7 — logs a *set today* on the user's configured birthday → rain
-// 30 s of red confetti flakes over the whole app. Configured via
+// 30 s of confetti flakes over the whole app. Configured via
 // Settings → Profile → Birthday (MM-DD). Idempotent: fires once per birthday.
 
 interface Flake { id: number; x: number; delay: number; drift: number; rot: number; }
@@ -64,8 +64,8 @@ export function BirthdayConfetti() {
           transition={{ duration: 6 + Math.random() * 3, delay: f.delay, repeat: Infinity, repeatDelay: 0, ease: "linear" }}
           style={{
             position: "absolute", left: `${f.x}%`, top: 0,
-            width: 8, height: 12, borderRadius: 2,
-            background: Math.random() < 0.7 ? "#ff2a3c" : "#ffb02e",
+            width: 10, height: 14, borderRadius: 2,
+            background: ["#ff4a5d", "#ffcb45", "#6fcbff", "#ff9cc7", "#82f2a6"][f.id % 5], border: "1.5px solid #17122b",
           }}
         />
       ))}

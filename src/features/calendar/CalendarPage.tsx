@@ -288,7 +288,7 @@ export function CalendarPage() {
             const counts = g.id ? milestoneCounts.get(g.id) : undefined;
             return (
               <div key={g.id} {...pressable(() => setGoalDetail(g))}
-                style={{ background: "var(--surface)", borderRadius: 12, padding: "8px 12px", whiteSpace: "nowrap", border: "1px solid var(--border)", cursor: "pointer" }}>
+                style={{ background: "var(--surface)", borderRadius: "var(--panel-r)", padding: "8px 12px", whiteSpace: "nowrap", border: "var(--panel)", cursor: "pointer" }}>
                 <div style={{ fontSize: 12, color: "var(--ink-soft)", display: "flex", alignItems: "center", gap: 4 }}><TbFlag size={12} />{g.title}</div>
                 <div style={{ fontWeight: 800, color: "var(--accent)", fontSize: 14 }}>
                   {daysUntil(g.date) === 0 ? "Today!" : `${daysUntil(g.date)}d away`}
@@ -456,8 +456,8 @@ export function CalendarPage() {
       <CalendarSearchSheet open={searchOpen} onClose={() => setSearchOpen(false)} onJumpTo={jumpToSearchResult} />
 
       {view === "month" && rangeStats && (
-        <div style={{ position: "fixed", bottom: "calc(var(--nav-offset) + 4px)", left: 16, right: 16, background: "var(--surface)", borderRadius: 14,
-          padding: "12px 16px", boxShadow: "0 8px 30px rgba(0,0,0,0.25)", border: "1px solid var(--border)", zIndex: 40 }}>
+        <div style={{ position: "fixed", bottom: "calc(var(--nav-offset) + 4px)", left: 16, right: 16, background: "var(--surface)", borderRadius: "var(--panel-r)",
+          padding: "12px 16px", boxShadow: "var(--drop)", border: "var(--panel)", zIndex: 40 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <div>
               <div style={{ fontSize: 12, color: "var(--ink-soft)" }}>{dayjs(rangeStats.from).format("D MMM")} – {dayjs(rangeStats.to).format("D MMM")}</div>
@@ -519,7 +519,7 @@ function AddGoalModal({ open, onClose }: { open: boolean; onClose: () => void })
       <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 8 }}>
         <Input placeholder="e.g. Half marathon, Final exam" value={title} onChange={(e) => setTitle(e.target.value)} />
         <input type="date" value={date} onChange={(e) => setDate(e.target.value)}
-          style={{ padding: 8, borderRadius: 8, border: "1px solid var(--border)", background: "var(--bg)", color: "var(--ink)" }} />
+          style={{ padding: 8, borderRadius: 8, border: "var(--panel)", background: "var(--bg)", color: "var(--ink)" }} />
       </div>
     </Modal>
   );

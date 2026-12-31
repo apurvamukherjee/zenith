@@ -84,7 +84,7 @@ export function WaterPage() {
       <div style={{ position: "relative" }}>
         <SectionTitle eyebrow="Hydration" title="Water" />
 
-        <Hero color="var(--info)" color2="var(--info)" embers={false} className="wp-hero"
+        <Hero color="var(--info)" className="wp-hero"
           eyebrow="Today"
           right={<span className="z-pill" style={{ "--c": STATUS[status].c } as CSSProperties}>{STATUS[status].label}</span>}>
           <Liquid pct={pct} color={status === "done" ? "var(--success)" : "var(--info)"} reduced={reduced} min={4} />
@@ -116,7 +116,7 @@ export function WaterPage() {
         <div className="wp-custom">
           <SmartInputNumber placeholder="Custom amount" value={custom} onChange={(v) => setCustom(v == null ? undefined : Number(v))}
             min={1} max={5000} controls={false} suffix="ml" aria-label="Custom water amount" style={{ flex: 1 }} />
-          <button type="button" className="z-btn z-btn--solid" style={{ "--c": "var(--info)" } as CSSProperties} disabled={!custom}
+          <button type="button" className="z-btn z-btn--solid z-btn--tint" style={{ "--c": "var(--info)" } as CSSProperties} disabled={!custom}
             onClick={() => { if (custom) { void log(custom); setCustom(undefined); } }}>
             Add
           </button>

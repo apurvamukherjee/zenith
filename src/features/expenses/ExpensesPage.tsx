@@ -63,7 +63,7 @@ export function ExpensesPage() {
         <button type="button" className="z-btn" onClick={() => setBudgetsOpen(true)}><TbSettings2 size={16} /> Budgets</button>
       } />
 
-      <Hero color="var(--success)" color2="var(--gold)" eyebrow={dayjs().format("MMMM")} className="ex-hero"
+      <Hero color="var(--success)" eyebrow={dayjs().format("MMMM")} className="ex-hero"
         right={<span className="z-pill">{daysLeft} day{daysLeft === 1 ? "" : "s"} left</span>}>
         <div className="ex-hero__row">
           <Donut slices={slices} reduced={reduced}>
@@ -113,7 +113,7 @@ export function ExpensesPage() {
         </>
       )}
 
-      <button type="button" className="z-btn z-btn--solid z-btn--block ex-log" style={{ "--c": "var(--success)" } as CSSProperties} onClick={() => setEntryOpen(true)}>
+      <button type="button" className="z-btn z-btn--solid z-btn--tint z-btn--block ex-log" style={{ "--c": "var(--success)" } as CSSProperties} onClick={() => setEntryOpen(true)}>
         <TbPlus size={18} /> Log an expense
       </button>
 

@@ -13,14 +13,13 @@ export function MountainGrows() {
     const N = Math.min(10, peaks);
     const arr: Array<{ cx: number; h: number; w: number; fill: string }> = [];
     for (let i = 0; i < N; i++) {
-      const cx = 30 + (i * 240) / Math.max(1, N - 0.4);
+      const cx = N === 1 ? 128 : 30 + (i * 240) / Math.max(1, N - 0.4);
       const rand = seed(i * 137.5); // deterministic
       const h = 55 + rand * 30;                       // 55–85
       const w = 45 + rand * 25;                       // 45–70
-      const alpha = 0.35 + (i / N) * 0.55;
       arr.push({
         cx, h, w,
-        fill: `rgba(255,39,64,${alpha.toFixed(2)})`,
+        fill: ["#7a86c9", "#5b67b4", "#8f7bc4"][i % 3],
       });
     }
     // Sort so back peaks paint first.
@@ -28,36 +27,21 @@ export function MountainGrows() {
   }, [peaks]);
 
   return (
-    <div style={{
-      background: "linear-gradient(180deg,#08080a 0%,#1a0509 100%)",
-      borderRadius: 12, padding: "14px 12px 0", overflow: "hidden",
-      border: "1px solid var(--border)",
-    }}>
-      <svg viewBox="0 0 300 120" width="100%" height="140" preserveAspectRatio="xMidYMax meet">
-        {/* Distant haze */}
-        <rect x={0} y={0} width={300} height={120} fill="url(#haze)" />
-        <defs>
-          <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgba(255,39,64,0.04)" />
-            <stop offset="100%" stopColor="rgba(255,39,64,0)" />
-          </linearGradient>
-        </defs>
-        {slots.map((s, i) => (
-          <polygon
-            key={i}
-            points={`${s.cx - s.w / 2},110 ${s.cx},${110 - s.h} ${s.cx + s.w / 2},110`}
-            fill={s.fill}
-            stroke="rgba(255,255,255,0.05)"
-            strokeWidth={0.6}
-          />
-        ))}
-        {/* Ground */}
-        <rect x={0} y={110} width={300} height={10} fill="#08080a" />
+    <div style={{ background: "linear-gradient(180deg, #2f8fe8, #bfe3ff)", borderRadius: "var(--panel-r)", overflow: "hidden", border: "var(--panel)", boxShadow: "var(--drop)" }}>
+      <svg viewBox="0 0 300 112" width="100%" height="140" preserveAspectRatio="xMidYMax slice" aria-hidden>
+        <circle cx={250} cy={26} r={13} fill="#fff3b8" stroke="#17122b" strokeWidth={2} />
+        {slots.map((s, i) => {
+          const top = 110 - s.h, cap = s.h * 0.3, half = (s.w / 2) * 0.3;
+          return (
+            <g key={i} stroke="#17122b" strokeWidth={2} strokeLinejoin="round">
+              <path d={`M${s.cx - s.w / 2} 112L${s.cx} ${top}L${s.cx + s.w / 2} 112Z`} fill={s.fill} />
+              <path d={`M${s.cx} ${top}L${s.cx + s.w / 2} 112H${s.cx + s.w * 0.12}Z`} fill="#17122b" fillOpacity={0.24} stroke="none" />
+              <path d={`M${s.cx - half} ${top + cap}L${s.cx} ${top}L${s.cx + half} ${top + cap}L${s.cx + half * 0.3} ${top + cap * 0.75}L${s.cx - half * 0.2} ${top + cap * 1.15}Z`} fill="#fff" />
+            </g>
+          );
+        })}
       </svg>
-      <div style={{
-        color: "var(--ink-soft)", fontSize: 12, textAlign: "center",
-        padding: "4px 0 10px", fontStyle: "italic", letterSpacing: 0.3,
-      }}>
+      <div style={{ padding: "7px 10px 9px", borderTop: "2px solid var(--line)", background: "var(--surface)", color: "var(--ink)", fontSize: 12.5, fontWeight: 700, textAlign: "center" }}>
         Mythic peaks earned: {Math.max(0, peaks - 1)} · own the peak
       </div>
     </div>

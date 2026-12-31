@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#050506" />
+    <meta name="theme-color" content="#181233" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,16 +12,18 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <style>html{background:#050506}</style>
+    <style>html{background:#181233}html[data-theme=light]{background:#dbe6fb}</style>
     <script>
-      // Apply cached theme before first paint so a light-theme reload doesn't
-      // flash the default dark background. Dexie remains the source of truth.
-      (function(){try{var m=localStorage.getItem("zenith-theme");if(m==="light"){var d=document.documentElement;d.setAttribute("data-theme","light");d.style.background="#f3f3f4";}}catch(e){}})();
+      // Apply the cached theme and the loader's colours before first paint, so a
+      // light-theme reload doesn't flash dark. Dexie remains the source of truth.
+      (function(){try{var d=document.documentElement;if(localStorage.getItem("zenith-theme")==="light")d.setAttribute("data-theme","light");var r=localStorage.getItem("zenith:runner");if(r)r.split(";").forEach(function(p){var i=p.indexOf(":");d.style.setProperty(p.slice(0,i),p.slice(i+1))})}catch(e){}})();
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- React clears #root when it mounts, and the loader goes with it. -->
+    <div id="root"><!--boot--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

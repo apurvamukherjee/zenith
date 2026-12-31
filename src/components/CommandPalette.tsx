@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Input, Modal, type InputRef } from "antd";
 import {
   TbSearch, TbHome, TbBarbell, TbCalendar, TbSettings, TbMeat,
-  TbDroplet, TbMoon, TbBook2, TbGasStation, TbClipboardList, TbTrophy, TbBolt, TbCheckbox,
+  TbDroplet, TbMoon, TbBook2, TbGasStation, TbClipboardList, TbTrophy, TbHanger, TbBolt, TbCheckbox,
   TbWallet, TbInbox, TbFlame, TbHistory, TbChartLine } from "react-icons/tb";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../db/db";
@@ -57,6 +57,7 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
       { id: "nav-habits", label: "Open Habits", icon: TbFlame, action: nav("/habits"), keywords: "streak trigger action forged" },
       { id: "nav-cal", label: "Open Calendar", icon: TbCalendar, action: nav("/calendar"), keywords: "month heatmap" },
       { id: "nav-hall", label: "Hall of Frame", icon: TbTrophy, action: nav("/hall"), keywords: "achievements badges" },
+      { id: "nav-chr", label: "Your character", icon: TbHanger, action: nav("/character"), keywords: "avatar look outfit hair anime customise customize level unlock" },
       { id: "nav-set", label: "Open Settings", icon: TbSettings, action: nav("/settings"), keywords: "profile targets theme" },
       { id: "nav-quick", label: "Quick log", icon: TbBolt, action: nav("/quick"), keywords: "shortcut" },
       { id: "act-water-250", label: "Log 250ml water", hint: "Quick log", icon: TbDroplet, action: water(250) },

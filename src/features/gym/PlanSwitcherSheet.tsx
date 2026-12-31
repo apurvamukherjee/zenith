@@ -45,7 +45,7 @@ function PlanCard({ plan, isActive, onActivate, onReset, onRename, onDuplicate, 
         ) : dayNames.map((n, i) => (
           <span key={i} style={{
             fontSize: 12, fontWeight: 600, borderRadius: 999, padding: "2px 8px",
-            background: "var(--bg)", border: "1px solid var(--border)", color: "var(--ink-soft)",
+            background: "var(--bg)", border: "var(--panel)", color: "var(--ink-soft)",
           }}>{n}</span>
         ))}
       </div>

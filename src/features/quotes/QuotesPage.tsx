@@ -86,10 +86,10 @@ export function QuotesPage() {
                   exit={{ opacity: 0, x: dir > 0 ? -60 : 60 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   style={{
-                    position: "absolute", inset: 0, borderRadius: 14,
-                    background: `radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, ${CATEGORY_META[current.category].color} 16%, transparent), transparent 60%), linear-gradient(180deg, var(--surface-2), var(--surface))`,
-                    border: `1px solid color-mix(in srgb, ${CATEGORY_META[current.category].color} 22%, var(--border))`,
-                    boxShadow: "0 28px 54px -32px rgba(0,0,0,0.8)",
+                    position: "absolute", inset: 0, borderRadius: "30px 24px 32px 22px / 24px 30px 22px 32px",
+                    background: `repeating-conic-gradient(from 3deg at 108% 112%, color-mix(in srgb, ${CATEGORY_META[current.category].color} 20%, var(--surface)) 0 3deg, var(--surface) 3deg 10deg)`,
+                    border: "3px solid var(--line)",
+                    boxShadow: "3px 4px 0 var(--line)",
                     padding: "36px 28px", display: "flex", flexDirection: "column",
                     justifyContent: "center", overflow: "hidden", cursor: "grab",
                   }}
@@ -97,19 +97,18 @@ export function QuotesPage() {
                   {/* Giant faded quote mark */}
                   <TbQuote size={140} style={{
                     position: "absolute", top: -20, left: -10,
-                    color: CATEGORY_META[current.category].color, opacity: 0.08,
+                    color: CATEGORY_META[current.category].color, opacity: 0.22,
                   }} />
 
                   {/* Category tag */}
                   <div style={{
                     display: "inline-flex", alignItems: "center", gap: 5,
-                    alignSelf: "flex-start", padding: "4px 10px", borderRadius: 8,
-                    background: `color-mix(in srgb, ${CATEGORY_META[current.category].color} 14%, transparent)`,
-                    color: CATEGORY_META[current.category].color,
+                    alignSelf: "flex-start", padding: "2px 10px 3px", borderRadius: "9px 6px 10px 6px", border: "2px solid var(--line)",
+                    background: CATEGORY_META[current.category].color, color: "var(--on-c)",
                     fontSize: 12, fontWeight: 700, marginBottom: 18, zIndex: 1,
                   }}>
                     {(() => { const Icon = CATEGORY_META[current.category].icon; return <Icon size={13} />; })()}
-                    {CATEGORY_META[current.category].label.toUpperCase()}
+                    {CATEGORY_META[current.category].label}
                   </div>
 
                   {/* Quote text */}

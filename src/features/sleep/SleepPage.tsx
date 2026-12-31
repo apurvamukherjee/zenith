@@ -40,7 +40,7 @@ export function SleepPage() {
     <PageTransition>
       <SectionTitle eyebrow="Recovery" title="Sleep" />
 
-      <Hero color="var(--info)" color2="var(--gold)" className="sl-hero" eyebrow={last ? `Night of ${prettyDate(last.date)}` : "Last night"}
+      <Hero color="var(--info)" className="sl-hero" eyebrow={last ? `Night of ${prettyDate(last.date)}` : "Last night"}
         right={last && <span className="z-pill" style={{ "--c": vsTarget >= 0 ? "var(--success)" : "var(--warn)" } as CSSProperties}>
           {vsTarget >= 0 ? "Target met" : `${fmtDuration(-vsTarget)} short`}
         </span>}>
